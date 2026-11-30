@@ -4,14 +4,14 @@ import { drizzle } from 'drizzle-orm/d1';
 import { HttpErrorCode } from '@shared/http-errors';
 import { generateHumanId } from '@shared/human-id';
 
-import { enforceProjectLimit, requireProjectOrganization } from './project-access';
-import { loadCommitAuthor, registerProject } from './project-setup';
-import { transferProjectTree } from './project-tree-transfer';
 import * as authSchema from '../../db/auth-schema';
 import { trackProjectEvent } from '../../lib/analytics';
 import { filesystemNamespace } from '../../lib/durable-object-namespaces';
 import { httpError } from '../../lib/http-error';
 import { generateProjectId, toDurableObjectId } from '../../lib/project-id';
+import { enforceProjectLimit, requireProjectOrganization } from './project-access';
+import { loadCommitAuthor, registerProject } from './project-setup';
+import { transferProjectTree } from './project-tree-transfer';
 
 interface CloneProjectOptions {
 	databaseBinding: D1Database;

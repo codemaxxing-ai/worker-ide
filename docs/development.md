@@ -22,6 +22,8 @@ The editor runs at `https://localhost:3000`; signed previews use `*.content.loca
 
 `dev` builds Worker declarations and watches them alongside Vite. The root package owns the IDE and auxiliary Workers; `landing/` is a separate package with its own dependency installation and checks.
 
+Hono stays pinned to 4.13.1. Later patches change serialization types for recursive AI message metadata and break the inferred RPC responses. Verify frontend typechecking when updating Hono alongside the AI SDK.
+
 ## Choosing a test environment
 
 | Command                                       | Environment                                                           | Prerequisites                                                               |

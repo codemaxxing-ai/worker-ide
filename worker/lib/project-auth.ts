@@ -2,8 +2,8 @@ import { and, eq, isNull } from 'drizzle-orm';
 
 import { HttpErrorCode } from '@shared/http-errors';
 
-import { httpError } from './http-error';
 import * as schema from '../db/auth-schema';
+import { httpError } from './http-error';
 
 import type { DrizzleD1Database } from 'drizzle-orm/d1';
 

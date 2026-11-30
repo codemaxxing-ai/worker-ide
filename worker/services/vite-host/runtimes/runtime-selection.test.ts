@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
+import templateViteConfig from '../../../fixtures/minimal/vite.config.ts?raw';
 import { selectRuntime } from './registry';
 import { assertWorkerCapabilities } from './runtime-selection';
-import templateViteConfig from '../../../fixtures/minimal/vite.config.ts?raw';
 
 describe('Worker-first runtime selection', () => {
 	it('keeps the simple template and unused plugin dependencies on Workers', () => {

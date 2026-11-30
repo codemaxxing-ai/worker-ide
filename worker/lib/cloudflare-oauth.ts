@@ -22,8 +22,8 @@ import {
 	CLOUDFLARE_OAUTH_USERINFO_URL,
 } from '@shared/constants';
 
-import { decryptToken, encryptToken } from './cloudflare-oauth-crypto';
 import * as schema from '../db/auth-schema';
+import { decryptToken, encryptToken } from './cloudflare-oauth-crypto';
 
 import type { CloudflareAccount } from '@shared/deploy-types';
 

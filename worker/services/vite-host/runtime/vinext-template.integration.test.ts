@@ -9,11 +9,11 @@ import { describe, expect, it } from 'vitest';
 
 import { WORKERS_COMPATIBILITY_DATE } from '@shared/constants';
 
-import { routeAppRequest } from './app-runtime';
-import { getServerEntrypoint, serverModulesFromOutput } from './loader-runner';
 import { getTemplate } from '../../../templates';
 import { assertWorkerCapabilities } from '../runtimes/runtime-selection';
 import { buildVinext } from '../runtimes/vinext-build';
+import { routeAppRequest } from './app-runtime';
+import { getServerEntrypoint, serverModulesFromOutput } from './loader-runner';
 
 /**
  * The template's files, re-keyed to the absolute paths the host expects.

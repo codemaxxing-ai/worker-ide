@@ -3,8 +3,8 @@ import { and, count, eq, isNull } from 'drizzle-orm';
 import { PLAN_FREE } from '@shared/constants';
 import { EFFECTIVE_LIMIT_USER_MAX_FREE_ORGANIZATIONS } from '@shared/limits';
 
-import { getEffectiveLimit } from './limits';
 import * as schema from '../db/auth-schema';
+import { getEffectiveLimit } from './limits';
 
 import type { Database } from './limits';
 

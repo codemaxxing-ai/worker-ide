@@ -173,8 +173,8 @@ export default function ProfilePage({ user }: ProfilePageProperties) {
 }
 
 interface LinkedAccount {
+	id: string;
 	providerId: string;
-	accountId: string;
 }
 
 const SUPPORTED_PROVIDERS: Array<{
@@ -213,11 +213,7 @@ function LinkedAccountsSection() {
 				return;
 			}
 			if (data) {
-				const mapped: LinkedAccount[] = (Array.isArray(data) ? data : []).map((entry) => ({
-					providerId: String(('providerId' in entry && entry.providerId) || ''),
-					accountId: String(('accountId' in entry && entry.accountId) || ''),
-				}));
-				setAccounts(mapped);
+				setAccounts(data);
 			}
 		} catch {
 			if (signal?.aborted) return;
@@ -254,13 +250,15 @@ function LinkedAccountsSection() {
 	};
 
 	const handleUnlink = async (providerId: string) => {
+		const account = accounts.find((entry) => entry.providerId === providerId);
+		if (!account) return;
 		const providerName = SUPPORTED_PROVIDERS.find((p) => p.id === providerId)?.name ?? providerId;
 		setActingProvider(providerId);
 		try {
-			const { error } = await authClient.unlinkAccount({ providerId });
+			const { error } = await authClient.unlinkAccount({ accountId: account.id });
 			if (error) {
 				const message =
-					error.code === 'CANT_UNLINK_LAST_ACCOUNT'
+					error.code === 'FAILED_TO_UNLINK_LAST_ACCOUNT'
 						? `Cannot unlink ${providerName} because it is your only sign-in method. Link another account first.`
 						: (error.message ?? `Failed to unlink ${providerName}. Please try again.`);
 				toast.error(message);

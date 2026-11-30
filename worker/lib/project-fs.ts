@@ -2,8 +2,8 @@ import { AsyncLocalStorage } from 'node:async_hooks';
 
 import { createProjectFileSystem, PROJECT_ROOT } from './workspace-client';
 
-import type { WorkspaceFsAdapter } from './workspace-fs-adapter';
 import type { ProjectFilesystem } from '../durable/project-filesystem';
+import type { WorkspaceFsAdapter } from './workspace-fs-adapter';
 
 type Stub = DurableObjectStub<ProjectFilesystem>;
 

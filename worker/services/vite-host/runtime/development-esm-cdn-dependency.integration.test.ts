@@ -11,10 +11,10 @@
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { serveDevelopmentModule } from './development-module-server';
 import { ensureEsbuild } from '../esbuild-runtime';
 import { buildEsmCdnUrl } from '../esm-cdn';
 import { MemoryFileSystem } from '../node-fs/memory-file-system';
+import { serveDevelopmentModule } from './development-module-server';
 
 const IS_EVEN_MARKER = 'is_even_marker_a91f2';
 

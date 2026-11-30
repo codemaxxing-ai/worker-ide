@@ -15,7 +15,6 @@ import { classifyOrigin } from '@shared/domain';
 import { toolInputSchemas } from '@shared/validation/tools';
 import { WorkerBuildBudget, isWorkerResourceLimit } from '@shared/worker-resource-budget';
 
-import { GitService } from './git-service';
 import { AgentWorkspace } from '../lib/agent-workspace';
 import { selectComputerBackend } from '../lib/computer-backend';
 import { ComputerChanges } from '../lib/computer-changes';
@@ -49,12 +48,13 @@ import { hashSnapshot } from '../lib/snapshot-hash';
 import { withSpan } from '../lib/tracing';
 import { WorkspaceFsAdapter } from '../lib/workspace-fs-adapter';
 import { guardProtectedFile } from '../services/agent/protected-file-guard';
+import { GitService } from './git-service';
 
-import type { GitAuthor, GitStatusResponse } from './git-service';
 import type { ComputerOutputObserver } from '../lib/computer-output-observer';
 import type { ManagedConfigurationTool } from '../lib/managed-configuration';
 import type { PreviewBootstrap, PreviewBootstrapInputs } from '../lib/preview-bootstrap';
 import type { RequestOriginContext } from '../services/agent/request-origin-context';
+import type { GitAuthor, GitStatusResponse } from './git-service';
 import type { ComputerExecOptions, ComputerExecResult, ComputerReviewOptions } from '@shared/computer';
 import type { ContainerCapacity } from '@shared/container-capacity';
 import type { ProjectFilesystemRpc } from '@shared/project-filesystem-rpc';

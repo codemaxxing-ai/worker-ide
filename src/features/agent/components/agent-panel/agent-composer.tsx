@@ -6,7 +6,6 @@ import { useStore } from '@/lib/store';
 import { cn } from '@/lib/utils';
 import { AI_MODELS } from '@shared/constants';
 
-import { ImageAttachmentStrip } from './image-attachment-strip';
 import { useFileMention } from '../../hooks/use-file-mention';
 import { useImageAttachments } from '../../hooks/use-image-attachments';
 import { useSpeechToText } from '../../hooks/use-speech-to-text';
@@ -14,6 +13,7 @@ import { appendPreviewElementSegment, segmentsToMessageParts, segmentsToPlainTex
 import { useAgentRuntime } from '../agent-runtime-context';
 import { FileMentionDropdown } from '../file-mention-dropdown';
 import { RichTextInput } from '../rich-text-input';
+import { ImageAttachmentStrip } from './image-attachment-strip';
 
 import type { RichTextInputHandle } from '../rich-text-input';
 import type { AIModelId } from '@shared/constants';

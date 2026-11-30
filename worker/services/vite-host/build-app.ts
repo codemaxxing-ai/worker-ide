@@ -12,9 +12,9 @@
  * pass is not a scan.
  */
 
+import { withSpan } from '../../lib/tracing';
 import { toEsbuildDefine } from './define';
 import { bundleEnvironment } from './esbuild-bridge';
-import { withSpan } from '../../lib/tracing';
 
 import type { EmittedFiles } from './emitted-files';
 import type { Esbuild } from './esbuild-runtime';

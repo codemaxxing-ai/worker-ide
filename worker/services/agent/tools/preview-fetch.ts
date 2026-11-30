@@ -2,10 +2,10 @@ import { env } from 'cloudflare:workers';
 
 import { ToolExecutionError } from '@shared/tool-errors';
 
-import { convertHtmlToMarkdown } from './html-to-markdown';
-import { buildAllowedPreviewOrigins } from './network-policy';
 import { getDomainConfiguration } from '../../../lib/domain-configuration';
 import { DEV_PREVIEW_SECRET } from '../../../lib/preview-secret';
+import { convertHtmlToMarkdown } from './html-to-markdown';
+import { buildAllowedPreviewOrigins } from './network-policy';
 
 import type { SendEventFunction, ToolDefinition, ToolExecutorContext, ToolResult } from '../types';
 

@@ -19,8 +19,8 @@ import { SERVER_RUNTIME_EXTERNALS } from '../runtime/server-externals';
 import { ViteHost } from '../vite-host';
 import { stripIdeManagedConfig } from './vinext';
 
-import type { RuntimeBuild } from './types';
 import type { PluginOption, ViteEnvironmentName } from '../types';
+import type { RuntimeBuild } from './types';
 
 /** vinext's App Router worker entry — the server module set's main module. */
 const APP_ROUTER_ENTRY = '/__vinext__/dist/server/app-router-entry.js';

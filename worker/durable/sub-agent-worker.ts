@@ -7,8 +7,6 @@ import { mergeCommandOutput } from '@shared/command-output';
 import { DEFAULT_AI_MODEL, getModelLimits } from '@shared/constants';
 import { aiModelSchema } from '@shared/validation';
 
-import { SessionTurnAgent } from './session-turn-agent';
-import { ToolOutputBatcher } from './tool-output-batcher';
 import { filesystemNamespace } from '../lib/durable-object-namespaces';
 import { runWithProjectStub } from '../lib/project-fs';
 import { toDurableObjectId } from '../lib/project-id';
@@ -24,6 +22,8 @@ import { readAgentsContext } from '../services/agent/system-prompt-builder';
 import { ToolFailureGuard, toolOutputError } from '../services/agent/tool-failure-guard';
 import { createServerTools, SUB_AGENT_EXCLUDED_TOOLS } from '../services/agent/tools';
 import { createAdapter as createWorkersAiAdapter } from '../services/agent/workers-ai';
+import { SessionTurnAgent } from './session-turn-agent';
+import { ToolOutputBatcher } from './tool-output-batcher';
 
 import type { RequestOriginContext } from '../services/agent/request-origin-context';
 import type { ToolFailureState } from '../services/agent/tool-failure-guard';

@@ -1,9 +1,9 @@
 import { env } from 'cloudflare:test';
 import { describe, expect, it } from 'vitest';
 
+import { addFileToSnapshot, initSnapshot } from '../services/agent/snapshot-manager';
 import { runWithProjectStub } from './project-fs';
 import { createProjectFileSystem } from './workspace-client';
-import { addFileToSnapshot, initSnapshot } from '../services/agent/snapshot-manager';
 
 describe('Computer review and mutation boundaries', () => {
 	it('initializes a Code snapshot after Plan and Ask turns before tools are assembled', async () => {

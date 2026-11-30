@@ -17,8 +17,8 @@ import { Parser } from 'acorn';
 import jsx from 'acorn-jsx';
 import { tsPlugin } from 'acorn-typescript';
 
-import { getViteHostServices } from './services';
 import { globToRegExp } from '../node-fs/glob';
+import { getViteHostServices } from './services';
 
 import type { ViteTransformResult } from './services';
 import type { Options as AcornOptions, Program } from 'acorn';

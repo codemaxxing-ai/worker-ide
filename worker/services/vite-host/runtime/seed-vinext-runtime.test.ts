@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
+import vinextRuntimeFiles from '../../../../auxiliary/vite-host/vendor/vinext-runtime.js';
 import { patchVinextRscHmrRecovery } from './seed-vinext-runtime';
 import { decompressVendoredFile } from './vendored-decompress';
-import vinextRuntimeFiles from '../../../../auxiliary/vite-host/vendor/vinext-runtime.js';
 
 describe('patchVinextRscHmrRecovery', () => {
 	it('retries the latest failed RSC update before surfacing an error', () => {

@@ -3,9 +3,9 @@ import { generateText, jsonSchema, Output } from 'ai';
 import { SUMMARIZATION_AI_MODEL } from '@shared/constants';
 import { ToolExecutionError } from '@shared/tool-errors';
 
+import { createAdapter } from '../workers-ai';
 import { convertHtmlToMarkdown } from './html-to-markdown';
 import { assertSafeExternalUrl, fetchTextWithSafeRedirects } from './network-policy';
-import { createAdapter } from '../workers-ai';
 
 import type { SendEventFunction, ToolDefinition, ToolExecutorContext, ToolResult } from '../types';
 

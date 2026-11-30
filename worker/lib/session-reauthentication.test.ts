@@ -4,9 +4,9 @@ import { eq } from 'drizzle-orm';
 import { drizzle } from 'drizzle-orm/d1';
 import { beforeAll, expect, it, vi } from 'vitest';
 
-import { createAuth } from './auth';
 import { account, session, user } from '../db/auth-schema';
 import migration from '../migrations/d1-auth/0024_session-authentication.sql?raw';
+import { createAuth } from './auth';
 
 const database = drizzle(env.DB);
 const day = 24 * 60 * 60 * 1000;

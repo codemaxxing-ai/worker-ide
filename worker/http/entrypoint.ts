@@ -5,9 +5,6 @@ import { PROJECT_INACTIVITY_DAYS, SOFT_DELETE_RETENTION_DAYS } from '@shared/con
 import { classifyOrigin } from '@shared/domain';
 import { validatePreviewToken } from '@shared/preview-token';
 
-import { app } from './app';
-import { handlePreviewRequest } from './preview';
-import { composeResponseMiddleware, appSecurityHeadersMiddleware } from './security';
 import * as authSchema from '../db/auth-schema';
 import { getDomainConfiguration } from '../lib/domain-configuration';
 import { coordinatorNamespace } from '../lib/durable-object-namespaces';
@@ -17,6 +14,9 @@ import { finalizePreviewResponse } from '../lib/preview-response-headers';
 import { DEV_PREVIEW_SECRET } from '../lib/preview-secret';
 import { handleGitProxy } from '../services/git-proxy';
 import { PROJECT_DELETED_VIA_PROJECT, hardDeleteProjectById, hardDeleteOrganizationById } from '../services/projects/retention';
+import { app } from './app';
+import { handlePreviewRequest } from './preview';
+import { composeResponseMiddleware, appSecurityHeadersMiddleware } from './security';
 
 /**
  * Extract the project ID (Artifacts repo name) from a `cf.artifacts.repo.pushed`

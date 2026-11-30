@@ -4,8 +4,8 @@ import { drizzle } from 'drizzle-orm/d1';
 import { Hono } from 'hono';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 
-import { userRoutes } from './user-routes';
 import * as schema from '../db/auth-schema';
+import { userRoutes } from './user-routes';
 
 import type { AuthedEnvironment } from '../types';
 

@@ -3,9 +3,9 @@ import { drizzle } from 'drizzle-orm/d1';
 
 import { HttpErrorCode } from '@shared/http-errors';
 
+import * as schema from '../db/auth-schema';
 import { decryptToken, encryptToken } from './cloudflare-oauth-crypto';
 import { httpError } from './http-error';
-import * as schema from '../db/auth-schema';
 
 const CLOUDFLARE_API_BASE = 'https://api.cloudflare.com/client/v4';
 // Keep in sync with Wrangler's temporary preview account proof-of-work limit.

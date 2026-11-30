@@ -84,8 +84,8 @@ vi.mock('./bundle-service', () => ({
 	bundleFiles: mocks.bundleFiles,
 }));
 
-import { StaticReactPreview } from './static-preview';
 import { finalizePreviewResponse } from '../lib/preview-response-headers';
+import { StaticReactPreview } from './static-preview';
 
 function createResponseWithUrl(body: string, url: string, contentType = 'application/javascript'): Response {
 	const response = new Response(body, { headers: { 'Content-Type': contentType } });

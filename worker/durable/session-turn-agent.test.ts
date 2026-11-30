@@ -5,9 +5,9 @@ import { describe, expect, it, vi } from 'vitest';
 import { initialChatState } from '@shared/agent-chat';
 import { CODE_MODE_SYSTEM_PROMPT } from '@shared/constants';
 
-import { SessionTurnAgent, buildSessionTurnInstructions, getTerminalSubmissionResult, shouldWaitForUser } from './session-turn-agent';
 import { createAgentToolCatalog } from '../services/agent/tools';
 import { createMockContext, createMockSendEvent } from '../services/agent/tools/test-helpers';
+import { SessionTurnAgent, buildSessionTurnInstructions, getTerminalSubmissionResult, shouldWaitForUser } from './session-turn-agent';
 
 import type { ThinkSubmissionInspection } from '@cloudflare/think';
 

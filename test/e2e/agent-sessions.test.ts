@@ -1,8 +1,8 @@
 import { hc } from 'hono/client';
 
+import { localFetch } from '../local-https';
 import { gotoIDE } from './helpers';
 import { expect, test } from './test-fixtures';
-import { localFetch } from '../local-https';
 
 import type { ApiRoutes } from '../../worker/routes';
 import type { Page } from '@playwright/test';

@@ -8,6 +8,16 @@ import { sanitizeR2BucketName } from '@shared/deploy-helpers';
 import { isWorkerResourceLimit, WorkerResourceLimitError } from '@shared/worker-resource-budget';
 import { workerFallbackReason } from '@shared/worker-runtime-error';
 
+import { trackProjectEvent } from '../lib/analytics';
+import { getValidAccessToken } from '../lib/cloudflare-oauth';
+import { getTemporaryAccount } from '../lib/cloudflare-temporary-account';
+import { filesystemNamespace } from '../lib/durable-object-namespaces';
+import { runWithProjectStub } from '../lib/project-fs';
+import { toDurableObjectId } from '../lib/project-id';
+import { withSpan } from '../lib/tracing';
+import { getBuildArtifact } from '../services/vite-host/build-artifact-client';
+import { selectRuntime } from '../services/vite-host/runtimes/registry';
+import { assertWorkerCapabilities } from '../services/vite-host/runtimes/runtime-selection';
 import {
 	bundleFrontend,
 	bundleWorker,
@@ -21,16 +31,6 @@ import {
 	uploadWorkerScript,
 	type ProjectBuildInputs,
 } from './deploy-helpers';
-import { trackProjectEvent } from '../lib/analytics';
-import { getValidAccessToken } from '../lib/cloudflare-oauth';
-import { getTemporaryAccount } from '../lib/cloudflare-temporary-account';
-import { filesystemNamespace } from '../lib/durable-object-namespaces';
-import { runWithProjectStub } from '../lib/project-fs';
-import { toDurableObjectId } from '../lib/project-id';
-import { withSpan } from '../lib/tracing';
-import { getBuildArtifact } from '../services/vite-host/build-artifact-client';
-import { selectRuntime } from '../services/vite-host/runtimes/registry';
-import { assertWorkerCapabilities } from '../services/vite-host/runtimes/runtime-selection';
 
 import type { DeployResult, DeployWorkflowParameters } from '@shared/deploy-types';
 import type { RuntimeDecision } from '@shared/runtime-status';

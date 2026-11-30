@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { DEFAULT_AI_MODEL, SUMMARIZATION_AI_MODEL, getModelConfig, getModelLimits } from './ai-models';
 import { aiModelSchema } from '../validation/tools';
+import { DEFAULT_AI_MODEL, SUMMARIZATION_AI_MODEL, getModelConfig, getModelLimits } from './ai-models';
 
 describe('Workers AI model catalog', () => {
 	it.each([

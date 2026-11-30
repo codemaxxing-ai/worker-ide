@@ -6,9 +6,6 @@ import { MAX_AI_SESSIONS_PER_PROJECT, MCP_SERVERS } from '@shared/constants';
 import { buildProjectDeepLinkPath } from '@shared/project-deep-link';
 import { sessionTitleSchema } from '@shared/validation';
 
-import { getDatabase } from './db';
-import { initializeReviewStorage } from './db/initialize';
-import { SessionTurnAgent } from './session-turn-agent';
 import { filesystemNamespace } from '../lib/durable-object-namespaces';
 import { runWithProjectStub } from '../lib/project-fs';
 import { toDurableObjectId } from '../lib/project-id';
@@ -16,9 +13,12 @@ import { accumulatePendingChange } from '../services/agent/pending-changes';
 import { ReviewQueueStore } from '../services/agent/review-queue';
 import { cleanupSessionArtifacts } from '../services/agent/session-cleanup';
 import { deriveFallbackTitle, generateSessionTitle } from '../services/agent/title-generator';
+import { getDatabase } from './db';
+import { initializeReviewStorage } from './db/initialize';
+import { SessionTurnAgent } from './session-turn-agent';
 
-import type { AgentDatabase } from './db';
 import type { RequestOriginContext } from '../services/agent/request-origin-context';
+import type { AgentDatabase } from './db';
 import type { ChatConfiguration, AgentMessage } from '@shared/agent-chat';
 import type { AgentState, SessionSummary } from '@shared/agent-state';
 import type { PendingFileChange } from '@shared/types';

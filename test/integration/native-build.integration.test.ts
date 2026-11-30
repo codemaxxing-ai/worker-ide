@@ -1,8 +1,8 @@
 import { hc } from 'hono/client';
 import { afterAll, describe, expect, it } from 'vitest';
 
-import { BASE_URL, cleanupProjects, createdProjectIds, ensureTestSession, TEST_ORGANIZATION_ID } from './helpers';
 import { throwApiError } from '../../src/lib/api-error';
+import { BASE_URL, cleanupProjects, createdProjectIds, ensureTestSession, TEST_ORGANIZATION_ID } from './helpers';
 
 import type { ApiRoutes, RootApiRoutes } from '../../worker/routes';
 import type { DevelopmentTestRoutes } from '../../worker/routes/development-test-routes';

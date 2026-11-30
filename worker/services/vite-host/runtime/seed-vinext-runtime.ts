@@ -8,10 +8,10 @@
  * so we mirror the embedded runtime at both roots. esbuild then bundles the
  * referenced modules into each environment's output.
  */
-import { compressVendoredFile, decompressVendoredFile } from './vendored-decompress';
-import { VINEXT_RUNTIME_DIST_ROOT, VINEXT_RUNTIME_ROOT } from './vinext-runtime-paths';
 import vinextRuntimeFiles from '../../../../auxiliary/vite-host/vendor/vinext-runtime.js';
 import { VendoredLayer } from '../node-fs/memory-file-system';
+import { compressVendoredFile, decompressVendoredFile } from './vendored-decompress';
+import { VINEXT_RUNTIME_DIST_ROOT, VINEXT_RUNTIME_ROOT } from './vinext-runtime-paths';
 
 import type { MemoryFileSystem } from '../node-fs/memory-file-system';
 

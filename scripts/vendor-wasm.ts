@@ -49,10 +49,25 @@ function vendorModule(wasmOpt: string, { package: packageName, source, output }:
 	const originalSize = statSync(sourcePath).size;
 	console.log(`[vendor-wasm] Optimizing ${output} v${installedVersion} with wasm-opt (${(originalSize / 1024 / 1024).toFixed(1)} MiB)...`);
 
-	execFileSync(wasmOpt, ['-Oz', '--strip-debug', '--strip-producers', '--enable-bulk-memory-opt', sourcePath, '-o', destinationPath], {
-		stdio: 'inherit',
-		timeout: 10 * 60 * 1000, // 10 minute timeout
-	});
+	// esbuild's Go runtime uses sign extension and saturating float conversions.
+	execFileSync(
+		wasmOpt,
+		[
+			'-Oz',
+			'--strip-debug',
+			'--strip-producers',
+			'--enable-bulk-memory-opt',
+			'--enable-sign-ext',
+			'--enable-nontrapping-float-to-int',
+			sourcePath,
+			'-o',
+			destinationPath,
+		],
+		{
+			stdio: 'inherit',
+			timeout: 10 * 60 * 1000, // 10 minute timeout
+		},
+	);
 
 	const optimizedSize = statSync(destinationPath).size;
 	const reduction = ((1 - optimizedSize / originalSize) * 100).toFixed(1);

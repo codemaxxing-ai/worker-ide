@@ -3,8 +3,8 @@ import { browserTool } from 'agents/browser/ai-sdk';
 import { env } from 'cloudflare:workers';
 import { z } from 'zod';
 
-import { buildAllowedPreviewOrigins } from './network-policy';
 import { DEV_PREVIEW_SECRET } from '../../../lib/preview-secret';
+import { buildAllowedPreviewOrigins } from './network-policy';
 
 import type { ToolExecutorContext } from '../types';
 import type { BrowserSource } from 'agents/browser';

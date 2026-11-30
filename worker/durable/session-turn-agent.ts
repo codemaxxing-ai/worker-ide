@@ -10,7 +10,6 @@ import { agentMessageText, initialChatState } from '@shared/agent-chat';
 import { mergeCommandOutput } from '@shared/command-output';
 import { AGENT_SYSTEM_PROMPT, DEFAULT_AI_MODEL, getModelLimits } from '@shared/constants';
 
-import { ProjectAgent } from './project-agent';
 import { filesystemNamespace } from '../lib/durable-object-namespaces';
 import { runWithProjectStub } from '../lib/project-fs';
 import { toDurableObjectId } from '../lib/project-id';
@@ -31,6 +30,7 @@ import { estimateMessagesTokens } from '../services/agent/token-estimate';
 import { ToolFailureGuard, toolOutputError } from '../services/agent/tool-failure-guard';
 import { createServerTools } from '../services/agent/tools';
 import { createAdapter } from '../services/agent/workers-ai';
+import { ProjectAgent } from './project-agent';
 
 import type { AgentDebugLog } from '../services/agent/agent-logger';
 import type { PendingAgentFinalization } from '../services/agent/finalize-changes';

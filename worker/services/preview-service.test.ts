@@ -4,8 +4,8 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ContainerLimitReachedError } from '@shared/container-capacity';
 import { WorkerResourceLimitError } from '@shared/worker-resource-budget';
 
-import { PreviewService } from './preview-service';
 import { generateProjectId } from '../lib/project-id';
+import { PreviewService } from './preview-service';
 import { containerViteRuntime } from './vite-host/runtimes/container-vite';
 import { reactSpaRuntime } from './vite-host/runtimes/react-spa';
 

@@ -11,17 +11,17 @@ import { createApiClient } from '@/lib/api-client';
 import { useStore } from '@/lib/store';
 import { cn } from '@/lib/utils';
 
+import { useGitBranches } from '../hooks/use-git-branches';
+import { useGitLog } from '../hooks/use-git-log';
+import { useGitMutations } from '../hooks/use-git-mutations';
+import { useGitStatusSuspense } from '../hooks/use-git-status';
+import { groupStatusEntries } from '../lib/status-helpers';
 import { GitBranchDialog } from './git-branch-dialog';
 import { GitBranchSelector } from './git-branch-selector';
 import { GitCloneDialog } from './git-clone-dialog';
 import { GitCommitForm } from './git-commit-form';
 import { GitHistoryPanel } from './git-history-panel';
 import { GitStatusList } from './git-status-list';
-import { useGitBranches } from '../hooks/use-git-branches';
-import { useGitLog } from '../hooks/use-git-log';
-import { useGitMutations } from '../hooks/use-git-mutations';
-import { useGitStatusSuspense } from '../hooks/use-git-status';
-import { groupStatusEntries } from '../lib/status-helpers';
 
 interface GitPanelProperties {
 	projectId: string;

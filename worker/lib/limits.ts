@@ -20,8 +20,8 @@ import {
 	EFFECTIVE_LIMIT_USER_MAX_FREE_ORGANIZATIONS,
 } from '@shared/limits';
 
-import { queryEntitlement } from './entitlements';
 import * as schema from '../db/auth-schema';
+import { queryEntitlement } from './entitlements';
 
 import type { EntitlementKey, OrgEntitlementKey } from '@shared/entitlements';
 import type { OrgEffectiveLimitKey, ProjectEffectiveLimitKey, UserEffectiveLimitKey } from '@shared/limits';

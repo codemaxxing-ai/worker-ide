@@ -23,9 +23,9 @@
  * on vendored source), so it is cached per isolate and reused across builds.
  */
 import { conditionsForEnvironment } from '../conditions';
-import { detectCjsExports } from './development-module-server';
 import { normalizePosixPath } from '../node-fs/memory-file-system';
 import { resolvePackage } from '../package-resolver';
+import { detectCjsExports } from './development-module-server';
 
 import type { Esbuild } from '../esbuild-runtime';
 import type { MemoryFileSystem } from '../node-fs/memory-file-system';

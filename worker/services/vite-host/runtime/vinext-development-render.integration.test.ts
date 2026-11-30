@@ -12,9 +12,9 @@ import { describe, expect, it } from 'vitest';
 
 import { WORKERS_COMPATIBILITY_DATE } from '@shared/constants';
 
+import { buildVinext } from '../runtimes/vinext-build';
 import { routeAppRequest } from './app-runtime';
 import { getServerEntrypoint, serverModulesFromOutput } from './loader-runner';
-import { buildVinext } from '../runtimes/vinext-build';
 
 const FILES = {
 	'/app/page.tsx': 'export default function Page() { return <h1>Hello vinext</h1>; }',

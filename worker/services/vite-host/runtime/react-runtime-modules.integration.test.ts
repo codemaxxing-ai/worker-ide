@@ -5,9 +5,9 @@
 import { describe, expect, it } from 'vitest';
 
 import { ensureEsbuild } from '../esbuild-runtime';
+import { MemoryFileSystem } from '../node-fs/memory-file-system';
 import { buildReactRuntimeModules, runtimeImportPath, runtimeModuleFileName } from './react-runtime-modules';
 import { seedNodeModules } from './seed-node-modules';
-import { MemoryFileSystem } from '../node-fs/memory-file-system';
 
 const PROD_DEFINE = { 'process.env.NODE_ENV': '"production"' };
 

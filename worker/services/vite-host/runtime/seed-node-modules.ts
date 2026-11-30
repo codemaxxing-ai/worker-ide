@@ -15,10 +15,10 @@
  * branch, and never reads those files — so skipping them keeps ~7 MB of unused
  * source out of the deploy isolate's 128 MB budget.
  */
-import { decompressVendoredFile } from './vendored-decompress';
 import nodeModuleDevelopmentFiles from '../../../../auxiliary/vite-host/vendor/node-modules-development.js';
 import nodeModuleFiles from '../../../../auxiliary/vite-host/vendor/node-modules.js';
 import { VendoredLayer } from '../node-fs/memory-file-system';
+import { decompressVendoredFile } from './vendored-decompress';
 
 import type { MemoryFileSystem } from '../node-fs/memory-file-system';
 

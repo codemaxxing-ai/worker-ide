@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from 'vitest';
 
+import { SubAgentWorker } from '../../../durable/sub-agent-worker';
 import { execute } from './sub-agent';
 import { createMockContext, createMockSendEvent } from './test-helpers';
-import { SubAgentWorker } from '../../../durable/sub-agent-worker';
 
 // These tests verify the delegation contract; loading the real Think agent
 // during a tool test makes the dynamic import depend on CI runner speed.

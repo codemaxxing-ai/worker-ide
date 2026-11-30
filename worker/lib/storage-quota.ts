@@ -2,8 +2,8 @@ import { drizzle } from 'drizzle-orm/d1';
 
 import { EFFECTIVE_LIMIT_PROJECT_STORAGE_QUOTA_BYTES } from '@shared/limits';
 
-import { getEffectiveLimit } from './limits';
 import * as schema from '../db/auth-schema';
+import { getEffectiveLimit } from './limits';
 
 /**
  * Resolve the effective storage quota (in bytes) for a project.

@@ -7,8 +7,11 @@ import { z } from 'zod';
 import { ToolExecutionError } from '@shared/tool-errors';
 import { runWithProjectStub } from '@worker/lib/project-fs';
 
+import { withSpan } from '../../../lib/tracing';
+import { sanitizeToolInput, summarizeToolResult } from '../agent-logger';
 import { cancellableWorkerLoader } from '../cancellable-worker-loader';
 import { CompletionReviewRecorder } from '../completion-review';
+import { createConfiguredMcpConnectors } from '../mcp';
 import { readTodos } from '../tool-executor';
 import { toolOutputError } from '../tool-failure-guard';
 import * as assetSettingsGetTool from './asset-settings-get';
@@ -34,9 +37,6 @@ import * as todosUpdateTool from './todos-update';
 import * as userQuestionTool from './user-question';
 import { closeToolInputSchema, coerceToObject, validateAndCoerceToolInput } from './validate-tool-input';
 import * as webFetchTool from './web-fetch';
-import { withSpan } from '../../../lib/tracing';
-import { sanitizeToolInput, summarizeToolResult } from '../agent-logger';
-import { createConfiguredMcpConnectors } from '../mcp';
 
 import type { AgentLogger } from '../agent-logger';
 import type { CompletionReviewContext } from '../completion-review';

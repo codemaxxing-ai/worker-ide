@@ -2,8 +2,8 @@ import { fn } from 'storybook/test';
 
 import { DiffFloatingBar } from './diff-floating-bar';
 
-import type { DiffFloatingBarProperties } from './diff-floating-bar';
 import type { ChangeGroup } from '../lib/diff-decorations';
+import type { DiffFloatingBarProperties } from './diff-floating-bar';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 function createMockChangeGroups(count: number): ChangeGroup[] {

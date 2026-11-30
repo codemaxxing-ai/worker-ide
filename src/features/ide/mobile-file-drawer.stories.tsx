@@ -3,8 +3,8 @@ import { expect, userEvent, within } from 'storybook/test';
 
 import { useStore } from '@/lib/store';
 
-import { MobileFileDrawer } from './mobile-file-drawer';
 import { Button } from '../../components/ui/button';
+import { MobileFileDrawer } from './mobile-file-drawer';
 
 import type { Meta, StoryObj } from '@storybook/react-vite';
 

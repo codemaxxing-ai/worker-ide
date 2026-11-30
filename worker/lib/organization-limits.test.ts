@@ -4,8 +4,8 @@ import { beforeAll, describe, expect, it } from 'vitest';
 
 import { ENTITLEMENT_USER_MAX_FREE_ORGS } from '@shared/entitlements';
 
-import { getCurrentFreeOrganizationCount, shouldBlockOrganizationCreate } from './organization-limits';
 import * as schema from '../db/auth-schema';
+import { getCurrentFreeOrganizationCount, shouldBlockOrganizationCreate } from './organization-limits';
 
 const database = drizzle(env.DB, { schema });
 

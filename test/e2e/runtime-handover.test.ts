@@ -1,8 +1,8 @@
 import { hc } from 'hono/client';
 
-import { expect, test } from './test-fixtures';
 import { WORKER_MODULE_BYTE_BUDGET } from '../../shared/worker-resource-budget';
 import { localFetch } from '../local-https';
+import { expect, test } from './test-fixtures';
 
 import type { ApiRoutes } from '../../worker/routes';
 

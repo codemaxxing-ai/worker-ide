@@ -11,6 +11,17 @@ import {
 } from '@shared/types';
 import { fs } from '@worker/lib/project-fs';
 
+import {
+	changeSetFiles,
+	changeSets,
+	reviewEntries,
+	reviewEntrySources,
+	reviewResolutions,
+	sessionPendingChangeIndex,
+	sessionPendingChanges,
+} from '../../durable/db/schema';
+import { coordinatorNamespace, filesystemNamespace } from '../../lib/durable-object-namespaces';
+import { toDurableObjectId } from '../../lib/project-id';
 import { accumulatePendingChange } from './pending-changes';
 import {
 	areSamePendingChange,
@@ -24,17 +35,6 @@ import {
 	stringify,
 	toReviewEntry,
 } from './review-queue-model';
-import {
-	changeSetFiles,
-	changeSets,
-	reviewEntries,
-	reviewEntrySources,
-	reviewResolutions,
-	sessionPendingChangeIndex,
-	sessionPendingChanges,
-} from '../../durable/db/schema';
-import { coordinatorNamespace, filesystemNamespace } from '../../lib/durable-object-namespaces';
-import { toDurableObjectId } from '../../lib/project-id';
 
 import type { AgentDatabase } from '../../durable/db';
 

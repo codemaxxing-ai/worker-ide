@@ -5,10 +5,10 @@ import { beforeAll, describe, expect, it, vi } from 'vitest';
 
 import { ENTITLEMENT_ORG_MAX_RUNNING_CONTAINERS } from '@shared/entitlements';
 
+import * as schema from '../db/auth-schema';
 import { organizationContainerCapacityNamespace } from './durable-object-namespaces';
 import { ProjectContainerAdmission } from './project-container-admission';
 import { generateProjectId } from './project-id';
-import * as schema from '../db/auth-schema';
 
 import type { ContainerRuntimeInfo } from '@cloudflare/computer/backends/container';
 

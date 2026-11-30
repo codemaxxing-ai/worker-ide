@@ -2,11 +2,6 @@ import { env } from 'cloudflare:workers';
 import { Hono } from 'hono';
 import { cors } from 'hono/cors';
 
-import { registerAuthRoutes } from './auth';
-import { registerDevelopmentAuthRoutes, registerDevelopmentTestRoutes } from './development';
-import { registerPreviewAccessRoutes } from './preview-access';
-import { projectApp } from './project-app';
-import { requireSameOriginUnsafeMethods } from './security';
 import { analyticsMiddleware } from '../lib/analytics-middleware';
 import { requireAuth } from '../lib/auth-middleware';
 import { getDomainConfiguration } from '../lib/domain-configuration';
@@ -16,6 +11,11 @@ import { orgRoutes } from '../routes/org-routes';
 import { publicRootRoutes, protectedRootRoutes } from '../routes/root-routes';
 import { transferRoutes } from '../routes/transfer-routes';
 import { userRoutes } from '../routes/user-routes';
+import { registerAuthRoutes } from './auth';
+import { registerDevelopmentAuthRoutes, registerDevelopmentTestRoutes } from './development';
+import { registerPreviewAccessRoutes } from './preview-access';
+import { projectApp } from './project-app';
+import { requireSameOriginUnsafeMethods } from './security';
 
 import type { AuthedEnvironment } from '../types';
 import type { MiddlewareHandler } from 'hono';

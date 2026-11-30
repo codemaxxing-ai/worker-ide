@@ -16,10 +16,6 @@ import { resolveAssetSettings } from '@shared/types';
 import { isWorkerResourceLimit } from '@shared/worker-resource-budget';
 import { fs } from '@worker/lib/project-fs';
 
-import { bundleFiles } from './bundle-service';
-import { BundleDependencyError } from './bundler-client';
-import { parseDependencyErrorsFromMessage } from './dependency-error-parser';
-import { processHTML, toEsbuildTsconfigRaw, transformModule, type FileSystem } from './transform-service';
 import { coordinatorNamespace } from '../lib/durable-object-namespaces';
 import { stripPreviewRequestCredentials } from '../lib/preview-request-headers';
 import { finalizePreviewResponse, PREVIEW_ROBOTS_HEADER_VALUE } from '../lib/preview-response-headers';
@@ -35,8 +31,12 @@ import {
 import { readBindingsConfig } from '../lib/protected-files';
 import { resolveStorageQuotaForProject } from '../lib/storage-quota';
 import { withSpan } from '../lib/tracing';
+import { bundleFiles } from './bundle-service';
+import { BundleDependencyError } from './bundler-client';
+import { parseDependencyErrorsFromMessage } from './dependency-error-parser';
 import { serveExternalModule } from './static-preview/external-modules';
 import { cleanBuildErrorMessage, resolveOriginalLocationFromStack } from './static-preview/preview-errors';
+import { processHTML, toEsbuildTsconfigRaw, transformModule, type FileSystem } from './transform-service';
 
 import type { ResolvedAssetSettings, ServerError } from '@shared/types';
 import type { ServerMessage } from '@shared/ws-messages';

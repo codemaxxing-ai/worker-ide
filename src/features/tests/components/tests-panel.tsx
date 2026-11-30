@@ -8,8 +8,8 @@ import { Tooltip } from '@/components/ui/tooltip';
 import { useFileTargetOpener } from '@/lib/file-target';
 import { cn } from '@/lib/utils';
 
-import { TestFileItem } from './test-file-item';
 import { useRunTests, useTestDiscovery, useTestResults } from '../hooks/use-test-run';
+import { TestFileItem } from './test-file-item';
 
 import type { TestFileResult, TestRunResponse } from '@shared/types';
 

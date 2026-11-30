@@ -3,8 +3,8 @@ import { expect, fn, userEvent, within } from 'storybook/test';
 
 import { DEFAULT_AI_MODEL } from '@shared/constants';
 
-import { AgentPanel } from './panel';
 import { AgentRuntimeContext } from '../agent-runtime-context';
+import { AgentPanel } from './panel';
 
 import type { InputSegment } from '../../lib/input-segments';
 import type { ImageAttachment } from '../agent-runtime-context';

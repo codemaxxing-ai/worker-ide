@@ -4,8 +4,6 @@ import { drizzle } from 'drizzle-orm/d1';
 
 import { readContainerCapacityError } from '@shared/container-capacity';
 
-import { PROJECT_ROOT } from './project-context';
-import { hasValidWebSocketOrigin } from './security';
 import * as authSchema from '../db/auth-schema';
 import { trackPreviewRequest } from '../lib/analytics';
 import { getDomainConfiguration } from '../lib/domain-configuration';
@@ -27,6 +25,8 @@ import { finalizePreviewResponse } from '../lib/preview-response-headers';
 import { DEV_PREVIEW_SECRET } from '../lib/preview-secret';
 import { runWithProjectStub } from '../lib/project-fs';
 import { toDurableObjectId } from '../lib/project-id';
+import { PROJECT_ROOT } from './project-context';
+import { hasValidWebSocketOrigin } from './security';
 
 /**
  * Handle all requests on flat signed project hosts under CONTENT_ORIGIN.

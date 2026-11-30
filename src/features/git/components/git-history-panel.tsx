@@ -6,9 +6,9 @@ import { createApiClient } from '@/lib/api-client';
 import { throwApiError } from '@/lib/api-error';
 import { cn } from '@/lib/utils';
 
+import { computeGraphLayout } from '../lib/git-graph-layout';
 import { GitCommitDetail } from './git-commit-detail';
 import { GitHistoryGraph } from './git-history-graph';
-import { computeGraphLayout } from '../lib/git-graph-layout';
 
 import type { GitCommitEntry, GitFileDiff } from '@shared/types';
 

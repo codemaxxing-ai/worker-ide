@@ -15,6 +15,7 @@
  * entirely inside a single workerd isolate alongside esbuild-wasm.
  */
 
+import { withSpan } from '../../lib/tracing';
 import { runBuildApp } from './build-app';
 import { resolveConfig } from './config/resolve-config';
 import { toEsbuildDefine } from './define';
@@ -27,7 +28,6 @@ import { PluginContainer } from './plugin-container';
 import { seedNodeModules } from './runtime/seed-node-modules';
 import { parseAst } from './vite-shim/index';
 import { runWithViteHostServices } from './vite-shim/services';
-import { withSpan } from '../../lib/tracing';
 
 import type { BundleResult, EnvironmentBundle } from './esbuild-bridge';
 import type { Esbuild } from './esbuild-runtime';

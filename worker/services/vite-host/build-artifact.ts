@@ -11,12 +11,12 @@ import { WorkerEntrypoint } from 'cloudflare:workers';
 import { SNAPSHOT_EXCLUDED_DIRECTORIES } from '@shared/constants';
 import { isWorkerResourceLimit } from '@shared/worker-resource-budget';
 
-import { getRuntimeById } from './runtimes/registry';
-import { parseRuntimeBuild } from './runtimes/runtime-build';
 import { filesystemNamespace } from '../../lib/durable-object-namespaces';
 import { toDurableObjectId } from '../../lib/project-id';
 import { hashSnapshot } from '../../lib/snapshot-hash';
 import { withSpan } from '../../lib/tracing';
+import { getRuntimeById } from './runtimes/registry';
+import { parseRuntimeBuild } from './runtimes/runtime-build';
 
 import type { BuildMode } from './runtimes/types';
 

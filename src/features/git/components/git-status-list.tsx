@@ -4,8 +4,8 @@ import { useState } from 'react';
 import { Tooltip } from '@/components/ui/tooltip';
 import { cn } from '@/lib/utils';
 
-import { GitFileItem } from './git-file-item';
 import { groupStatusEntries } from '../lib/status-helpers';
+import { GitFileItem } from './git-file-item';
 
 import type { GitStatusEntry } from '@shared/types';
 

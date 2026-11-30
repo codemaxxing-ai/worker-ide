@@ -3,15 +3,15 @@ import { drizzle } from 'drizzle-orm/d1';
 import { HttpErrorCode } from '@shared/http-errors';
 import { generateHumanId } from '@shared/human-id';
 
-import { enforceProjectLimit, requireProjectOrganization } from './project-access';
-import { loadCommitAuthor, registerProject } from './project-setup';
-import { buildSeedFiles } from './seed-files';
 import * as authSchema from '../../db/auth-schema';
 import { trackProjectEvent } from '../../lib/analytics';
 import { filesystemNamespace } from '../../lib/durable-object-namespaces';
 import { httpError } from '../../lib/http-error';
 import { generateProjectId } from '../../lib/project-id';
 import { getTemplate } from '../../templates';
+import { enforceProjectLimit, requireProjectOrganization } from './project-access';
+import { loadCommitAuthor, registerProject } from './project-setup';
+import { buildSeedFiles } from './seed-files';
 
 interface CreateProjectOptions {
 	databaseBinding: D1Database;

@@ -5,13 +5,13 @@
  */
 import { describe, expect, it } from 'vitest';
 
+import { getTemplate } from '../../../templates';
+import { stripIdeManagedConfig } from '../runtimes/vinext';
+import { ViteHost } from '../vite-host';
 import { serveDevelopmentModule } from './development-module-server';
 import { runWithHostDevelopmentMode } from './host-development-mode';
 import { seedVinextRuntime } from './seed-vinext-runtime';
 import { SERVER_RUNTIME_EXTERNALS } from './server-externals';
-import { getTemplate } from '../../../templates';
-import { stripIdeManagedConfig } from '../runtimes/vinext';
-import { ViteHost } from '../vite-host';
 
 const APP_ROUTER_ENTRY = '/__vinext__/dist/server/app-router-entry.js';
 

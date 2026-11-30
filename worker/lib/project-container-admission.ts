@@ -3,8 +3,8 @@ import { drizzle } from 'drizzle-orm/d1';
 
 import { ContainerLimitReachedError } from '@shared/container-capacity';
 
-import { organizationContainerCapacityNamespace } from './durable-object-namespaces';
 import * as schema from '../db/auth-schema';
+import { organizationContainerCapacityNamespace } from './durable-object-namespaces';
 
 import type { ContainerRuntimeInfo } from '@cloudflare/computer/backends/container';
 

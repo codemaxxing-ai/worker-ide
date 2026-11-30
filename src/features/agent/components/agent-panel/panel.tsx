@@ -14,12 +14,6 @@ import { cn } from '@/lib/utils';
 import { defaultAgentSettings, pendingAgentQuestion } from '@shared/agent-chat';
 import { getModelLimits } from '@shared/constants';
 
-import { AgentComposer } from './agent-composer';
-import { AgentStatus } from './agent-status';
-import { AgentTranscript } from './agent-transcript';
-import { AgentBranchDialog } from './branch-dialog';
-import { ContextRing } from './context-ring';
-import { AgentSessionList } from './session-list';
 import { downloadDebugLog } from '../../api/debug-log';
 import { useAgentHistory } from '../../hooks/use-agent-history';
 import { useAgentSessions } from '../../hooks/use-agent-sessions';
@@ -31,6 +25,12 @@ import { prepareAgentSubmission, acknowledgeAgentSubmission } from '../../lib/ag
 import { useAgentRuntime } from '../agent-runtime-context';
 import { ChangedFilesSummary } from '../changed-files-summary';
 import { RevertConfirmDialog } from '../revert-confirm-dialog';
+import { AgentComposer } from './agent-composer';
+import { AgentStatus } from './agent-status';
+import { AgentTranscript } from './agent-transcript';
+import { AgentBranchDialog } from './branch-dialog';
+import { ContextRing } from './context-ring';
+import { AgentSessionList } from './session-list';
 
 import type { AgentMessage, ChatConfiguration, ChatState } from '@shared/agent-chat';
 import type { SessionSummary } from '@shared/agent-state';

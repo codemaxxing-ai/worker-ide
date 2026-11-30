@@ -5,8 +5,8 @@ import { describe, expect, it, vi } from 'vitest';
 
 import { DEFAULT_AI_MODEL, getModelLimits } from '@shared/constants';
 
-import { checkHarnessContext, configureHarnessSession, readHarnessHistoryPage, withHarnessContextBudget } from './harness-session';
 import { ProjectAgent } from '../../durable/project-agent';
+import { checkHarnessContext, configureHarnessSession, readHarnessHistoryPage, withHarnessContextBudget } from './harness-session';
 
 import type { LanguageModelV4 } from '@ai-sdk/provider';
 

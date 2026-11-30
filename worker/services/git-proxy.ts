@@ -1,5 +1,5 @@
-import { repoNameForProject } from './artifacts-repo';
 import { verifyGitToken } from '../lib/git-token';
+import { repoNameForProject } from './artifacts-repo';
 
 /**
  * Proxy Git Smart HTTP requests from the `git.<domain>` host to the project's

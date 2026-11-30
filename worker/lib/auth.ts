@@ -15,11 +15,11 @@ import {
 } from '@shared/constants';
 import { EFFECTIVE_LIMIT_ORG_MAX_MEMBERS, EFFECTIVE_LIMIT_ORG_MAX_PENDING_INVITATIONS } from '@shared/limits';
 
+import * as schema from '../db/auth-schema';
 import { trackAuthEvent } from './analytics';
 import { getEffectiveLimit } from './limits';
 import { shouldBlockOrganizationCreate } from './organization-limits';
 import { sessionReauthentication } from './session-reauthentication';
-import * as schema from '../db/auth-schema';
 
 interface AuthEnvironment {
 	DB: D1Database;

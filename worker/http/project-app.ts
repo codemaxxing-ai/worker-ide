@@ -4,8 +4,6 @@ import { and, eq } from 'drizzle-orm';
 import { drizzle } from 'drizzle-orm/d1';
 import { Hono } from 'hono';
 
-import { parseProjectRoute, PROJECT_ROOT } from './project-context';
-import { UNSAFE_METHODS, hasValidAppRequestOrigin, hasValidWebSocketOrigin } from './security';
 import * as authSchema from '../db/auth-schema';
 import { getDomainConfiguration } from '../lib/domain-configuration';
 import { projectAgentNamespace, coordinatorNamespace, filesystemNamespace } from '../lib/durable-object-namespaces';
@@ -13,6 +11,8 @@ import { runWithProjectStub } from '../lib/project-fs';
 import { toDurableObjectId } from '../lib/project-id';
 import { apiRoutes } from '../routes';
 import { developmentTestRoutes } from '../routes/development-test-routes';
+import { parseProjectRoute, PROJECT_ROOT } from './project-context';
+import { UNSAFE_METHODS, hasValidAppRequestOrigin, hasValidWebSocketOrigin } from './security';
 
 import type { AppEnvironment } from '../types';
 

@@ -9,8 +9,8 @@
  * dedicated `vite-host` worker so this module — and anything that imports the
  * runtime registry — never loads esbuild-wasm or the ~20 MB of vendored source.
  */
-import { buildHmrGlue } from './shared';
 import { routeAppRequest } from '../runtime/app-runtime';
+import { buildHmrGlue } from './shared';
 
 import type { ArtifactFrameworkRuntime, RuntimeRouteContext } from './types';
 

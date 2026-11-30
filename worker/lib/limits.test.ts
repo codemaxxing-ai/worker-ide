@@ -17,8 +17,8 @@ import {
 	EFFECTIVE_LIMIT_USER_MAX_FREE_ORGANIZATIONS,
 } from '@shared/limits';
 
-import { getEffectiveLimit } from './limits';
 import * as schema from '../db/auth-schema';
+import { getEffectiveLimit } from './limits';
 
 const database = drizzle(env.DB, { schema });
 

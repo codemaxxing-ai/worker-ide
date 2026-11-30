@@ -5,8 +5,8 @@ import { runWithProjectStub } from '@worker/lib/project-fs';
 import { accumulatePendingChange } from './pending-changes';
 import { addFileToSnapshot } from './snapshot-manager';
 
-import type { AgentDebugLog } from './agent-logger';
 import type { ProjectFilesystem } from '../../durable/project-filesystem';
+import type { AgentDebugLog } from './agent-logger';
 import type { ChatConfiguration } from '@shared/agent-chat';
 import type { PendingFileChange } from '@shared/types';
 

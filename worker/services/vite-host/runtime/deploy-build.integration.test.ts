@@ -10,10 +10,10 @@ import { describe, expect, it } from 'vitest';
 
 import { WORKERS_COMPATIBILITY_DATE } from '@shared/constants';
 
-import { routeAppRequest } from './app-runtime';
-import { getServerEntrypoint, serverModulesFromOutput } from './loader-runner';
 import { getTemplate } from '../../../templates';
 import { buildVinext } from '../runtimes/vinext-build';
+import { routeAppRequest } from './app-runtime';
+import { getServerEntrypoint, serverModulesFromOutput } from './loader-runner';
 
 /** Production (deploy) build of the vinext runtime from a project snapshot. */
 const buildVinextForDeploy = (snapshot: Record<string, string>) => buildVinext(snapshot, { hostDevelopment: false });

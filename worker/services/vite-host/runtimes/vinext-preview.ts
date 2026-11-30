@@ -5,7 +5,6 @@ import { SNAPSHOT_EXCLUDED_DIRECTORIES, STORAGE_BINDING_NAME, WORKERS_COMPATIBIL
 import { isPreviewStylePath, normalizePreviewPath } from '@shared/preview-path';
 import { isWorkerResourceLimit } from '@shared/worker-resource-budget';
 
-import { DEVELOPMENT_STYLE_PREFIX } from './shared';
 import { toBundleServerError } from '../../../lib/build-server-error';
 import { coordinatorNamespace, filesystemNamespace } from '../../../lib/durable-object-namespaces';
 import { stripPreviewRequestCredentials } from '../../../lib/preview-request-headers';
@@ -16,6 +15,7 @@ import { withSpan } from '../../../lib/tracing';
 import { getBuildArtifact } from '../build-artifact-client';
 import { DEPENDENCY_PREFIX, DEPENDENCY_VERSION_PARAM, isDevelopmentModuleRequest } from '../runtime/development-module-server';
 import { getServerEntrypoint, serverModulesFromOutput } from '../runtime/loader-runner';
+import { DEVELOPMENT_STYLE_PREFIX } from './shared';
 
 import type { ArtifactFrameworkRuntime, RuntimeBuild } from './types';
 import type { ServerError } from '@shared/types';

@@ -1,8 +1,8 @@
 import { test as baseTest } from 'playwright/test';
 
+import { browserLaunchOptions } from '../browser-launch';
 import { serveBuiltEditor } from './built-editor';
 import { cleanupProjects, gotoIDE } from './helpers';
-import { browserLaunchOptions } from '../browser-launch';
 
 import type { IDEOptions } from './helpers';
 
