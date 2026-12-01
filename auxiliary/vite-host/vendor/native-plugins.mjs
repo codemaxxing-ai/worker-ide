@@ -12568,7 +12568,18 @@ var init_node_os_shim = __esm({
 
 // worker/services/vite-host/runtime/es-module-lexer-shim.ts
 function makeImport(name, type2, index, length, dynamic) {
-  return { n: name, t: type2, s: index, e: index + length, ss: index, se: index + length, d: dynamic ? index : -1, a: -1 };
+  return {
+    specifier: name,
+    type: dynamic ? "dynamic" : "static",
+    n: name,
+    t: type2,
+    s: index,
+    e: index + length,
+    ss: index,
+    se: index + length,
+    d: dynamic ? index : -1,
+    a: -1
+  };
 }
 function parse7(code2, _name) {
   const imports = [];

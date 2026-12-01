@@ -6,10 +6,10 @@
  * reimplement the small surface `@vitejs/plugin-rsc` uses: `init` (a resolved
  * promise) and `parse(code)` returning `[imports, exports]`.
  *
- * Consumers read only `import.n` (the specifier) and `import.t` (static vs
- * dynamic). A tolerant regex scan — matching the lexer's own forgiving,
- * non-AST nature — extracts those precisely while ignoring TypeScript/JSX
- * syntax that a strict parser would reject.
+ * The current RSC plugin reads the lexer's v3 `specifier` and `type` fields.
+ * Keep the older `n` and `t` fields for existing host consumers. A tolerant
+ * regex scan extracts these while ignoring TypeScript/JSX syntax that a strict
+ * parser would reject.
  */
 
 /** Mirrors `es-module-lexer`'s `ImportType` enum (subset). */
@@ -20,6 +20,9 @@ export const ImportType = {
 } as const;
 
 export interface ImportSpecifier {
+	/** v3 module specifier and import kind, consumed by the RSC plugin. */
+	specifier: string | undefined;
+	type: 'static' | 'dynamic';
 	/** Statically-resolvable module specifier, or undefined. */
 	n: string | undefined;
 	/** Import kind: 1 static, 2 dynamic, 3 import.meta. */
@@ -59,7 +62,18 @@ const EXPORT_DEFAULT_RE = /\bexport\s+default\b/g;
 const EXPORT_NAMED_RE = /\bexport\s*\{([^}]*)\}/g;
 
 function makeImport(name: string | undefined, type: number, index: number, length: number, dynamic: boolean): ImportSpecifier {
-	return { n: name, t: type, s: index, e: index + length, ss: index, se: index + length, d: dynamic ? index : -1, a: -1 };
+	return {
+		specifier: name,
+		type: dynamic ? 'dynamic' : 'static',
+		n: name,
+		t: type,
+		s: index,
+		e: index + length,
+		ss: index,
+		se: index + length,
+		d: dynamic ? index : -1,
+		a: -1,
+	};
 }
 
 /** Parse module imports/exports. Returns `[imports, exports, facade]`. */

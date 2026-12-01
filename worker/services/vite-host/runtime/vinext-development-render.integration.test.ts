@@ -19,7 +19,8 @@ import { getServerEntrypoint, serverModulesFromOutput } from './loader-runner';
 const FILES = {
 	'/app/page.tsx': 'export default function Page() { return <h1>Hello vinext</h1>; }',
 	'/app/layout.tsx':
-		'export default function RootLayout({ children }: { children: React.ReactNode }) { return (<html><body>{children}</body></html>); }',
+		'import "./globals.css"; export default function RootLayout({ children }: { children: React.ReactNode }) { return (<html><body>{children}</body></html>); }',
+	'/app/globals.css': 'h1 { color: rebeccapurple; }',
 	'/package.json': JSON.stringify({ name: 'demo', type: 'module' }),
 };
 
@@ -42,5 +43,10 @@ describe('vinext App Router render (development/preview)', () => {
 		expect(response.status).toBe(200);
 		expect(body).toContain('<h1>Hello vinext</h1>');
 		expect(body).not.toContain('__next_error__');
+		expect(body).toMatch(/<link\b[^>]*rel="stylesheet"/);
+		expect(body).toContain('href="/index.css"');
+		const stylesheet = await routeAppRequest(new Request('https://example.com/index.css'), { clientOutput: build.clientOutput, server });
+		expect(stylesheet.headers.get('Content-Type')).toBe('text/css');
+		expect(await stylesheet.text()).toContain('rebeccapurple');
 	}, 180_000);
 });
