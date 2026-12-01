@@ -32,6 +32,7 @@ import { coordinatorNamespace } from '../lib/durable-object-namespaces';
 import { applyManagedConfiguration } from '../lib/managed-configuration';
 import { nativeBuildSchema } from '../lib/native-build';
 import { collectNativePreviewSource } from '../lib/native-preview-source';
+import { restoreNativePreviewWebSocketProtocol } from '../lib/native-preview-websocket';
 import { waitForNativeRuntime } from '../lib/native-runtime-readiness';
 import { ProjectContainerAdmission } from '../lib/project-container-admission';
 import { runWithProjectFs } from '../lib/project-fs';
@@ -524,12 +525,11 @@ export class ProjectFilesystem extends DurableObject<Env> implements ProjectFile
 		const url = new URL(request.url);
 		url.protocol = 'http:';
 		const forwarded = new Request(url, request);
-		if (import.meta.env.DEV) {
-			const protocol = forwarded.headers.get('Sec-WebSocket-Protocol');
-			if (protocol?.startsWith('worker-ide-vite')) forwarded.headers.set('Sec-WebSocket-Protocol', protocol.slice('worker-ide-'.length));
-		}
+		const protocol = import.meta.env.DEV ? (forwarded.headers.get('Sec-WebSocket-Protocol') ?? undefined) : undefined;
+		if (protocol?.startsWith('worker-ide-vite')) forwarded.headers.set('Sec-WebSocket-Protocol', protocol.slice('worker-ide-'.length));
 		try {
-			return await this.getWorkspaceContainer().fetchPort(5173, forwarded);
+			const response = await this.getWorkspaceContainer().fetchPort(5173, forwarded);
+			return restoreNativePreviewWebSocketProtocol(response, protocol);
 		} catch (error) {
 			this.nativePreviewConfiguration = undefined;
 			throw error;
