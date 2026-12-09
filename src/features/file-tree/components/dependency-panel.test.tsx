@@ -67,6 +67,7 @@ describe('DependencyPanel accessibility', () => {
 		expect(screen.getByLabelText('Remove react')).toBeInTheDocument();
 		expect(screen.getByLabelText('Edit version for zustand')).toBeInTheDocument();
 		expect(screen.getByLabelText('Remove zustand')).toBeInTheDocument();
+		expect(screen.getByRole('option', { name: 'react@19.0.0' })).toBeInTheDocument();
 	});
 
 	it('action buttons are not in the tab order', async () => {

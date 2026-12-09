@@ -286,6 +286,28 @@ export function EditorArea({ projectId, resolvedTheme, editorState, onSelectFile
 	);
 }
 
+function highlightDependenciesPanel() {
+	requestAnimationFrame(() => {
+		const panel = document.querySelector('#dependencies-panel');
+		if (!panel?.animate) return;
+		for (const animation of panel.getAnimations()) {
+			if (animation.id === 'dependencies-panel-highlight') animation.cancel();
+		}
+		const highlight = {
+			backgroundColor: 'color-mix(in srgb, var(--color-accent) 15%, transparent)',
+			boxShadow: 'inset 0 0 0 2px var(--color-accent)',
+		};
+		panel.animate(
+			[highlight, { ...highlight, offset: 0.25 }, { backgroundColor: 'transparent', boxShadow: 'inset 0 0 0 2px transparent' }],
+			{
+				id: 'dependencies-panel-highlight',
+				duration: 1800,
+				easing: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'steps(1, end)' : 'ease-out',
+			},
+		);
+	});
+}
+
 function ProtectedFileBanner({ path }: { path: string }) {
 	const showDependenciesPanel = useStore((state) => state.showDependenciesPanel);
 	const mobileFileTreeOpen = useStore((state) => state.mobileFileTreeOpen);
@@ -309,6 +331,7 @@ function ProtectedFileBanner({ path }: { path: string }) {
 					onClick={() => {
 						showDependenciesPanel();
 						if (isMobile && !mobileFileTreeOpen) toggleMobileFileTree();
+						highlightDependenciesPanel();
 					}}
 					className="
 						cursor-pointer text-accent underline

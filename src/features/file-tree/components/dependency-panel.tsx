@@ -225,7 +225,7 @@ function DependencyPanel({ projectId, collapsed = false, onToggle, className }: 
 	}
 
 	return (
-		<div className={cn('flex flex-col', className)}>
+		<div id="dependencies-panel" className={cn('flex flex-col', className)}>
 			<button
 				type="button"
 				onClick={onToggle}
@@ -357,6 +357,7 @@ function DependencyPanel({ projectId, collapsed = false, onToggle, className }: 
 						<div key={entry.name} className="flex flex-col">
 							<div
 								role="option"
+								aria-label={`${entry.name}@${entry.version}`}
 								data-local-focus="true"
 								tabIndex={index === 0 ? 0 : -1}
 								aria-selected={editingName === entry.name}

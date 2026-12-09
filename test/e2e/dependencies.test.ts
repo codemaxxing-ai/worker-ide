@@ -8,15 +8,22 @@ test('the package manifest opens dependencies from another sidebar view', async 
 	await expect(page.getByRole('button', { name: 'Add dependency', exact: true })).toHaveCount(0);
 	await page.getByRole('button', { name: 'Open Dependencies panel', exact: true }).click();
 	await expect(page.getByRole('button', { name: 'Add dependency', exact: true })).toBeVisible();
+	const panel = page.locator('#dependencies-panel');
+	await expect(panel).not.toHaveCSS('box-shadow', 'none');
+	await expect(panel).toHaveCSS('box-shadow', 'none');
+	await page.getByRole('button', { name: 'Open Dependencies panel', exact: true }).click();
+	await expect(panel).not.toHaveCSS('box-shadow', 'none');
 });
 
 test('the package manifest opens the dependency drawer on mobile', async ({ page }) => {
 	await gotoIDE(page);
 	await page.getByRole('treeitem', { name: 'package.json', exact: true }).click();
 	await page.setViewportSize({ width: 390, height: 844 });
+	await page.emulateMedia({ reducedMotion: 'reduce' });
 	await page.getByRole('button', { name: 'Open Dependencies panel', exact: true }).click();
 	await expect(page.getByRole('dialog', { name: 'File Explorer', exact: true })).toBeVisible();
 	await expect(page.getByRole('button', { name: 'Add dependency', exact: true })).toBeVisible();
+	await expect(page.locator('#dependencies-panel')).not.toHaveCSS('box-shadow', 'none');
 });
 
 test('dependencies can be added, edited, reopened, and removed', async ({ page }) => {
