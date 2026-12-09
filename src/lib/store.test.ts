@@ -1,6 +1,6 @@
 import { describe, expect, it, beforeEach } from 'vitest';
 
-import { useStore } from './store';
+import { useStore, type SidebarView } from './store';
 
 // Reset store before each test
 beforeEach(() => {
@@ -838,6 +838,15 @@ describe('UI slice', () => {
 		expect(useStore.getState().dependenciesPanelVisible).toBe(false);
 		useStore.getState().showDependenciesPanel();
 		expect(useStore.getState().dependenciesPanelVisible).toBe(true);
+	});
+
+	it.each<SidebarView>(['git', 'tests'])('reveals dependencies when the %s sidebar is active', (view) => {
+		useStore.setState({ activeSidebarView: view, dependenciesPanelVisible: false });
+
+		useStore.getState().showDependenciesPanel();
+
+		expect(useStore.getState().dependenciesPanelVisible).toBe(true);
+		expect(useStore.getState().activeSidebarView).toBe('explorer');
 	});
 
 	it('switches mobile to the editor when showing a git diff', () => {

@@ -48,6 +48,7 @@ function DependencyPanel({ projectId, collapsed = false, onToggle, className }: 
 			.map(([name, version]) => ({ name, version: String(version) }))
 			.toSorted((a, b) => a.name.localeCompare(b.name));
 	}, [depsQuery.data]);
+	const dependencyCount = depsQuery.isPending ? '…' : depsQuery.isError ? '—' : dependencies.length;
 
 	const saveDependencies = useCallback(
 		async (entries: DependencyEntry[]) => {
@@ -218,7 +219,7 @@ function DependencyPanel({ projectId, collapsed = false, onToggle, className }: 
 				<ChevronUp className="size-3.5" />
 				<Package className="size-3" />
 				<span className="flex-1 text-left">Dependencies</span>
-				<span className="text-3xs text-text-secondary tabular-nums">{dependencies.length}</span>
+				<span className="text-3xs text-text-secondary tabular-nums">{dependencyCount}</span>
 			</button>
 		);
 	}
@@ -237,10 +238,32 @@ function DependencyPanel({ projectId, collapsed = false, onToggle, className }: 
 				<ChevronDown className="size-3.5" />
 				<Package className="size-3" />
 				<span className="flex-1 text-left">Dependencies</span>
-				<span className="text-3xs text-text-secondary tabular-nums">{dependencies.length}</span>
+				<span className="text-3xs text-text-secondary tabular-nums">{dependencyCount}</span>
 			</button>
 
 			<div className="flex flex-col gap-0.5 px-1 pb-1.5">
+				{depsQuery.isPending && (
+					<p role="status" className="px-1.5 py-1 text-2xs text-text-secondary">
+						Loading dependencies…
+					</p>
+				)}
+				{depsQuery.isError && (
+					<div role="alert" className="flex items-center gap-2 px-1.5 py-1 text-2xs text-error">
+						<span>Failed to load dependencies.</span>
+						<button
+							id="retry-dependencies"
+							type="button"
+							onClick={() => void depsQuery.refetch()}
+							disabled={depsQuery.isFetching}
+							className="
+								cursor-pointer text-accent underline
+								disabled:opacity-50
+							"
+						>
+							Retry
+						</button>
+					</div>
+				)}
 				{isAdding ? (
 					<div className="flex flex-col gap-0.5">
 						<input
@@ -282,7 +305,7 @@ function DependencyPanel({ projectId, collapsed = false, onToggle, className }: 
 							setIsAdding(true);
 							requestAnimationFrame(() => nameInputReference.current?.focus());
 						}}
-						disabled={isLoading}
+						disabled={isLoading || !depsQuery.isSuccess}
 						className={`
 							flex h-6 cursor-pointer items-center gap-1.5 rounded-sm px-1.5 text-2xs
 							text-text-secondary

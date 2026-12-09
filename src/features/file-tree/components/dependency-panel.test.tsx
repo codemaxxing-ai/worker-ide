@@ -10,6 +10,7 @@ vi.mock('@/lib/api-client', () => ({
 }));
 
 import { getDependencyErrorCount, resetDependencyErrors, subscribeDependencyErrors } from '@/features/file-tree/dependency-error-store';
+import { fetchDependencies } from '@/lib/api-client';
 
 import { DependencyPanel } from './dependency-panel';
 
@@ -33,6 +34,28 @@ afterEach(() => {
 });
 
 describe('DependencyPanel accessibility', () => {
+	it('shows loading instead of an empty dependency count and blocks premature edits', () => {
+		vi.mocked(fetchDependencies).mockImplementationOnce(() => new Promise(() => {}));
+		renderWithQuery(<DependencyPanel projectId="test" />);
+
+		expect(screen.getByRole('status')).toHaveTextContent('Loading dependencies');
+		expect(screen.getByRole('button', { name: 'Add dependency' })).toBeDisabled();
+		expect(screen.queryByRole('button', { name: 'Dependencies 0' })).not.toBeInTheDocument();
+	});
+
+	it('reports a failed load and retries without showing an empty panel', async () => {
+		vi.mocked(fetchDependencies).mockRejectedValueOnce(new Error('Network unavailable'));
+		const user = userEvent.setup();
+		renderWithQuery(<DependencyPanel projectId="test" />);
+
+		expect(await screen.findByRole('alert')).toHaveTextContent('Failed to load dependencies');
+		expect(screen.getByRole('button', { name: 'Add dependency' })).toBeDisabled();
+		await user.click(screen.getByRole('button', { name: 'Retry' }));
+
+		expect(await screen.findByText('react')).toBeInTheDocument();
+		expect(screen.getByRole('button', { name: 'Add dependency' })).toBeEnabled();
+	});
+
 	it('edit and remove buttons have aria-labels', async () => {
 		renderWithQuery(<DependencyPanel projectId="test" />);
 

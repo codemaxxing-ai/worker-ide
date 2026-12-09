@@ -24,6 +24,8 @@ The editor runs at `https://localhost:3000`; signed previews use `*.content.loca
 
 Hono stays pinned to 4.13.1. Later patches change serialization types for recursive AI message metadata and break the inferred RPC responses. Verify frontend typechecking when updating Hono alongside the AI SDK.
 
+Keep the `@lezer/highlight` override aligned with the direct dependency. CodeMirror languages and editor themes must share one copy; mixed versions can silently remove syntax highlighting. The editor tests cover token colors in the bundled application.
+
 ## Choosing a test environment
 
 | Command                                       | Environment                                                           | Prerequisites                                                               |

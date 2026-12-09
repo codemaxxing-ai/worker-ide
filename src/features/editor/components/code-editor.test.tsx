@@ -5,6 +5,25 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { CodeEditor } from './code-editor';
 
 describe('CodeEditor', () => {
+	it.each([
+		['main.tsx', 'const greeting: string = "Hello";', 'const'],
+		['main.js', 'const greeting = "Hello";', 'const'],
+		['styles.css', 'body { color: red; }', 'color'],
+		['index.html', '<h1>Hello</h1>', 'h1'],
+		['package.json', '{"name": "demo"}', '"name"'],
+	])('highlights syntax in %s with the configured theme', (filename, value, token) => {
+		const { container, rerender } = render(<CodeEditor value={value} filename={filename} resolvedTheme="dark" />);
+		const highlightedToken = () => [...container.querySelectorAll('.cm-line span[class]')].find((element) => element.textContent === token);
+
+		expect(highlightedToken()).toBeDefined();
+		const darkClassName = highlightedToken()?.className;
+
+		rerender(<CodeEditor value={value} filename={filename} resolvedTheme="light" />);
+
+		expect(highlightedToken()).toBeDefined();
+		expect(highlightedToken()?.className).not.toBe(darkClassName);
+	});
+
 	it('does not emit onChange when external value updates replace the document', () => {
 		const handleChange = vi.fn();
 		const { rerender } = render(<CodeEditor value="const before = true;" filename="/src/main.ts" onChange={handleChange} />);

@@ -117,7 +117,7 @@ export const createUISlice: StateCreator<StoreState, [['zustand/devtools', never
 
 	toggleDependenciesPanel: () => set((state) => ({ dependenciesPanelVisible: !state.dependenciesPanelVisible })),
 
-	showDependenciesPanel: () => set({ dependenciesPanelVisible: true }),
+	showDependenciesPanel: () => set({ dependenciesPanelVisible: true, activeSidebarView: 'explorer' }),
 
 	showUtilityPanel: (tab) => set({ utilityPanelVisible: true, activeUtilityTab: tab }),
 

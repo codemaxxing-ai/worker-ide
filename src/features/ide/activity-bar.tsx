@@ -26,6 +26,7 @@ function ActivityBarItem({ icon, label, view, activeView, badge, onSelect }: Act
 		<Tooltip content={label} side="right" delayDuration={300}>
 			<button
 				type="button"
+				aria-label={label}
 				onClick={() => onSelect(view)}
 				className={cn(
 					'relative flex size-10 cursor-pointer items-center justify-center',

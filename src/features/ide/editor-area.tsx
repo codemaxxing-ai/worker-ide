@@ -9,6 +9,7 @@ import { useAgentRuntime } from '@/features/agent/components/agent-runtime-conte
 import { isAgentState } from '@/features/agent/lib/agent-state';
 import { useCollabCursors } from '@/features/editor/hooks/use-collab-cursors';
 import { CodeEditor, DiffFloatingBar, FileTabs, GitDiffToolbar, groupHunksIntoChanges } from '@/features/editor/index';
+import { useIsMobile } from '@/hooks/use-is-mobile';
 import { isLintableFile } from '@/lib/biome-linter';
 import { useStore } from '@/lib/store';
 import { cn } from '@/lib/utils';
@@ -287,6 +288,9 @@ export function EditorArea({ projectId, resolvedTheme, editorState, onSelectFile
 
 function ProtectedFileBanner({ path }: { path: string }) {
 	const showDependenciesPanel = useStore((state) => state.showDependenciesPanel);
+	const mobileFileTreeOpen = useStore((state) => state.mobileFileTreeOpen);
+	const toggleMobileFileTree = useStore((state) => state.toggleMobileFileTree);
+	const isMobile = useIsMobile();
 	const isPackageJson = path === '/package.json';
 
 	return (
@@ -300,8 +304,12 @@ function ProtectedFileBanner({ path }: { path: string }) {
 			<span>This file is managed by the IDE and is read-only.</span>
 			{isPackageJson && (
 				<button
+					id="open-dependencies-panel"
 					type="button"
-					onClick={showDependenciesPanel}
+					onClick={() => {
+						showDependenciesPanel();
+						if (isMobile && !mobileFileTreeOpen) toggleMobileFileTree();
+					}}
 					className="
 						cursor-pointer text-accent underline
 						hover:text-accent-hover

@@ -1,6 +1,8 @@
 import { gotoIDE, waitForFileTree } from './helpers';
 import { expect, test } from './test-fixtures';
 
+declare function getComputedStyle(element: unknown): { color: string };
+
 test.describe('Editor Tabs', () => {
 	test('opening a file creates a tab', async ({ page }) => {
 		await gotoIDE(page);
@@ -11,6 +13,13 @@ test.describe('Editor Tabs', () => {
 
 		// Tab should appear
 		await expect(page.getByRole('tab', { name: /index\.html/i })).toBeVisible();
+		await expect
+			.poll(() =>
+				page
+					.locator('.cm-content .cm-line span[class]')
+					.evaluateAll((tokens) => new Set(tokens.map((token) => getComputedStyle(token).color)).size),
+			)
+			.toBeGreaterThan(1);
 	});
 
 	test('opening multiple files creates multiple tabs', async ({ page }) => {

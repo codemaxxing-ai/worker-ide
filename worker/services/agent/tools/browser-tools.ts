@@ -67,7 +67,7 @@ export async function createPreviewBrowserTools(context: ToolExecutorContext, mo
 			inputSchema: z.object({ url: z.string().optional(), screenshot: z.boolean().optional() }),
 			execute: async ({ url, screenshot }, options) => {
 				const destination = assertPreviewUrl(url ?? origins[0] ?? '', origins);
-				const code = `async (browser) => { await browser.cdp({method:'Page.navigate',params:{url:${JSON.stringify(destination)}},sessionId:'active'}); ${
+				const code = `async () => { await browser.cdp({method:'Page.navigate',params:{url:${JSON.stringify(destination)}},sessionId:'active'}); ${
 					screenshot
 						? "const result = await browser.cdp({method:'Page.captureScreenshot',sessionId:'active'}); return {type:'browser_screenshot',mediaType:'image/png',data:result.data};"
 						: "return await browser.cdp({method:'Runtime.evaluate',params:{expression:'document.body.innerText',returnByValue:true},sessionId:'active'});"
