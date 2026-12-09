@@ -42,6 +42,35 @@ function previewBrowserSource(browser: Browser, allowedOrigins: string[]): Brows
 	};
 }
 
+function previewReadCode(destination: string, screenshot: boolean | undefined): string {
+	return `async () => {
+		const navigation = await browser.cdp({method:'Page.navigate',params:{url:${JSON.stringify(destination)}},sessionId:'active'});
+		if (navigation.errorText) throw new Error('Could not open the preview: ' + navigation.errorText);
+		const deadline = Date.now() + 30000;
+		while (true) {
+			const tree = await browser.cdp({method:'Page.getFrameTree',sessionId:'active'});
+			if (!navigation.loaderId || tree.frameTree.frame.loaderId === navigation.loaderId) {
+				try {
+					const ready = await browser.cdp({method:'Runtime.evaluate',params:{expression:"document.readyState === 'complete' && Boolean(document.body)",returnByValue:true},sessionId:'active'});
+					if (ready.result?.value === true) break;
+				} catch (error) {
+					if (!/context.*destroyed|Cannot find context/i.test(String(error))) throw error;
+				}
+			}
+			if (Date.now() >= deadline) throw new Error('The preview did not finish loading before it could be read.');
+			await new Promise(resolve => setTimeout(resolve, 100));
+		}
+		await browser.cdp({method:'Runtime.evaluate',params:{expression:'new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve(true))))',awaitPromise:true,returnByValue:true},sessionId:'active'});
+		${
+			screenshot
+				? "const result = await browser.cdp({method:'Page.captureScreenshot',sessionId:'active'}); return {type:'browser_screenshot',mediaType:'image/png',data:result.data};"
+				: `const result = await browser.cdp({method:'Runtime.evaluate',params:{expression:'document.body.innerText',returnByValue:true},sessionId:'active'});
+				if (result.exceptionDetails) throw new Error('Could not read the preview: ' + result.exceptionDetails.text);
+				return result;`
+		}
+	}`;
+}
+
 export async function createPreviewBrowserTools(context: ToolExecutorContext, mode: 'code' | 'plan' | 'ask'): Promise<ToolSet> {
 	if (!context.ctx || !context.loader || !context.browser || !context.requestOriginContext) return {};
 	const secret = import.meta.env.DEV ? env.PREVIEW_SECRET || DEV_PREVIEW_SECRET : env.PREVIEW_SECRET;
@@ -67,12 +96,7 @@ export async function createPreviewBrowserTools(context: ToolExecutorContext, mo
 			inputSchema: z.object({ url: z.string().optional(), screenshot: z.boolean().optional() }),
 			execute: async ({ url, screenshot }, options) => {
 				const destination = assertPreviewUrl(url ?? origins[0] ?? '', origins);
-				const code = `async () => { await browser.cdp({method:'Page.navigate',params:{url:${JSON.stringify(destination)}},sessionId:'active'}); ${
-					screenshot
-						? "const result = await browser.cdp({method:'Page.captureScreenshot',sessionId:'active'}); return {type:'browser_screenshot',mediaType:'image/png',data:result.data};"
-						: "return await browser.cdp({method:'Runtime.evaluate',params:{expression:'document.body.innerText',returnByValue:true},sessionId:'active'});"
-				} }`;
-				return interactive.execute({ code }, options);
+				return interactive.execute({ code: previewReadCode(destination, screenshot) }, options);
 			},
 		},
 	};
