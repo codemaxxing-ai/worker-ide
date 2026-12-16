@@ -191,7 +191,7 @@ function FileTreeContent({
 	// sprite + lookup and re-renders the rows whenever participants change.
 	const presenceReference = useRef<Map<string, PresenceIcon>>(new Map());
 
-	const initialPaths = useMemo(() => files.map((file) => toTreePath(file.path, file.isDirectory)), []); // eslint-disable-line react-hooks/exhaustive-deps
+	const initialPaths = useMemo(() => files.map((file) => toTreePath(file.path, file.isDirectory)), []); // oxlint-disable-line react-hooks/exhaustive-deps
 	const preparedInput = useMemo(() => prepareFileTreeInput(initialPaths), [initialPaths]);
 
 	const initialExpandedPaths = useMemo(
@@ -200,10 +200,10 @@ function FileTreeContent({
 				const stripped = path.replace(/^\/+/, '');
 				return `${stripped}/`;
 			}),
-		[], // eslint-disable-line react-hooks/exhaustive-deps
+		[], // oxlint-disable-line react-hooks/exhaustive-deps
 	);
 
-	const initialSelectedPaths = useMemo(() => (selectedFile ? [selectedFile.replace(/^\/+/, '')] : []), []); // eslint-disable-line react-hooks/exhaustive-deps
+	const initialSelectedPaths = useMemo(() => (selectedFile ? [selectedFile.replace(/^\/+/, '')] : []), []); // oxlint-disable-line react-hooks/exhaustive-deps
 	const appliedPathsKeyReference = useRef(initialPaths.join('\u0000'));
 	const appliedExpandedPathsKeyReference = useRef(initialExpandedPaths.join('\u0000'));
 
@@ -275,10 +275,10 @@ function FileTreeContent({
 			: undefined,
 
 		renderRowDecoration: ({ item }) => {
-			// eslint-disable-next-line unicorn/no-null -- external API contract.
+			// oxlint-disable-next-line unicorn/no-null -- external API contract.
 			if (item.kind === 'directory') return null;
 			const presence = presenceReference.current.get(toStorePath(item.path));
-			// eslint-disable-next-line unicorn/no-null -- external API contract.
+			// oxlint-disable-next-line unicorn/no-null -- external API contract.
 			if (!presence) return null;
 			return {
 				icon: { name: presence.name, width: presence.width, height: presence.height, viewBox: presence.viewBox },

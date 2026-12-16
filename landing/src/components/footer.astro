@@ -9,10 +9,9 @@ const isHomePage = Astro.url.pathname === '/';
 <!-- Gradient fade separator -->
 <div
 	class="h-px"
-	style="background: linear-gradient(90deg, transparent, var(--color-border-solid) 30%, var(--color-border-solid) 70%, transparent);"
+	style="background: linear-gradient(90deg, transparent, var(--color-border-solid) 30%, var(--color-border-solid) 70%, transparent)"
 	aria-hidden="true"
->
-</div>
+></div>
 
 <footer class="py-10">
 	<div class="mx-auto max-w-6xl px-6">
@@ -25,9 +24,18 @@ const isHomePage = Astro.url.pathname === '/';
 
 			<!-- Links -->
 			<div class="justify-center flex items-center gap-6 font-mono text-xs uppercase tracking-widest text-text-secondary flex-wrap">
-				<a href={appUrl} class="transition-colors hover:text-accent"> Editor </a>
-				<a href={isHomePage ? '#features' : '/#features'} class="transition-colors hover:text-accent"> Features </a>
-				<a href="/docs" class="transition-colors hover:text-accent"> Docs </a>
+				<a href={appUrl} class="transition-colors hover:text-accent">
+					{' '}
+					Editor{' '}
+				</a>
+				<a href={isHomePage ? '#features' : '/#features'} class="transition-colors hover:text-accent">
+					{' '}
+					Features{' '}
+				</a>
+				<a href="/docs" class="transition-colors hover:text-accent">
+					{' '}
+					Docs{' '}
+				</a>
 				<a
 					href="https://github.com/codemaxxing-ai/worker-ide"
 					class="transition-colors hover:text-accent"
@@ -36,14 +44,18 @@ const isHomePage = Astro.url.pathname === '/';
 				>
 					GitHub
 				</a>
-				<a href="/privacy" class="transition-colors hover:text-accent"> Privacy </a>
-				<a href="/terms" class="transition-colors hover:text-accent"> Terms </a>
+				<a href="/privacy" class="transition-colors hover:text-accent">
+					{' '}
+					Privacy{' '}
+				</a>
+				<a href="/terms" class="transition-colors hover:text-accent">
+					{' '}
+					Terms{' '}
+				</a>
 			</div>
 
 			<!-- Copyright -->
-			<p class="text-xs text-text-secondary">
-				&copy; {currentYear} Codemaxxing.ai
-			</p>
+			<p class="text-xs text-text-secondary">&copy; {currentYear} Codemaxxing.ai</p>
 		</div>
 	</div>
 </footer>

@@ -26,17 +26,17 @@ const { currentSlug, metadata } = Astro.props;
 				<p class="docs-sidebar-label">Architecture</p>
 				<ul>
 					<li>
-						<a href="/docs" class:list={{ 'docs-topic-link-active': currentSlug === undefined }}>Architecture overview</a>
+						<a href="/docs" class:list={{ 'docs-topic-link-active': currentSlug === undefined }}>
+							Architecture overview
+						</a>
 					</li>
-					{
-						docsTopics.map((topic) => (
-							<li>
-								<a href={`/docs/${topic.slug}`} class:list={{ 'docs-topic-link-active': currentSlug === topic.slug }}>
-									{topic.title}
-								</a>
-							</li>
-						))
-					}
+					{docsTopics.map((topic) => (
+						<li>
+							<a href={`/docs/${topic.slug}`} class:list={{ 'docs-topic-link-active': currentSlug === topic.slug }}>
+								{topic.title}
+							</a>
+						</li>
+					))}
 				</ul>
 			</aside>
 			<div class="docs-main-panel">

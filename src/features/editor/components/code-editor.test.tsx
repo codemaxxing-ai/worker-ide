@@ -1,6 +1,6 @@
 import { EditorView } from '@codemirror/view';
 import { act, render } from '@testing-library/react';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vite-plus/test';
 
 import { CodeEditor } from './code-editor';
 

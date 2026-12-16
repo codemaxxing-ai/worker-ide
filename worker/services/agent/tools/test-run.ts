@@ -592,7 +592,7 @@ async function runSingleTestFile(
 		mainModule: 'test-worker.js',
 		modules: { 'test-worker.js': bundled.code },
 		// Block outbound network access for test isolation
-		// eslint-disable-next-line unicorn/no-null -- WorkerLoader uses null to disable outbound networking
+		// oxlint-disable-next-line unicorn/no-null -- WorkerLoader uses null to disable outbound networking
 		globalOutbound: null,
 	}));
 

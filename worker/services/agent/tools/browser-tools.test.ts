@@ -2,7 +2,7 @@ import { DynamicWorkerExecutor } from '@cloudflare/codemode';
 import { ToolSetConnector } from '@cloudflare/codemode/ai';
 import { CdpConnection } from 'agents/browser';
 import { env, runInDurableObject } from 'cloudflare:test';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vite-plus/test';
 
 import { assertPreviewUrl, createPreviewBrowserTools } from './browser-tools';
 import { createMockContext } from './test-helpers';
@@ -119,7 +119,7 @@ describe('preview browser reads through the SDK sandbox', () => {
 				if (!read?.execute) throw new Error('Expected browser_read tool');
 				const connector = new ToolSetConnector(state, { tools });
 				const description = await connector.describe();
-				// eslint-disable-next-line unicorn/no-null -- Match the network-disabled production executor.
+				// oxlint-disable-next-line unicorn/no-null -- Match the network-disabled production executor.
 				const executor = new DynamicWorkerExecutor({ loader, globalOutbound: null });
 				const execution = await executor.execute(`const result = await tools.browser_read({ screenshot: ${screenshot} }); return result;`, [
 					{

@@ -1,5 +1,5 @@
 import { env, runInDurableObject } from 'cloudflare:test';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vite-plus/test';
 
 import { ContainerLimitReachedError } from '@shared/container-capacity';
 import { WorkerResourceLimitError } from '@shared/worker-resource-budget';

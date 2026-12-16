@@ -45,7 +45,7 @@ function requireFs(): WorkspaceFsAdapter {
  * bound to the current async context. Import this in place of
  * `import fs from 'node:fs/promises'`.
  */
-// eslint-disable-next-line @typescript-eslint/consistent-type-assertions -- The empty target is never read; all access is delegated to the bound adapter.
+// oxlint-disable-next-line @typescript-eslint/consistent-type-assertions -- The empty target is never read; all access is delegated to the bound adapter.
 export const fs: WorkspaceFsAdapter = new Proxy({} as WorkspaceFsAdapter, {
 	get(_target, property, _receiver) {
 		const adapter = requireFs();

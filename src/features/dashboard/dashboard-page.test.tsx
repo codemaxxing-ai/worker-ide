@@ -3,7 +3,7 @@ import { render, screen, fireEvent, waitFor, within } from '@testing-library/rea
 import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
 import { MemoryRouter } from 'react-router';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vite-plus/test';
 
 import DashboardPage from './dashboard-page';
 
@@ -89,7 +89,7 @@ type DashboardProject = Awaited<ReturnType<typeof fetchOrgProjects>>[number];
 function makeProject(overrides: Partial<DashboardProject> = {}): DashboardProject {
 	const timestamp = new Date().toISOString();
 
-	/* eslint-disable unicorn/no-null -- Hono RPC infers nullable timestamps from Drizzle columns */
+	/* oxlint-disable unicorn/no-null -- Hono RPC infers nullable timestamps from Drizzle columns */
 	return {
 		id: '5ydvqzhiqckl5fa63nhky2pstb212hcdj0lk19eklkmc7snawe',
 		organizationId: 'org1',
@@ -103,7 +103,7 @@ function makeProject(overrides: Partial<DashboardProject> = {}): DashboardProjec
 		lastActivityAt: timestamp,
 		...overrides,
 	};
-	/* eslint-enable unicorn/no-null */
+	/* oxlint-enable unicorn/no-null */
 }
 
 const defaultProperties = {

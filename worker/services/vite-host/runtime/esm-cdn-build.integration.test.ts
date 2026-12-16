@@ -6,7 +6,7 @@
  *
  * The esm.sh fetch is stubbed so the test is hermetic (no network).
  */
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vite-plus/test';
 
 import { ViteHost } from '../vite-host';
 import { seedVinextRuntime } from './seed-vinext-runtime';

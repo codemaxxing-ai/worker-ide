@@ -617,7 +617,7 @@ export async function transformModule(
 
 function escapeForScriptTag(s: string): string {
 	return s
-		.replaceAll('\\', '\\\\')
+		.replaceAll('\\', String.raw`\\`)
 		.replaceAll("'", String.raw`\'`)
 		.replaceAll('\n', String.raw`\n`)
 		.replaceAll('\r', String.raw`\r`)
@@ -710,7 +710,7 @@ export async function processHTML(html: string, filePath: string, options: Proce
 				const rewrittenPath = normalizePreviewPath(resolvePreviewPath(href, filePath));
 				element.setAttribute('href', buildPreviewRequest(rewrittenPath));
 				// Cloudflare HTMLRewriter elements are not DOM nodes and do not expose `dataset`.
-				// eslint-disable-next-line unicorn/prefer-dom-node-dataset
+				// oxlint-disable-next-line unicorn/prefer-dom-node-dataset
 				element.setAttribute('data-preview-id', rewrittenPath);
 			},
 		});

@@ -1,5 +1,5 @@
 import { env } from 'cloudflare:test';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vite-plus/test';
 
 import { emptyRuntimeStatus } from '@shared/runtime-status';
 import { parseServerMessage, serializeMessage } from '@shared/ws-messages';

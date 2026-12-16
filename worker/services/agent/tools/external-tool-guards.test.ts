@@ -1,5 +1,5 @@
 import { asSchema } from 'ai';
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it, vi } from 'vite-plus/test';
 
 import { ToolFailureGuard } from '../tool-failure-guard';
 import { createAgentToolCatalog, createServerTools, SUB_AGENT_EXCLUDED_TOOLS } from './index';

@@ -46,9 +46,10 @@ const features: Feature[] = [
 	<div
 		class="pointer-events-none absolute inset-0"
 		aria-hidden="true"
-		style="background: radial-gradient(ellipse 60% 40% at 50% 30%, color-mix(in srgb, var(--color-accent) 4%, transparent) 0%, transparent 70%);"
-	>
-	</div>
+		style="
+			background: radial-gradient(ellipse 60% 40% at 50% 30%, color-mix(in srgb, var(--color-accent) 4%, transparent) 0%, transparent 70%);
+		"
+	></div>
 
 	<div class="relative mx-auto max-w-6xl px-6">
 		<!-- Section header -->
@@ -60,21 +61,19 @@ const features: Feature[] = [
 
 		<!-- Feature grid -->
 		<div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-			{
-				features.map((feature, index) => (
-					<div
-						class="shimmer-card scroll-reveal group rounded-xl border border-border bg-bg-secondary/60 p-6 backdrop-blur-sm transition-all hover:border-accent/30 hover:bg-bg-secondary/80"
-						style={`transition-delay: ${index * 80}ms;`}
-						data-reveal
-					>
-						<span class="mb-4 inline-flex rounded-lg bg-accent/10 p-2.5 text-accent transition-colors group-hover:bg-accent/20">
-							<feature.icon size={22} stroke-width={1.5} />
-						</span>
-						<h3 class="mb-2 text-base font-semibold">{feature.title}</h3>
-						<p class="text-sm leading-relaxed text-text-secondary">{feature.description}</p>
-					</div>
-				))
-			}
+			{features.map((feature, index) => (
+				<div
+					class="shimmer-card scroll-reveal group rounded-xl border border-border bg-bg-secondary/60 p-6 backdrop-blur-sm transition-all hover:border-accent/30 hover:bg-bg-secondary/80"
+					style={`transition-delay: ${index * 80}ms;`}
+					data-reveal
+				>
+					<span class="mb-4 inline-flex rounded-lg bg-accent/10 p-2.5 text-accent transition-colors group-hover:bg-accent/20">
+						<feature.icon size={22} stroke-width={1.5} />
+					</span>
+					<h3 class="mb-2 text-base font-semibold">{feature.title}</h3>
+					<p class="text-sm leading-relaxed text-text-secondary">{feature.description}</p>
+				</div>
+			))}
 		</div>
 	</div>
 </section>

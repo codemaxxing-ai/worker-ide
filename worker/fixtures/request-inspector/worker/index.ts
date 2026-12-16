@@ -6,7 +6,7 @@ const app = new Hono();
 // Inspect the incoming request — returns headers, geo, and connection info
 app.get('/api/inspect', (c) => {
 	const request = c.req.raw;
-	// eslint-disable-next-line @typescript-eslint/consistent-type-assertions -- cf is a Workers-specific property on Request
+	// oxlint-disable-next-line @typescript-eslint/consistent-type-assertions -- cf is a Workers-specific property on Request
 	const cf = (request as Request & { cf?: Record<string, unknown> }).cf;
 
 	// Collect request headers

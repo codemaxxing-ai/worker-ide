@@ -3,7 +3,7 @@ import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
 import { MemoryRouter } from 'react-router';
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it, vi } from 'vite-plus/test';
 
 import { GlobalDialogBackdrop } from '@/components/ui/global-dialog-backdrop';
 import { Modal, ModalBody } from '@/components/ui/modal';

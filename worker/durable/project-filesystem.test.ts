@@ -1,5 +1,5 @@
 import { env, runInDurableObject } from 'cloudflare:test';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vite-plus/test';
 
 import { PREVIEW_BOOTSTRAP_INPUTS } from '../lib/preview-bootstrap';
 import { hashSnapshot } from '../lib/snapshot-hash';

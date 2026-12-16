@@ -1,4 +1,4 @@
-# Main worker secrets (wrangler.jsonc)
+# Local Worker secrets (cloudflare.config.ts)
 # Copy this file to .dev.vars and fill in the values.
 
 # Random string used to sign/verify preview iframe tokens.
@@ -31,3 +31,12 @@ GOOGLE_CLIENT_SECRET=
 #   - Scopes: workers-scripts.write, workers-r2.write, memberships.read, offline_access
 CLOUDFLARE_OAUTH_CLIENT_ID=
 CLOUDFLARE_OAUTH_CLIENT_SECRET=
+
+# Push Worker secrets (auxiliary/push/cloudflare.config.ts)
+# VAPID key pair for Web Push notifications.
+# Generate with: bunx web-push generate-vapid-keys
+#
+# The public key is a URL-safe base64-encoded 65-byte uncompressed P-256 point.
+# The private key is a URL-safe base64-encoded 32-byte scalar.
+VAPID_PUBLIC_KEY=
+VAPID_PRIVATE_KEY=

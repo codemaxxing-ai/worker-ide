@@ -20,7 +20,7 @@ function getHeader(headers: HeadersInput, name: string): string | undefined {
 	if (headers instanceof Headers) {
 		return headers.get(name) ?? undefined;
 	}
-	// eslint-disable-next-line @typescript-eslint/consistent-type-assertions -- accessing dynamic key on typed plain object
+	// oxlint-disable-next-line @typescript-eslint/consistent-type-assertions -- accessing dynamic key on typed plain object
 	return (headers as Record<string, string | undefined>)[name];
 }
 

@@ -1,6 +1,6 @@
 import { streamText, tool, wrapLanguageModel } from 'ai';
 import { MockLanguageModelV4 } from 'ai/test';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vite-plus/test';
 import { z } from 'zod';
 
 import { withStreamStartTimeout, withStreamTimeout } from './stream-timeout';

@@ -1,6 +1,6 @@
 import { generateText, isStepCount } from 'ai';
 import { MockLanguageModelV4 } from 'ai/test';
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it, vi } from 'vite-plus/test';
 
 import { initialChatState } from '@shared/agent-chat';
 import { CODE_MODE_SYSTEM_PROMPT } from '@shared/constants';

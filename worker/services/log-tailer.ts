@@ -57,7 +57,7 @@ export class LogTailer extends WorkerEntrypoint<Env, LogTailerProperties> {
 function parseStackLocation(stack: string): SourceLocation | undefined {
 	for (const stackLine of stack.split('\n')) {
 		const match = stackLine.match(/at\s+.*?\(?([\w./-]+\.(?:js|ts|mjs|tsx|jsx)):(\d+):(\d+)\)?/);
-		if (!match || !/^worker\//.test(match[1])) continue;
+		if (!match || !match[1].startsWith('worker/')) continue;
 		return {
 			file: match[1],
 			line: Number(match[2]),

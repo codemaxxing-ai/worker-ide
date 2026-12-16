@@ -9,7 +9,7 @@
  *
  * The esm.sh fetch is stubbed so the test is hermetic (no network).
  */
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vite-plus/test';
 
 import { ensureEsbuild } from '../esbuild-runtime';
 import { buildEsmCdnUrl } from '../esm-cdn';

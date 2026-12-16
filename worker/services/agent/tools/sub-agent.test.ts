@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it, vi } from 'vite-plus/test';
 
 import { SubAgentWorker } from '../../../durable/sub-agent-worker';
 import { execute } from './sub-agent';

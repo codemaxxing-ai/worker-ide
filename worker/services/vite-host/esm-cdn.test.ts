@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it, vi } from 'vite-plus/test';
 
 import { buildEsmCdnUrl, ESM_CDN_ORIGIN, fetchEsmModule, isEsmCdnExcluded, readDependencyVersions, resolveEsmCdnImport } from './esm-cdn';
 import { MemoryFileSystem } from './node-fs/memory-file-system';

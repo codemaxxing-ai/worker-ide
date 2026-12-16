@@ -57,7 +57,7 @@ function reconstructBundleDependencyError(error: unknown): BundleDependencyError
 
 	if (!hasDependencyErrors && !hasMatchingName) return undefined;
 
-	// eslint-disable-next-line @typescript-eslint/consistent-type-assertions -- RPC-serialized property validated via Array.isArray above
+	// oxlint-disable-next-line @typescript-eslint/consistent-type-assertions -- RPC-serialized property validated via Array.isArray above
 	const dependencyErrors: DependencyError[] = hasDependencyErrors ? (error.dependencyErrors as DependencyError[]) : [];
 	return new BundleDependencyError(error, dependencyErrors);
 }

@@ -63,7 +63,7 @@ export function createMemoryFs(): MemoryFs {
 				if (!entry || entry.isDirectory) {
 					throw makeEnoentError(path);
 				}
-				// eslint-disable-next-line unicorn/text-encoding-identifier-case -- mock must match both encoding forms callers may pass
+				// oxlint-disable-next-line unicorn/text-encoding-identifier-case -- mock must match both encoding forms callers may pass
 				if (encoding === 'utf8' || encoding === 'utf-8') {
 					return typeof entry.content === 'string' ? entry.content : entry.content.toString('utf8');
 				}

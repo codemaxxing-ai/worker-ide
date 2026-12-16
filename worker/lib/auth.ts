@@ -105,9 +105,9 @@ export function createAuth(environment: AuthEnvironment, baseUrl: string, reques
 				role: 'user',
 
 				banned: false,
-				// eslint-disable-next-line unicorn/no-null -- better-auth expects null for these fields
+				// oxlint-disable-next-line unicorn/no-null -- better-auth expects null for these fields
 				banReason: null,
-				// eslint-disable-next-line unicorn/no-null -- better-auth expects null for these fields
+				// oxlint-disable-next-line unicorn/no-null -- better-auth expects null for these fields
 				banExpires: null,
 				...additionalFields,
 				id,
@@ -294,7 +294,7 @@ export function createAuth(environment: AuthEnvironment, baseUrl: string, reques
 							if (userRows[0].deletedAt) {
 								await authDatabase
 									.update(schema.user)
-									// eslint-disable-next-line unicorn/no-null -- Drizzle ORM requires null to clear nullable columns
+									// oxlint-disable-next-line unicorn/no-null -- Drizzle ORM requires null to clear nullable columns
 									.set({ deletedAt: null, updatedAt: new Date() })
 									.where(eq(schema.user.id, session.userId));
 							}

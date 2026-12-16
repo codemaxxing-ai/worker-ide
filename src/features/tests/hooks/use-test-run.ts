@@ -68,7 +68,7 @@ interface UseTestResultsOptions {
 export function useTestResults({ projectId }: UseTestResultsOptions) {
 	const query = useQuery<TestRunResponse | undefined>({
 		queryKey: ['test-results', projectId],
-		// eslint-disable-next-line unicorn/no-useless-undefined -- explicit undefined needed for correct TQueryFnData inference
+		// oxlint-disable-next-line unicorn/no-useless-undefined -- explicit undefined needed for correct TQueryFnData inference
 		queryFn: () => undefined,
 		staleTime: Number.POSITIVE_INFINITY,
 	});

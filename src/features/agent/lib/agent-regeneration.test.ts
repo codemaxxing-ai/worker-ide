@@ -1,5 +1,5 @@
 import { Chat } from '@ai-sdk/react';
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it, vi } from 'vite-plus/test';
 
 import { regenerateAgentAnswer } from './agent-regeneration';
 

@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it, vi } from 'vite-plus/test';
 
 import { createBaseResolvedConfig } from './config/resolve-config';
 import { PluginContainer, PluginHookError } from './plugin-container';

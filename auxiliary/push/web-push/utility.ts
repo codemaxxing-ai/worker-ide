@@ -24,14 +24,14 @@ export async function cryptoKeysToUint8Array(
 	publicCryptoKey: CryptoKey,
 	privateCryptoKey?: CryptoKey,
 ): Promise<{ publicKey: Uint8Array; privateKey?: Uint8Array }> {
-	// eslint-disable-next-line @typescript-eslint/consistent-type-assertions -- exportKey with 'jwk' returns JsonWebKey but workerd types return ArrayBuffer | JsonWebKey
+	// oxlint-disable-next-line @typescript-eslint/consistent-type-assertions -- exportKey with 'jwk' returns JsonWebKey but workerd types return ArrayBuffer | JsonWebKey
 	const jwk = (await crypto.subtle.exportKey('jwk', publicCryptoKey)) as JsonWebKey;
 	assertApplicationServerKeys(jwk);
 
 	const publicKey = exportPublicKeyPair(jwk);
 
 	if (privateCryptoKey) {
-		// eslint-disable-next-line @typescript-eslint/consistent-type-assertions -- same as above
+		// oxlint-disable-next-line @typescript-eslint/consistent-type-assertions -- same as above
 		const jwkPrivate = (await crypto.subtle.exportKey('jwk', privateCryptoKey)) as JsonWebKey;
 		if (!jwkPrivate.d) {
 			throw new Error('Private key does not contain a d value');

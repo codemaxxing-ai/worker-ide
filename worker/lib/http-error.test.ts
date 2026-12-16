@@ -1,5 +1,5 @@
 import { HTTPException } from 'hono/http-exception';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vite-plus/test';
 
 import { HttpErrorCode } from '@shared/http-errors';
 

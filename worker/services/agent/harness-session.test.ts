@@ -1,7 +1,7 @@
 import { Sessions } from 'agents/sessions';
 import { MockLanguageModelV4 } from 'ai/test';
 import { env, runInDurableObject } from 'cloudflare:test';
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it, vi } from 'vite-plus/test';
 
 import { DEFAULT_AI_MODEL, getModelLimits } from '@shared/constants';
 
@@ -46,7 +46,7 @@ describe('harness inference and transcript separation', () => {
 		];
 		const result = await readHarnessHistoryPage({
 			getHistoryRowStats: async () => messages.map((message) => ({ id: message.id, role: message.role, bytes: 100, tokenEstimate: 25 })),
-			// eslint-disable-next-line unicorn/no-null -- Session.getMessage returns null for missing rows.
+			// oxlint-disable-next-line unicorn/no-null -- Session.getMessage returns null for missing rows.
 			getMessage: async (id) => messages.find((message) => message.id === id) ?? null,
 		});
 		expect(result.messages).toEqual(messages);

@@ -4,7 +4,7 @@
  * lifecycle, the seeded vinext runtime, hook filters, the `skipSelf` resolution
  * semantics, and the esbuild bridge — producing a real RSC server bundle.
  */
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vite-plus/test';
 
 import { ViteHost } from '../vite-host';
 import { seedVinextRuntime } from './seed-vinext-runtime';

@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vite-plus/test';
 
 import { STRIPPED_PREVIEW_REQUEST_HEADERS, stripPreviewRequestCredentials } from './preview-request-headers';
 

@@ -2,6 +2,6 @@
 	"$schema": "https://unpkg.com/knip@5/schema.json",
 	"entry": ["src/pages/**/*.{astro,md}"],
 	"project": ["src/**/*.{astro,ts,tsx}"],
-	"ignoreDependencies": ["tailwindcss"],
+	"ignoreDependencies": ["tailwindcss", "@cloudflare/vite-plugin", "eslint-plugin-astro", "eslint-plugin-unused-imports"],
 	"ignoreFiles": ["src/layouts/markdown-layout.astro"]
 }

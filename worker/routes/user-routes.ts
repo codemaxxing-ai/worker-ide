@@ -376,7 +376,7 @@ export const userRoutes = new Hono<AuthedEnvironment>()
 			throw httpError(
 				HttpErrorCode.VALIDATION_ERROR,
 				'Cannot delete account: you are the sole super admin of a multi-member organization. Promote another member or delete the organization first.',
-				// eslint-disable-next-line @typescript-eslint/consistent-type-assertions -- 409 Conflict is not in Hono's standard status type
+				// oxlint-disable-next-line @typescript-eslint/consistent-type-assertions -- 409 Conflict is not in Hono's standard status type
 				409 as 400,
 			);
 		}

@@ -11,10 +11,25 @@
 		"worker/services/vite-host/runtime/node-os-shim.ts",
 		"worker/services/vite-host/runtime/optional-dependency-unavailable.ts",
 		"worker/services/vite-host/runtime/react-plugin-stub.ts",
-		"worker/services/vite-host/runtime/vite-module-runner-stub.ts"
+		"worker/services/vite-host/runtime/vite-module-runner-stub.ts",
+		"cloudflare.config.ts",
+		"auxiliary/*/cloudflare.config.ts",
+		".storybook/vitest.config.ts",
+		".storybook/mock-pwa.ts",
+		"test/agent-runtime/vitest.config.ts",
+		"test/integration/vitest.config.ts"
 	],
-	"ignore": ["landing/**", "public/**", "auxiliary/vite-host/vendor/**", "**/worker-configuration.d.ts", "worker/migrations/**/*.d.ts"],
-	"ignoreDependencies": ["cloudflare", "vinext", "@vitejs/plugin-rsc", "react-server-dom-webpack"],
+	"ignore": ["landing/**", "public/**", "auxiliary/vite-host/vendor/**", "worker/migrations/**/*.d.ts", ".cloudflare/**"],
+	"ignoreDependencies": [
+		"cloudflare",
+		"vinext",
+		"@vitejs/plugin-rsc",
+		"react-server-dom-webpack",
+		"eslint-plugin-better-tailwindcss",
+		"eslint-plugin-react-compiler",
+		"eslint-plugin-storybook",
+		"eslint-plugin-unused-imports"
+	],
 	"ignoreExportsUsedInFile": false,
 	"rules": {
 		"exports": "warn",

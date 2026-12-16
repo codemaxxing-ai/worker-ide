@@ -1,7 +1,7 @@
 import { DynamicWorkerExecutor } from '@cloudflare/codemode';
 import { ToolSetConnector } from '@cloudflare/codemode/ai';
 import { env, runInDurableObject } from 'cloudflare:test';
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it, vi } from 'vite-plus/test';
 
 import { DEFAULT_AI_MODEL } from '@shared/constants';
 
@@ -57,7 +57,7 @@ describe('Code Mode Worker filesystem access', () => {
 				// The test workerd predates load(); get() creates the same isolated Worker.
 				load: (code) => env.LOADER.get(crypto.randomUUID(), () => code),
 			};
-			// eslint-disable-next-line unicorn/no-null -- Disable sandbox network access.
+			// oxlint-disable-next-line unicorn/no-null -- Disable sandbox network access.
 			const executor = new DynamicWorkerExecutor({ loader, globalOutbound: null });
 			return executor.execute(
 				`

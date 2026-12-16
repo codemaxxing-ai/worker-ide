@@ -1,5 +1,5 @@
 import * as base64 from '@stablelib/base64';
-import { type MockInstance, afterAll, beforeAll, describe, expect, test, vi } from 'vitest';
+import { type MockInstance, afterAll, beforeAll, describe, expect, test, vi } from 'vite-plus/test';
 
 import { generateV2Headers } from './vapid';
 

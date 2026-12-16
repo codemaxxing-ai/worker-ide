@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vite-plus/test';
 
 import { DEFAULT_AI_MODEL } from '@shared/constants';
 import { fs } from '@worker/lib/project-fs';
@@ -322,7 +322,7 @@ describe('AgentLogger', () => {
 				const prefix = String.fromCodePoint(122 - (index % 26)); // z, y, x, ...
 				return `${prefix}-${1000 + index}.json`;
 			});
-			// eslint-disable-next-line @typescript-eslint/no-explicit-any -- readdir mock needs string[] but TS expects Dirent[]
+			// oxlint-disable-next-line @typescript-eslint/no-explicit-any -- readdir mock needs string[] but TS expects Dirent[]
 			vi.mocked(fs.readdir).mockResolvedValue(existingFiles as any);
 
 			await logger.flush('/project');

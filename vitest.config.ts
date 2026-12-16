@@ -1,26 +1,12 @@
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { cloudflareTest } from '@cloudflare/vitest-plugin';
-import { parse } from 'jsonc-parser';
-import { defineConfig } from 'vitest/config';
+import { defineConfig } from 'vite-plus';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const vitestRequire = createRequire(import.meta.resolve('vitest'));
-
-// Wrangler validates the asset directory even though these tests exercise
-// Worker APIs. A clean checkout should not need a production build first.
-mkdirSync(path.resolve(__dirname, 'dist/client'), { recursive: true });
-
-// Ordinary Worker tests use runtime doubles and never start Docker. Keep
-// container images and queue consumers out of the test configuration while
-// retaining the application bindings.
-const workerTestConfiguration = parse(readFileSync(path.resolve(__dirname, 'wrangler.jsonc'), 'utf8'));
-workerTestConfiguration.containers = [];
-workerTestConfiguration.queues.consumers = [];
-writeFileSync(path.resolve(__dirname, '.wrangler-tests.json'), JSON.stringify(workerTestConfiguration));
 
 const sharedAlias = {
 	'@': path.resolve(__dirname, './src'),
@@ -42,10 +28,30 @@ export default defineConfig({
 		],
 	},
 	test: {
+		// Vitest v4 compatibility: preserve mock call history.
+		// Remove after tests no longer rely on calls from setup or earlier tests.
+		// https://viteplus.dev/guide/vitest-v5#remove-unneeded-compatibility-settings
+		// https://vitest.dev/guide/migration/#clearmocks-is-enabled-by-default
+		clearMocks: false,
+		// Vitest v4 compatibility: keep separate Vite servers for inline projects.
+		// Remove when plugins and config hooks can run once for shared projects.
+		// https://viteplus.dev/guide/vitest-v5#remove-unneeded-compatibility-settings
+		// https://vitest.dev/guide/migration/#inline-projects-share-the-vite-server-by-default
+		sharedViteServer: false,
 		projects: [
 			// Unit tests - shared utilities, store, pure logic (Node environment)
 			{
+				// Vitest v4 compatibility: keep this inline project independent of the root config.
+				// Remove to inherit root options, including plugins and setup files.
+				// https://viteplus.dev/guide/vitest-v5#remove-unneeded-compatibility-settings
+				// https://vitest.dev/guide/migration/#inline-projects-inherit-the-root-config-by-default
+				extends: false,
 				test: {
+					// Vitest v4 compatibility: preserve mock call history.
+					// Remove after tests no longer rely on calls from setup or earlier tests.
+					// https://viteplus.dev/guide/vitest-v5#remove-unneeded-compatibility-settings
+					// https://vitest.dev/guide/migration/#clearmocks-is-enabled-by-default
+					clearMocks: false,
 					name: 'unit',
 					include: ['shared/**/*.test.ts', 'src/lib/**/*.test.ts', 'auxiliary/**/*.test.ts', 'test/*.test.ts'],
 					environment: 'node',
@@ -56,8 +62,21 @@ export default defineConfig({
 			},
 			// Worker tests run inside workerd through the Cloudflare Vitest plugin.
 			{
+				// Vitest v4 compatibility: keep this inline project independent of the root config.
+				// Remove to inherit root options, including plugins and setup files.
+				// https://viteplus.dev/guide/vitest-v5#remove-unneeded-compatibility-settings
+				// https://vitest.dev/guide/migration/#inline-projects-inherit-the-root-config-by-default
+				extends: false,
 				test: {
+					// Vitest v4 compatibility: preserve mock call history.
+					// Remove after tests no longer rely on calls from setup or earlier tests.
+					// https://viteplus.dev/guide/vitest-v5#remove-unneeded-compatibility-settings
+					// https://vitest.dev/guide/migration/#clearmocks-is-enabled-by-default
+					clearMocks: false,
 					name: 'worker',
+					// Avoid cross-file Worker exits with Vitest 5's filesystem module cache.
+					fsModuleCache: false,
+					maxWorkers: 2,
 					include: ['worker/**/*.test.ts'],
 					exclude: ['worker/fixtures/**'],
 					// Durable Object startup and vinext setup can exceed Vitest’s 5s default.
@@ -84,7 +103,7 @@ export default defineConfig({
 								DurableObjectFilesystem: { className: 'DurableObjectFilesystem', useSQLite: true },
 							},
 						},
-						wrangler: { configPath: './.wrangler-tests.json' },
+						config: true,
 					}),
 				],
 				resolve: {
@@ -101,10 +120,20 @@ export default defineConfig({
 			},
 			// React component tests - hooks, components
 			{
+				// Vitest v4 compatibility: keep this inline project independent of the root config.
+				// Remove to inherit root options, including plugins and setup files.
+				// https://viteplus.dev/guide/vitest-v5#remove-unneeded-compatibility-settings
+				// https://vitest.dev/guide/migration/#inline-projects-inherit-the-root-config-by-default
+				extends: false,
 				define: {
 					__APP_VERSION__: JSON.stringify('test-version'),
 				},
 				test: {
+					// Vitest v4 compatibility: preserve mock call history.
+					// Remove after tests no longer rely on calls from setup or earlier tests.
+					// https://viteplus.dev/guide/vitest-v5#remove-unneeded-compatibility-settings
+					// https://vitest.dev/guide/migration/#clearmocks-is-enabled-by-default
+					clearMocks: false,
 					name: 'react',
 					include: ['src/**/*.test.tsx', 'src/features/**/*.test.ts', 'src/hooks/**/*.test.ts'],
 					exclude: ['src/lib/**/*.test.ts'],

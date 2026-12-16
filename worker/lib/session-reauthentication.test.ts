@@ -2,7 +2,7 @@ import { makeSignature } from 'better-auth/crypto';
 import { env } from 'cloudflare:test';
 import { eq } from 'drizzle-orm';
 import { drizzle } from 'drizzle-orm/d1';
-import { beforeAll, expect, it, vi } from 'vitest';
+import { beforeAll, expect, it, vi } from 'vite-plus/test';
 
 import { account, session, user } from '../db/auth-schema';
 import migration from '../migrations/d1-auth/0024_session-authentication.sql?raw';

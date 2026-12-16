@@ -48,22 +48,19 @@ mise install
 mise exec -- bun install --frozen-lockfile
 ```
 
+Cloudflare stores local development state in `.cloudflare/state`. When upgrading an existing checkout, stop the dev server and copy `.wrangler/state` to `.cloudflare/state` before the first Vite+ run. Keep the original directory as a backup.
+
 Before starting the dev server, configure the required secrets (see below), then:
 
 ```bash
 mise exec -- bun run dev        # HTTPS editor at https://localhost:3000
 ```
 
+For another local test port, set `TEST_BASE_URL` for both the server and tests, and start the server with `bunx vp dev --port <port>`.
+
 ## Secrets & Environment Variables
 
-Workers with local secrets read them from a `.dev.vars` file in their directory. These files are gitignored. Copy the corresponding `.dev.vars.example` to `.dev.vars` and follow the instructions inside to generate and fill in the values.
-
-The auxiliary email worker does not need a local `.dev.vars` example. It uses Cloudflare Email Service via the `send_email` binding declared in `auxiliary/email/wrangler.jsonc`.
-
-| Worker | Example file                       |
-| ------ | ---------------------------------- |
-| Main   | `.dev.vars.example`                |
-| Push   | `auxiliary/push/.dev.vars.example` |
+Local Workers read secrets from the root `.dev.vars` file. Copy `.dev.vars.example` to `.dev.vars` and fill in the values. This file is gitignored. The email Worker uses the Cloudflare Email Service binding and needs no local secrets.
 
 ## Session Verification
 
@@ -81,11 +78,11 @@ The bell also synchronizes after permission or service worker changes and prefer
 
 | Script             | Description                                                             |
 | ------------------ | ----------------------------------------------------------------------- |
-| `dev`              | Vite dev server with Cloudflare Worker (port 3000)                      |
-| `build`            | Production build via Turborepo                                          |
+| `dev`              | Vite+ dev server with Cloudflare Workers (port 3000)                    |
+| `build`            | Production build via Vite+ tasks                                        |
 | `deploy`           | Build and deploy to Cloudflare                                          |
 | `typecheck`        | Run all TypeScript type checks (app, node, worker, scripts)             |
-| `lint`             | Check formatting (Prettier) and lint (ESLint)                           |
+| `lint`             | Check formatting and lint with Vite+                                    |
 | `format`           | Auto-fix formatting and lint issues                                     |
 | `test:unit`        | Unit tests (Node env)                                                   |
 | `test:worker`      | Worker tests (workerd env via `@cloudflare/vitest-plugin`)              |
@@ -97,7 +94,7 @@ The bell also synchronizes after permission or service worker changes and prefer
 | `knip`             | Check for unused dependencies and files                                 |
 | `knip:audit`       | Report unused exports and types ([audit guidance](docs/knip-audit.md))  |
 | `storybook`        | Storybook dev server (port 6006)                                        |
-| `cf-typegen`       | Generate worker type bindings (`worker-configuration.d.ts`)             |
+| `cf-typegen`       | Generate worker type bindings (`.cloudflare/types/index.d.ts`)          |
 
 ### Local browser tests
 
@@ -165,3 +162,5 @@ Expanded command tools show live stdout and stderr over the existing WebSocket c
 See [Computer workspace](docs/computer-workspace.md) for access patterns, execution limits, review, and recovery rules. See [development and verification](docs/development.md) for Docker setup, test commands, and generated artifacts.
 
 The beta cutover intentionally resets old agent conversations, shared memory and review state. Project files, Git history, configuration and Computer recovery records are preserved. See [Think upgrade checklist](docs/think-upgrade.md) for the API audit and release procedure.
+
+The IDE and landing site use Vite+ for linting and formatting; the IDE also uses its build, test, and task runners. Keep Bun as the package manager (`mise exec -- bun install`). Cloudflare configuration lives in `cloudflare.config.ts` and `auxiliary/*/cloudflare.config.ts`. Vite plugin v2 writes deployment bundles to `.cloudflare/output` and generates binding types in `.cloudflare/types/index.d.ts`. `bun run deploy` builds once, deploys the auxiliary Workers, applies D1 migrations, then deploys the entry Worker with `cf deploy --prebuilt`.

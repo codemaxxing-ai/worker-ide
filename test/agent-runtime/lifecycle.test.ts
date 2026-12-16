@@ -1,10 +1,10 @@
-import { globSync, readFileSync } from 'node:fs';
+import { globSync } from 'node:fs';
 import path from 'node:path';
 
 import { build } from 'esbuild';
-import { parse } from 'jsonc-parser';
+import { loadAndParseConfig } from '@cloudflare/config';
 import { Miniflare, convertV4MiniflareOptions } from 'miniflare';
-import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vite-plus/test';
 import { z } from 'zod';
 
 import type { V4ModuleDefinition } from 'miniflare';
@@ -12,10 +12,9 @@ import type { V4ModuleDefinition } from 'miniflare';
 let runtime: Miniflare;
 
 beforeAll(async () => {
-	const bundleRoot = path.resolve('dist/worker_ide');
-	const configuration = z
-		.object({ compatibility_date: z.string(), compatibility_flags: z.array(z.string()) })
-		.parse(parse(readFileSync('wrangler.jsonc', 'utf8')));
+	const bundleRoot = path.resolve('.cloudflare/output/v1/workers/default/bundle');
+	const { config: configuration } = await loadAndParseConfig('cloudflare.config.ts', { mode: 'test', isPreview: false });
+	if (!configuration.worker) throw new Error('Missing application Worker');
 	const fixture = await build({
 		entryPoints: ['test/agent-runtime/fixture.ts'],
 		bundle: true,
@@ -46,8 +45,8 @@ beforeAll(async () => {
 			name: 'agent-lifecycle',
 			modules,
 			modulesRoot: bundleRoot,
-			compatibilityDate: configuration.compatibility_date,
-			compatibilityFlags: configuration.compatibility_flags,
+			compatibilityDate: configuration.worker.compatibilityDate,
+			compatibilityFlags: configuration.worker.compatibilityFlags,
 			durableObjects: {
 				ProjectAgent: { className: 'ProjectAgent', useSQLite: true },
 				DurableObjectFilesystem: { className: 'DurableObjectFilesystem', useSQLite: true },

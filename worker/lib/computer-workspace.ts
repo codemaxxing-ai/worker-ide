@@ -7,7 +7,7 @@ import type { Workspace } from '@cloudflare/computer';
 import type { WorkspaceFileInfo as FileInfo, WorkspaceFileInfo as FileStat } from '@shared/workspace-file';
 
 export const COMPUTER_ROOT = '/workspace';
-// eslint-disable-next-line unicorn/no-null -- Existing filesystem RPC uses null for a missing entry.
+// oxlint-disable-next-line unicorn/no-null -- Existing filesystem RPC uses null for a missing entry.
 const MISSING_ENTRY = null;
 
 export function computerPath(path: string): string {

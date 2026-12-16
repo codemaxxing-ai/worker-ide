@@ -9,7 +9,7 @@ mise install
 mise exec -- bun install --frozen-lockfile
 ```
 
-Configure local secrets using the examples listed in the [README](../README.md#secrets--environment-variables). Do not commit `.dev.vars` files. Start Docker before the development server: the Cloudflare Vite plugin builds the Computer container image declared in [wrangler.jsonc](../wrangler.jsonc).
+Configure local secrets using the examples listed in the [README](../README.md#secrets--environment-variables). Do not commit `.dev.vars` files. Start Docker before the development server: the Cloudflare Vite plugin builds the Computer container image declared in [cloudflare.config.ts](../cloudflare.config.ts).
 
 For a local database and server:
 
@@ -100,13 +100,13 @@ When live tests fail, check Docker availability, `/dev/fuse`, DNS from the daemo
 
 CI lets an in-progress `main` run finish while retaining the newest pending update, so repeated pushes cannot starve deployment. Pull request checks still cancel superseded runs. Deployments remain gated on successful CI and run serially.
 
-[scripts/deploy.ts](../scripts/deploy.ts) is the shared local and CI deployment sequence. The host Worker uses the compatibility flags in [wrangler.jsonc](../wrangler.jsonc), currently `nodejs_compat`; preserve the deployable configuration instead of copying broad experimental flags from runtime examples.
+[scripts/deploy.ts](../scripts/deploy.ts) is the shared local and CI deployment sequence. The host Worker uses the compatibility flags in [cloudflare.config.ts](../cloudflare.config.ts), currently `nodejs_compat`; preserve the deployable configuration instead of copying broad experimental flags from runtime examples.
 
-| Artifact                                                  | Generator                                                                 |
-| --------------------------------------------------------- | ------------------------------------------------------------------------- |
-| Worker binding declarations (`worker-configuration.d.ts`) | `mise exec -- bun run cf-typegen`                                         |
-| Worker TypeScript declarations used by the app            | `mise exec -- bun run build:worker-types`                                 |
-| `vendor/*.wasm`                                           | [vendor-wasm.ts](../scripts/vendor-wasm.ts), run by postinstall           |
-| `auxiliary/vite-host/vendor/`                             | [vendor-vite-host.ts](../scripts/vendor-vite-host.ts), run by postinstall |
+| Artifact                                                     | Generator                                                                 |
+| ------------------------------------------------------------ | ------------------------------------------------------------------------- |
+| Worker binding declarations (`.cloudflare/types/index.d.ts`) | `mise exec -- bun run cf-typegen`                                         |
+| Worker TypeScript declarations used by the app               | `mise exec -- bun run build:worker-types`                                 |
+| `vendor/*.wasm`                                              | [vendor-wasm.ts](../scripts/vendor-wasm.ts), run by postinstall           |
+| `auxiliary/vite-host/vendor/`                                | [vendor-vite-host.ts](../scripts/vendor-vite-host.ts), run by postinstall |
 
 Review generated changes alongside the dependency, schema, or configuration change that produced them. Keep Computer's package version aligned with the computerd image in [Dockerfile.computer](../Dockerfile.computer).

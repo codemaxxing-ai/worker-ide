@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vite-plus/test';
 
 import templateViteConfig from '../../../fixtures/minimal/vite.config.ts?raw';
 import { selectRuntime } from './registry';

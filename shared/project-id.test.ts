@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vite-plus/test';
 
 import { fromHex, isValidProjectId, PROJECT_ID_PATTERN, toHex } from './project-id';
 

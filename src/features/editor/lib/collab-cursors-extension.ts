@@ -61,7 +61,7 @@ class RemoteCursorMarker extends RectangleMarker {
 		top: number,
 		height: number,
 	) {
-		// eslint-disable-next-line unicorn/no-null -- CM6 API requires null for "no width"
+		// oxlint-disable-next-line unicorn/no-null -- CM6 API requires null for "no width"
 		super('remote-cursor', left, top, null, height);
 		this.color = color;
 	}
@@ -182,7 +182,7 @@ export function createCollabCursorsExtension(): {
 					return effect.value;
 				}
 			}
-			// eslint-disable-next-line unicorn/no-array-callback-reference -- DecorationSet.map takes a ChangeDesc, not Array.map
+			// oxlint-disable-next-line unicorn/no-array-callback-reference -- DecorationSet.map takes a ChangeDesc, not Array.map
 			return decorations.map(transaction.changes);
 		},
 		provide(field) {

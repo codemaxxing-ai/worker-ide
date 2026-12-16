@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vite-plus/test';
 
 import { MemoryFileSystem } from './memory-file-system';
 import * as nodeFs from './node-fs';

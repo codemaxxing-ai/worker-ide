@@ -188,7 +188,7 @@ export async function createServerTools(
 		executor: new DynamicWorkerExecutor({
 			loader: cancellableWorkerLoader(context.loader, () => context.activeCodeMode?.abortSignal ?? context.abortSignal),
 			timeout: 360_000,
-			// eslint-disable-next-line unicorn/no-null -- The SDK requires null to disable outbound access.
+			// oxlint-disable-next-line unicorn/no-null -- The SDK requires null to disable outbound access.
 			globalOutbound: null,
 		}),
 		transformResult: truncateResult,

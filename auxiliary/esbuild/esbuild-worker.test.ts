@@ -1,4 +1,4 @@
-import { beforeAll, describe, expect, it, vi } from 'vitest';
+import { beforeAll, describe, expect, it, vi } from 'vite-plus/test';
 
 // Mock the static WASM import — in Node tests, esbuild is initialized via
 // esbuild.initialize({ wasmURL }) in beforeAll.

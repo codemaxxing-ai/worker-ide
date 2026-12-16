@@ -36,33 +36,33 @@ const metadata = {
 
 <DocsLayout metadata={metadata} currentSlug={topic.slug}>
 	<article class="docs-topic-page" style={`--docs-accent: var(${accentVariable});`}>
-		<a href="/docs" class="docs-back-link">{'<-'} Architecture overview</a>
+		<a href="/docs" class="docs-back-link">
+			{'<-'} Architecture overview
+		</a>
 		<header class="docs-topic-header">
 			<h1>{topic.title}</h1>
-			<p>{topic.description} {topic.laneDescription}</p>
+			<p>
+				{topic.description} {topic.laneDescription}
+			</p>
 		</header>
 
-		{
-			topic.sections.map((section, index) => (
-				<section class="docs-section-block">
-					<h2>{section.label ?? `Flow ${index + 1}`}</h2>
-					<FlowDiagram section={section} />
-				</section>
-			))
-		}
+		{topic.sections.map((section, index) => (
+			<section class="docs-section-block">
+				<h2>{section.label ?? `Flow ${index + 1}`}</h2>
+				<FlowDiagram section={section} />
+			</section>
+		))}
 
-		{
-			topic.notes.length > 0 && (
-				<section class="docs-section-block">
-					<h2>Notes</h2>
-					<div class="docs-note-content">
-						{topic.notes.map((note) => (
-							<p set:html={note} />
-						))}
-					</div>
-				</section>
-			)
-		}
+		{topic.notes.length > 0 && (
+			<section class="docs-section-block">
+				<h2>Notes</h2>
+				<div class="docs-note-content">
+					{topic.notes.map((note) => (
+						<p set:html={note} />
+					))}
+				</div>
+			</section>
+		)}
 
 		<nav class="docs-pager" aria-label="Topic navigation">
 			{previousTopic ? <a href={`/docs/${previousTopic.slug}`}>Previous: {previousTopic.title}</a> : <span />}

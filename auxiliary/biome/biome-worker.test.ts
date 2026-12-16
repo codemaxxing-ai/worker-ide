@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 
 import { initSync } from '@biomejs/wasm-web';
-import { beforeAll, describe, expect, it, vi } from 'vitest';
+import { beforeAll, describe, expect, it, vi } from 'vite-plus/test';
 
 // Mock the static WASM import — in Node tests, the WASM is pre-loaded via
 // initSync() in beforeAll, so the dynamic import in initBiome() short-circuits.

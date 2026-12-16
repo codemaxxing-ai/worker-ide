@@ -1,3 +1,8 @@
+import type { InferEnv } from 'cf/config';
+import type configuration from './cloudflare.config';
+
+type EmailWorkerEnvironment = InferEnv<typeof configuration.worker>;
+
 import { render } from '@react-email/components';
 import { WorkerEntrypoint } from 'cloudflare:workers';
 

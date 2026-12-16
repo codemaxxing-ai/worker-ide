@@ -1,6 +1,6 @@
 import { streamText, tool } from 'ai';
 import { MockLanguageModelV4 } from 'ai/test';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vite-plus/test';
 import { z } from 'zod';
 
 import { ToolExecutionError } from '@shared/tool-errors';

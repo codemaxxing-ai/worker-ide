@@ -3,7 +3,7 @@
  * components UNBUNDLED, with React Fast Refresh + `import.meta.hot` wiring and
  * imports rewritten to dev URLs — the basis for module-level HMR.
  */
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vite-plus/test';
 
 import { getTemplate } from '../../../templates';
 import { stripIdeManagedConfig } from '../runtimes/vinext';

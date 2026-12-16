@@ -10,7 +10,7 @@ export function NotificationToggle() {
 	const { permissionState, isSubscribed, isEnabled, isLoading, needsPermissionApproval, subscribe, toggleEnabled } = usePushNotifications();
 
 	// Don't render if push is not supported
-	// eslint-disable-next-line unicorn/no-null -- React expects null for "render nothing"
+	// oxlint-disable-next-line unicorn/no-null -- React expects null for "render nothing"
 	if (permissionState === 'unsupported') return null;
 
 	function handleClick() {

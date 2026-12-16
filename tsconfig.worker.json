@@ -14,7 +14,8 @@
 			"@shared/*": ["./shared/*"],
 			"@worker/*": ["./worker/*"]
 		},
-		"types": ["./worker-configuration.d.ts", "./raw-minified.d.ts", "vite/client", "node"]
+		"types": ["./.cloudflare/types/index.d.ts", "./raw-minified.d.ts", "vite/client", "node"],
+		"allowImportingTsExtensions": true
 	},
 	"include": ["worker", "shared", "auxiliary"],
 	"exclude": [

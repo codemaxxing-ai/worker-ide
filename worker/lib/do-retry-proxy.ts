@@ -49,7 +49,7 @@ function jitterBackoff(attempt: number, baseDelayMs: number, maxDelayMs: number)
  * expression — storing the method in a variable first causes "Illegal invocation".
  */
 function callMethod(object: object, property: string | symbol, arguments_: unknown[]): unknown {
-	// eslint-disable-next-line @typescript-eslint/consistent-type-assertions -- Required: workerd proxy objects need bracket-notation property access + call in a single expression to preserve the C++ `this` binding.
+	// oxlint-disable-next-line @typescript-eslint/consistent-type-assertions -- Required: workerd proxy objects need bracket-notation property access + call in a single expression to preserve the C++ `this` binding.
 	return (object as Record<string | symbol, (...a: unknown[]) => unknown>)[property](...arguments_);
 }
 
@@ -71,13 +71,13 @@ function createStubProxy<T extends Rpc.DurableObjectBranded>(getStub: StubGetter
 		get(target, property) {
 			// Pass through symbol-keyed properties (e.g. Symbol.toPrimitive, Symbol.toStringTag)
 			if (typeof property === 'symbol') {
-				// eslint-disable-next-line @typescript-eslint/consistent-type-assertions -- Reading a symbol property from workerd proxy via bracket notation.
+				// oxlint-disable-next-line @typescript-eslint/consistent-type-assertions -- Reading a symbol property from workerd proxy via bracket notation.
 				return (target as unknown as Record<symbol, unknown>)[property];
 			}
 
 			// Pass through non-function value properties directly.
 			if (STUB_VALUE_PROPERTIES.has(property)) {
-				// eslint-disable-next-line @typescript-eslint/consistent-type-assertions -- Reading a non-function property from workerd proxy via bracket notation.
+				// oxlint-disable-next-line @typescript-eslint/consistent-type-assertions -- Reading a non-function property from workerd proxy via bracket notation.
 				return (target as Record<string, unknown>)[property];
 			}
 
@@ -154,7 +154,7 @@ export function withRetry<T extends Rpc.DurableObjectBranded>(
 		get(target, property) {
 			// Pass through non-string properties via inline call to preserve `this`.
 			if (typeof property !== 'string') {
-				// eslint-disable-next-line @typescript-eslint/consistent-type-assertions -- Reading a symbol property from workerd proxy via bracket notation.
+				// oxlint-disable-next-line @typescript-eslint/consistent-type-assertions -- Reading a symbol property from workerd proxy via bracket notation.
 				return (target as unknown as Record<symbol, unknown>)[property];
 			}
 
@@ -169,7 +169,7 @@ export function withRetry<T extends Rpc.DurableObjectBranded>(
 			// Intercept .getByName() — convenience method that creates stub by name
 			if (property === 'getByName') {
 				return (name: string, getOptions?: DurableObjectGetOptions) => {
-					// eslint-disable-next-line @typescript-eslint/consistent-type-assertions -- getByName exists at runtime but not in TS type; must use bracket-notation call in single expression.
+					// oxlint-disable-next-line @typescript-eslint/consistent-type-assertions -- getByName exists at runtime but not in TS type; must use bracket-notation call in single expression.
 					const getStub = () => callMethod(target, 'getByName', getOptions ? [name, getOptions] : [name]) as DurableObjectStub<T>;
 					return createStubProxy(getStub, resolvedOptions);
 				};

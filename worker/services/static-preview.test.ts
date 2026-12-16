@@ -1,5 +1,5 @@
 import { addMapping, GenMapping, setSourceContent, toEncodedMap } from '@jridgewell/gen-mapping';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vite-plus/test';
 
 import { buildPreviewExternalModuleRequest } from '@shared/preview-path';
 import { runWithProjectFs } from '@worker/lib/project-fs';

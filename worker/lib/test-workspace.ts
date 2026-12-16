@@ -5,7 +5,7 @@ import type { WorkspaceFileInfo as FileInfo, WorkspaceFileInfo as FileStat } fro
 
 type Entry = { type: 'file'; bytes: Uint8Array } | { type: 'directory' } | { type: 'symlink'; target: string };
 
-// eslint-disable-next-line unicorn/no-null -- mirrors Workspace's null-returning read API (readFile/stat return null when absent)
+// oxlint-disable-next-line unicorn/no-null -- mirrors Workspace's null-returning read API (readFile/stat return null when absent)
 const MISSING = null;
 
 /**

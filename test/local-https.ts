@@ -22,9 +22,9 @@ export function localFetch(input: string | URL | Request, options: RequestInit =
 			connect: {
 				ca: certificate,
 				lookup: (_hostname, lookupOptions, callback) => {
-					// eslint-disable-next-line unicorn/no-null -- Node's lookup callback requires a null success error
+					// oxlint-disable-next-line unicorn/no-null -- Node's lookup callback requires a null success error
 					if (lookupOptions.all) callback(null, [{ address: '127.0.0.1', family: 4 }]);
-					// eslint-disable-next-line unicorn/no-null -- Node's lookup callback requires a null success error
+					// oxlint-disable-next-line unicorn/no-null -- Node's lookup callback requires a null success error
 					else callback(null, '127.0.0.1', 4);
 				},
 			},

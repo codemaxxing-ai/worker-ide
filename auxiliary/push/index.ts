@@ -1,3 +1,8 @@
+import type { InferEnv } from 'cf/config';
+import type configuration from './cloudflare.config';
+
+type PushWorkerEnvironment = InferEnv<typeof configuration.worker>;
+
 import { WorkerEntrypoint } from 'cloudflare:workers';
 
 import { importVapidKeyPair, sendNotification } from './push-core';
@@ -126,7 +131,7 @@ export default class PushWorker extends WorkerEntrypoint<PushWorkerEnvironment> 
 		try {
 			const parsed: unknown = JSON.parse(raw);
 			if (typeof parsed === 'object' && parsed !== null && 'endpoint' in parsed && 'key' in parsed && 'auth' in parsed) {
-				// eslint-disable-next-line @typescript-eslint/consistent-type-assertions -- validated above
+				// oxlint-disable-next-line @typescript-eslint/consistent-type-assertions -- validated above
 				const existing = parsed as PushSubscriptionInfo;
 				const updated = { ...existing, notificationsEnabled: enabled };
 				await this.env.KV_PUSH_SUBSCRIPTION.put(key, JSON.stringify(updated));
@@ -180,7 +185,7 @@ export default class PushWorker extends WorkerEntrypoint<PushWorkerEnvironment> 
 						try {
 							const parsed: unknown = JSON.parse(raw);
 							if (typeof parsed === 'object' && parsed !== null && 'endpoint' in parsed && 'key' in parsed && 'auth' in parsed) {
-								// eslint-disable-next-line @typescript-eslint/consistent-type-assertions -- validated above
+								// oxlint-disable-next-line @typescript-eslint/consistent-type-assertions -- validated above
 								subscriptions.push({ key: kvKey, subscription: parsed as PushSubscriptionInfo });
 							}
 						} catch {

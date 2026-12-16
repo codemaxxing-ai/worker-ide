@@ -1,5 +1,5 @@
 import * as base64 from '@stablelib/base64';
-import { describe, expect, test } from 'vitest';
+import { describe, expect, test } from 'vite-plus/test';
 
 import { cryptoKeysToUint8Array, exportPublicKeyPair, joinUint8Arrays } from './utility';
 

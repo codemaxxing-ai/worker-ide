@@ -1,7 +1,7 @@
 import { ToolSetConnector } from '@cloudflare/codemode/ai';
 import { asSchema } from 'ai';
 import { env, runInDurableObject } from 'cloudflare:test';
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it, vi } from 'vite-plus/test';
 
 import { DEFAULT_AI_MODEL } from '@shared/constants';
 

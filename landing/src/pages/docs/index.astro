@@ -19,16 +19,14 @@ const metadata = {
 
 	<section class="docs-topic-list-section" aria-label="Architecture sections">
 		<ul class="docs-topic-list">
-			{
-				docsTopics.map((topic) => (
-					<li>
-						<a href={`/docs/${topic.slug}`}>
-							<span>{topic.title}</span>
-							<small>{topic.description}</small>
-						</a>
-					</li>
-				))
-			}
+			{docsTopics.map((topic) => (
+				<li>
+					<a href={`/docs/${topic.slug}`}>
+						<span>{topic.title}</span>
+						<small>{topic.description}</small>
+					</a>
+				</li>
+			))}
 		</ul>
 	</section>
 </DocsLayout>

@@ -102,7 +102,7 @@ async function generateEncryptionKeys(
 }
 
 async function generateServerKey(): Promise<KeyPairResult> {
-	// eslint-disable-next-line @typescript-eslint/consistent-type-assertions -- crypto.subtle.generateKey returns CryptoKeyPair but TS types are broader
+	// oxlint-disable-next-line @typescript-eslint/consistent-type-assertions -- crypto.subtle.generateKey returns CryptoKeyPair but TS types are broader
 	return (await crypto.subtle.generateKey({ name: 'ECDH', namedCurve: 'P-256' }, true, ['deriveBits'])) as unknown as KeyPairResult;
 }
 
@@ -116,7 +116,7 @@ export async function generateAESGCMEncryptedMessage(
 }> {
 	const salt = generateSalt();
 	const serverKeys = await generateServerKey();
-	// eslint-disable-next-line @typescript-eslint/consistent-type-assertions -- exportKey with 'jwk' returns JsonWebKey but workerd types are broader
+	// oxlint-disable-next-line @typescript-eslint/consistent-type-assertions -- exportKey with 'jwk' returns JsonWebKey but workerd types are broader
 	const exportedServerKey = (await crypto.subtle.exportKey('jwk', serverKeys.publicKey)) as ApplicationServerKeys;
 	const encryptionKeys = await generateEncryptionKeys(subscription, salt, serverKeys);
 	const contentEncryptionCryptoKey = await crypto.subtle.importKey('raw', encryptionKeys.contentEncryptionKey, 'AES-GCM', false, [

@@ -52,7 +52,7 @@ function getSnapshot(): number | undefined {
 }
 
 function getServerSnapshot(): undefined {
-	return undefined;
+	return;
 }
 
 // ---------------------------------------------------------------------------

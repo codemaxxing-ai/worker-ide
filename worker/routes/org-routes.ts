@@ -66,7 +66,7 @@ export async function softDeleteOrganizationById(
 		database.update(schema.organization).set({ deletedAt: now }).where(eq(schema.organization.id, organizationId)),
 		database
 			.update(schema.session)
-			// eslint-disable-next-line unicorn/no-null -- D1 requires null to clear nullable columns
+			// oxlint-disable-next-line unicorn/no-null -- D1 requires null to clear nullable columns
 			.set({ activeOrganizationId: null, updatedAt: now })
 			.where(eq(schema.session.activeOrganizationId, organizationId)),
 	]);

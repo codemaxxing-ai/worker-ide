@@ -2,7 +2,7 @@
  * Integration: the shared React runtime builder compiles the React closure into
  * standalone modules with the closure mutually externalised (single instance).
  */
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vite-plus/test';
 
 import { ensureEsbuild } from '../esbuild-runtime';
 import { MemoryFileSystem } from '../node-fs/memory-file-system';

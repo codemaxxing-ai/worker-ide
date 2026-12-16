@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vite-plus/test';
 
 import { finalizePreviewResponse, STRIPPED_PREVIEW_HEADERS } from './preview-response-headers';
 

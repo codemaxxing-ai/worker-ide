@@ -1,7 +1,7 @@
 import { Workspace as Computer } from '@cloudflare/computer';
 import { ShellWorker, WorkerShellBackend } from '@cloudflare/computer/backends/worker-shell';
 import { createExecutionContext, env, runInDurableObject } from 'cloudflare:test';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vite-plus/test';
 
 import { drainComputerOutput } from './computer-execution';
 import { ComputerWorkspace } from './computer-workspace';

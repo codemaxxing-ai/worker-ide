@@ -48,7 +48,7 @@ export type AIModelId = (typeof AI_MODELS)[number]['id'];
 export const AI_MODEL_IDS: readonly AIModelId[] = AI_MODELS.map((model) => model.id);
 
 // z.enum() requires a tuple type [string, ...string[]]
-// eslint-disable-next-line @typescript-eslint/consistent-type-assertions -- Required for Zod enum tuple type
+// oxlint-disable-next-line @typescript-eslint/consistent-type-assertions -- Required for Zod enum tuple type
 export const AI_MODEL_IDS_TUPLE = AI_MODEL_IDS as readonly [AIModelId, ...AIModelId[]];
 
 export const DEFAULT_AI_MODEL: AIModelId = '@cf/zai-org/glm-5.3' satisfies AIModelId;

@@ -1,6 +1,6 @@
 import { Workspace as Computer } from '@cloudflare/computer';
 import { env, runInDurableObject } from 'cloudflare:test';
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it, vi } from 'vite-plus/test';
 
 import { ComputerChanges } from './computer-changes';
 import { ComputerWorkspace } from './computer-workspace';

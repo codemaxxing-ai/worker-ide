@@ -84,7 +84,7 @@ export async function hardDeleteOrganizationById(database: ReturnType<typeof dri
 		database.delete(authSchema.entitlement).where(eq(authSchema.entitlement.scopeId, organizationId)),
 		database
 			.update(authSchema.session)
-			// eslint-disable-next-line unicorn/no-null -- D1 requires null to clear nullable columns
+			// oxlint-disable-next-line unicorn/no-null -- D1 requires null to clear nullable columns
 			.set({ activeOrganizationId: null, updatedAt: new Date() })
 			.where(eq(authSchema.session.activeOrganizationId, organizationId)),
 		database.delete(authSchema.organization).where(eq(authSchema.organization.id, organizationId)),

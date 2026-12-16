@@ -1,6 +1,6 @@
 /* eslint-disable unicorn/prevent-abbreviations -- test file for utils.ts which follows shadcn/ui convention */
 
-import { describe, expect, it, vi, beforeEach, afterEach } from 'vitest';
+import { describe, expect, it, vi, beforeEach, afterEach } from 'vite-plus/test';
 
 import {
 	cn,

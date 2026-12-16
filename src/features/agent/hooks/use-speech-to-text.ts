@@ -22,7 +22,7 @@ async function readMicrophonePermission(): Promise<MicrophonePermission | undefi
 
 	try {
 		// 'microphone' is a valid PermissionName but not in all TS lib typings
-		const descriptor: PermissionDescriptor = { name: 'microphone' as PermissionName }; // eslint-disable-line @typescript-eslint/consistent-type-assertions -- 'microphone' is valid but not in TS lib
+		const descriptor: PermissionDescriptor = { name: 'microphone' as PermissionName }; // oxlint-disable-line @typescript-eslint/consistent-type-assertions -- 'microphone' is valid but not in TS lib
 		const status = await navigator.permissions.query(descriptor);
 		return mapMicrophonePermissionState(status.state);
 	} catch {
@@ -187,7 +187,7 @@ export function useSpeechToText({
 		}
 
 		// 'microphone' is a valid PermissionName but not in all TS lib typings
-		const descriptor: PermissionDescriptor = { name: 'microphone' as PermissionName }; // eslint-disable-line @typescript-eslint/consistent-type-assertions -- 'microphone' is valid but not in TS lib
+		const descriptor: PermissionDescriptor = { name: 'microphone' as PermissionName }; // oxlint-disable-line @typescript-eslint/consistent-type-assertions -- 'microphone' is valid but not in TS lib
 		void navigator.permissions
 			.query(descriptor)
 			.then((status) => {

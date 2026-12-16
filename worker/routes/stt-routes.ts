@@ -25,7 +25,7 @@ function runSttWebSocket(
 	parameters: Record<string, string>,
 	metadata: { organizationId: string; projectId: string; userId: string },
 ): Promise<Response> {
-	// eslint-disable-next-line @typescript-eslint/consistent-type-assertions -- env.AI.run with { websocket: true } has a different contract than the typed overload
+	// oxlint-disable-next-line @typescript-eslint/consistent-type-assertions -- env.AI.run with { websocket: true } has a different contract than the typed overload
 	return (ai as { run: (model: string, inputs: unknown, options: unknown) => Promise<Response> }).run('@cf/deepgram/nova-3', parameters, {
 		websocket: true,
 		gateway: {

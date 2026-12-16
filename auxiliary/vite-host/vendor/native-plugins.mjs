@@ -18423,7 +18423,7 @@ var require_http = __commonJS({
   }
 });
 
-// node_modules/@vitejs/plugin-rsc/node_modules/@rolldown/pluginutils/dist/filter-DvHMSB82.mjs
+// node_modules/@rolldown/pluginutils/dist/filter-DvHMSB82.mjs
 function exactRegex(str, flags) {
   return new RegExp(`^${escapeRegex(str)}$`, flags);
 }
@@ -18435,14 +18435,14 @@ function escapeRegex(str) {
 }
 var escapeRegexRE;
 var init_filter_DvHMSB82 = __esm({
-  "node_modules/@vitejs/plugin-rsc/node_modules/@rolldown/pluginutils/dist/filter-DvHMSB82.mjs"() {
+  "node_modules/@rolldown/pluginutils/dist/filter-DvHMSB82.mjs"() {
     escapeRegexRE = /[/\\^$*+?.()|[\]{}]/g;
   }
 });
 
-// node_modules/@vitejs/plugin-rsc/node_modules/@rolldown/pluginutils/dist/index.mjs
+// node_modules/@rolldown/pluginutils/dist/index.mjs
 var init_dist2 = __esm({
-  "node_modules/@vitejs/plugin-rsc/node_modules/@rolldown/pluginutils/dist/index.mjs"() {
+  "node_modules/@rolldown/pluginutils/dist/index.mjs"() {
     init_filter_DvHMSB82();
   }
 });

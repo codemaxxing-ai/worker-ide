@@ -13,7 +13,7 @@ import { withRetry } from './do-retry-proxy';
 function lazyNamespace<T extends Rpc.DurableObjectBranded>(getNamespace: () => DurableObjectNamespace<T>): DurableObjectNamespace<T> {
 	let cached: DurableObjectNamespace<T> | undefined;
 
-	// eslint-disable-next-line @typescript-eslint/consistent-type-assertions -- Lazy proxy: the empty object is replaced by real namespace delegation on first access.
+	// oxlint-disable-next-line @typescript-eslint/consistent-type-assertions -- Lazy proxy: the empty object is replaced by real namespace delegation on first access.
 	return new Proxy({} as DurableObjectNamespace<T>, {
 		get(_target, property, receiver) {
 			cached ??= withRetry(getNamespace());

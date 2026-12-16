@@ -1,5 +1,5 @@
 import { hc } from 'hono/client';
-import { afterAll, describe, expect, it } from 'vitest';
+import { afterAll, describe, expect, it } from 'vite-plus/test';
 
 import { throwApiError } from '../../src/lib/api-error';
 import { localFetch } from '../local-https';

@@ -1,12 +1,9 @@
 import { execFileSync } from 'node:child_process';
 
-// The CLI and CI use the same sequence. Stop immediately if any dependency
-// fails, before deploying the main Worker that consumes its RPC interface.
 execFileSync('bun', ['run', 'build'], { stdio: 'inherit' });
-
-for (const worker of ['biome', 'esbuild', 'vite_host', 'push', 'email']) {
-	execFileSync('bunx', ['wrangler', 'deploy', '-c', `dist/${worker}_worker/wrangler.json`], { stdio: 'inherit' });
+// Stop before deploying the entry Worker if an RPC dependency fails.
+for (const worker of ['biome-worker', 'esbuild-worker', 'vite-host-worker', 'push-worker', 'email-worker']) {
+	execFileSync('bunx', ['cf', 'deploy', '--prebuilt', '--worker', worker], { stdio: 'inherit' });
 }
-
 execFileSync('bun', ['run', 'db:migrate:remote'], { stdio: 'inherit' });
-execFileSync('bunx', ['wrangler', 'deploy', '--no-bundle'], { stdio: 'inherit' });
+execFileSync('bunx', ['cf', 'deploy', '--prebuilt'], { stdio: 'inherit' });

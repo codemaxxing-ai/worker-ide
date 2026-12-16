@@ -7,7 +7,7 @@
  * page reach the iframe. This locks that contract.
  */
 import { env } from 'cloudflare:test';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vite-plus/test';
 
 import { WORKERS_COMPATIBILITY_DATE } from '@shared/constants';
 

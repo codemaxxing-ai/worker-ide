@@ -159,7 +159,7 @@ export function isConfigFile(filePath: string): boolean {
 export function generateProductionHtml(html: string, originalEntry: string, bundledPath: string): string {
 	const escaped = originalEntry.replaceAll(/[.*+?^${}()|[\]\\]/g, String.raw`\$&`);
 	const regex = new RegExp(String.raw`(<script[^>]*\bsrc=["'])(?:/?${escaped})(["'][^>]*>)`, 'gi');
-	return html.replace(regex, `$1${bundledPath}$2`);
+	return html.replaceAll(regex, `$1${bundledPath}$2`);
 }
 
 async function loadTsconfigRaw(projectRoot: string): Promise<string | undefined> {

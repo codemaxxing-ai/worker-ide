@@ -1,6 +1,6 @@
 import { act, fireEvent, render, waitFor } from '@testing-library/react';
 import { createRef, useState } from 'react';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vite-plus/test';
 
 import { resolvePreviewElement } from '@/features/preview/preview-iframe-reference';
 import { serializePreviewElementReference } from '@/lib/preview-element-reference';

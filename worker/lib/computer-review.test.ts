@@ -1,5 +1,5 @@
 import { env } from 'cloudflare:test';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vite-plus/test';
 
 import { addFileToSnapshot, initSnapshot } from '../services/agent/snapshot-manager';
 import { runWithProjectStub } from './project-fs';

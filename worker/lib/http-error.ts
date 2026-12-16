@@ -29,7 +29,7 @@ export function httpError(
 	status?: ContentfulStatusCode,
 	options: { includeCode?: boolean } = {},
 ): HTTPException {
-	// eslint-disable-next-line @typescript-eslint/consistent-type-assertions -- DEFAULT_STATUS_CODES values are valid HTTP status codes but typed as `number`
+	// oxlint-disable-next-line @typescript-eslint/consistent-type-assertions -- DEFAULT_STATUS_CODES values are valid HTTP status codes but typed as `number`
 	const httpStatus = status ?? (DEFAULT_STATUS_CODES[code] as ContentfulStatusCode);
 	return new HTTPException(httpStatus, {
 		// Populate the Error's `message` too (not just the response body). Hono's

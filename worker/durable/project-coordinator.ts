@@ -619,7 +619,7 @@ export class ProjectCoordinatorV2 extends DurableObject {
 				// Send initial collab state with active agent session (if any).
 				// The agent status query is async, so we send the base state first
 				// and include agent status if we can fetch it quickly.
-				void this.sendCollabState(ws, att);
+				this.sendCollabState(ws, att);
 
 				// Replay last server-error to late-joining clients
 				const lastError = this.lastServerError;

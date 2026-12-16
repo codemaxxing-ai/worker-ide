@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vite-plus/test';
 
 import { toolInputSchemas } from '@shared/validation';
 
@@ -18,7 +18,7 @@ describe('isToolName', () => {
 	});
 
 	it('returns false for non-string values', () => {
-		// eslint-disable-next-line unicorn/no-null -- testing null guard
+		// oxlint-disable-next-line unicorn/no-null -- testing null guard
 		expect(isToolName(null)).toBe(false);
 	});
 });
@@ -39,7 +39,7 @@ describe('isRecord', () => {
 	});
 
 	it('returns false for nullish values', () => {
-		// eslint-disable-next-line unicorn/no-null -- testing null guard
+		// oxlint-disable-next-line unicorn/no-null -- testing null guard
 		expect(isRecord(null)).toBe(false);
 	});
 });

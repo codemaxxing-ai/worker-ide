@@ -1,5 +1,5 @@
 import { env } from 'cloudflare:test';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vite-plus/test';
 
 import { DEFAULT_AI_MODEL } from '@shared/constants';
 import { runWithProjectStub } from '@worker/lib/project-fs';

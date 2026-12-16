@@ -1,6 +1,6 @@
 node_modules
 .wrangler
-.turbo
+.vite
 dist
 dev-dist
 *.tsbuildinfo
@@ -20,6 +20,10 @@ playwright-report
 
 vendor/*.version
 landing/.astro/
-.wrangler-tests.json
+.cloudflare
 
 .local-certificates/
+.vitest/
+
+# Cache from checkouts before the Vite+ migration.
+.turbo

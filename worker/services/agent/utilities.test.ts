@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vite-plus/test';
 
 import { isRecordObject, validateToolInput } from './utilities';
 
@@ -14,7 +14,7 @@ describe('isRecordObject', () => {
 	});
 
 	it('returns false for null and undefined', () => {
-		// eslint-disable-next-line unicorn/no-null -- testing null behavior
+		// oxlint-disable-next-line unicorn/no-null -- testing null behavior
 		expect(isRecordObject(null)).toBe(false);
 		expect(isRecordObject()).toBe(false);
 	});

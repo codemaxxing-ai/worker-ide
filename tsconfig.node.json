@@ -19,14 +19,8 @@
 			"@worker/*": ["./worker/*"]
 		},
 		"jsx": "react-jsx",
-		"types": [
-			"./worker-configuration.d.ts",
-			"./auxiliary/push/worker-configuration.d.ts",
-			"./auxiliary/email/worker-configuration.d.ts",
-			"./raw-minified.d.ts",
-			"vite/client",
-			"node"
-		]
+		"types": ["./.cloudflare/types/index.d.ts", "./raw-minified.d.ts", "vite/client", "node"],
+		"allowImportingTsExtensions": true
 	},
 	"include": [
 		"raw-minified.d.ts",
@@ -35,10 +29,11 @@
 		"drizzle-do-agent.config.ts",
 		"drizzle-d1.config.ts",
 		"playwright.config.ts",
-		"eslint.config.js",
 		"lint-staged.config.js",
 		".storybook/**/*.ts",
-		"test/**/*.ts"
+		"test/**/*.ts",
+		"cloudflare.config.ts",
+		"auxiliary/*/cloudflare.config.ts"
 	],
 	"exclude": [".storybook/vitest.setup.ts"]
 }

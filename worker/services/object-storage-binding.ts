@@ -195,7 +195,7 @@ export class ObjectStorageBinding extends WorkerEntrypoint<Env, ObjectStoragePro
 		await this.#checkRateLimit();
 		const object = await this.#bucket.head(this.#scopedKey(key));
 		if (!object) {
-			return null; // eslint-disable-line unicorn/no-null
+			return null; // oxlint-disable-line unicorn/no-null
 		}
 		return new R2ObjectProxy(object, key);
 	}
@@ -208,7 +208,7 @@ export class ObjectStorageBinding extends WorkerEntrypoint<Env, ObjectStoragePro
 		await this.#checkRateLimit();
 		const result = await this.#bucket.get(this.#scopedKey(key), options);
 		if (!result) {
-			return null; // eslint-disable-line unicorn/no-null
+			return null; // oxlint-disable-line unicorn/no-null
 		}
 		// When onlyIf is used, result may be R2Object (no body) — mirror real R2 semantics.
 		if (!('body' in result)) {
@@ -248,7 +248,7 @@ export class ObjectStorageBinding extends WorkerEntrypoint<Env, ObjectStoragePro
 
 		const r2Object = await this.#bucket.put(scopedKey, value, options);
 		if (!r2Object) {
-			return null; // eslint-disable-line unicorn/no-null
+			return null; // oxlint-disable-line unicorn/no-null
 		}
 
 		// Update usage counter: for streams we read the actual written size from R2

@@ -3,7 +3,7 @@
  * inside workerd. This is the definitive Phase 0/1 proof that vinext +
  * @vitejs/plugin-rsc run in the host runtime via the esbuild + shim path.
  */
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vite-plus/test';
 
 import { MemoryFileSystem } from '../node-fs/memory-file-system';
 import { runWithProjectFileSystem } from '../node-fs/node-fs-bridge';

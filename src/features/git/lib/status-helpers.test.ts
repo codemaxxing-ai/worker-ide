@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vite-plus/test';
 
 import { countChangedFiles, getDirectoryPath, getFileName, getStatusDisplay, groupStatusEntries, isStagedStatus } from './status-helpers';
 

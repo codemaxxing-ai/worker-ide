@@ -439,7 +439,7 @@ function createDiffGutter(index: DiffLineIndex): Extension {
 
 		widgetMarker: (_view, widget) => {
 			if (widget instanceof RemovedLineWidget) return removedMarker;
-			// eslint-disable-next-line unicorn/no-null -- CodeMirror API requires null
+			// oxlint-disable-next-line unicorn/no-null -- CodeMirror API requires null
 			return null;
 		},
 	});

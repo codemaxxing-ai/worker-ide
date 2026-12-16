@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vite-plus/test';
 
 import { ToolErrorCode, ToolExecutionError, TOOL_ERROR_LABELS, toolError } from './tool-errors';
 

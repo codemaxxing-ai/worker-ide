@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vite-plus/test';
 
 import { aiModelSchema } from '../validation/tools';
 import { DEFAULT_AI_MODEL, SUMMARIZATION_AI_MODEL, getModelConfig, getModelLimits } from './ai-models';

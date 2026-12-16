@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vite-plus/test';
 
 import { describeInputSchema, validateAndCoerceToolInput } from './validate-tool-input';
 
@@ -118,7 +118,7 @@ describe('strict declared input shapes', () => {
 		{ action: 'invented', name: 'zod' },
 		{ action: 'add', name: 123 },
 		{ action: 'add', name: undefined },
-		// eslint-disable-next-line unicorn/no-null -- Exercise invalid JSON null input.
+		// oxlint-disable-next-line unicorn/no-null -- Exercise invalid JSON null input.
 		{ action: 'add', name: null },
 	])('rejects invalid values before string conversion: %j', (input) => {
 		expect(validateAndCoerceToolInput('dependencies_update', dependenciesUpdateSchema, input).success).toBe(false);

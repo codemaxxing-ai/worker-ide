@@ -1,5 +1,5 @@
 import { fireEvent, render, screen, act, cleanup } from '@testing-library/react';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vite-plus/test';
 
 import { getActiveSessionId } from '@/lib/project-storage';
 import { useStore } from '@/lib/store';

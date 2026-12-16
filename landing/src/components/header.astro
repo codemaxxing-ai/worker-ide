@@ -18,21 +18,19 @@ const navigationLinks = [
 		</a>
 
 		<div class="flex items-center gap-8">
-			{
-				navigationLinks.map((link) => (
-					<a
-						href={link.href}
-						aria-current={Astro.url.pathname === link.href ? 'page' : undefined}
-						class="hidden font-mono text-xs uppercase tracking-widest text-text-secondary transition-colors hover:text-accent sm:inline"
-					>
-						{link.label}
-					</a>
-				))
-			}
+			{navigationLinks.map((link) => (
+				<a
+					href={link.href}
+					aria-current={Astro.url.pathname === link.href ? 'page' : undefined}
+					class="hidden font-mono text-xs uppercase tracking-widest text-text-secondary transition-colors hover:text-accent sm:inline"
+				>
+					{link.label}
+				</a>
+			))}
 			<a
 				href={appUrl}
 				class="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2 text-sm font-semibold text-white transition-all hover:brightness-110 capitalize"
-				style="box-shadow: 0 0 20px color-mix(in srgb, var(--color-accent) 30%, transparent);"
+				style="box-shadow: 0 0 20px color-mix(in srgb, var(--color-accent) 30%, transparent)"
 			>
 				Start building
 				<ArrowRight size={14} stroke-width={2.5} />

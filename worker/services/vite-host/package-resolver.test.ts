@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vite-plus/test';
 
 import { MemoryFileSystem } from './node-fs/memory-file-system';
 import { parsePackageSpecifier, resolvePackage } from './package-resolver';

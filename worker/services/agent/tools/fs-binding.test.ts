@@ -15,7 +15,7 @@
  * is actually exercised.
  */
 import { env } from 'cloudflare:test';
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it, vi } from 'vite-plus/test';
 
 import { DEFAULT_AI_MODEL } from '@shared/constants';
 import { runWithProjectStub } from '@worker/lib/project-fs';
@@ -43,7 +43,7 @@ const PACKAGE_JSON = JSON.stringify({
 function createFakeFsStub(files: Record<string, string>): ToolExecutorContext['fsStub'] {
 	const stub = {
 		registerComputerSession: async () => {},
-		// eslint-disable-next-line unicorn/no-null -- the ProjectFilesystem RPC contract returns `null` for a missing file
+		// oxlint-disable-next-line unicorn/no-null -- the ProjectFilesystem RPC contract returns `null` for a missing file
 		wsReadFile: async (path: string): Promise<string | null> => (path in files ? files[path] : null),
 		// The no-loader fallback drains after each tool; this fake has no writes.
 		claimAgentChanges: async () => Object.assign([], { [Symbol.dispose]: vi.fn() }),

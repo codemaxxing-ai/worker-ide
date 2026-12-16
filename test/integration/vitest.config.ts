@@ -1,7 +1,6 @@
 import path from 'node:path';
 
-import { loadEnv } from 'vite';
-import { defineConfig } from 'vitest/config';
+import { loadEnv, defineConfig } from 'vite-plus';
 
 /**
  * Vitest configuration for integration tests.
@@ -15,6 +14,11 @@ export default defineConfig(({ mode }) => {
 	const environment = loadEnv(mode, process.cwd(), '');
 	return {
 		test: {
+			// Vitest v4 compatibility: preserve mock call history.
+			// Remove after tests no longer rely on calls from setup or earlier tests.
+			// https://viteplus.dev/guide/vitest-v5#remove-unneeded-compatibility-settings
+			// https://vitest.dev/guide/migration/#clearmocks-is-enabled-by-default
+			clearMocks: false,
 			include: ['test/integration/**/*.test.ts'],
 			globals: true,
 			testTimeout: 120_000,

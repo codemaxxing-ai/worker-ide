@@ -23,43 +23,45 @@ const highlightedCode = highlight(code);
 		<!-- Radial fire glow from bottom center -->
 		<div
 			class="absolute inset-x-0 -bottom-1/3 h-[80%]"
-			style="background: radial-gradient(ellipse 70% 50% at 50% 100%, color-mix(in srgb, var(--color-accent) 12%, transparent) 0%, transparent 70%);"
-		>
-		</div>
+			style="
+				background: radial-gradient(
+					ellipse 70% 50% at 50% 100%,
+					color-mix(in srgb, var(--color-accent) 12%, transparent) 0%,
+					transparent 70%
+				);
+			"
+		></div>
 
 		<!-- Offset accent orb — top right -->
 		<div
 			class="absolute -top-20 -right-32 h-[500px] w-[500px] rounded-full opacity-20 blur-[120px]"
-			style="background: var(--color-accent);"
-		>
-		</div>
+			style="background: var(--color-accent)"
+		></div>
 
 		<!-- Grain texture -->
 		<div class="grain absolute inset-0"></div>
 
 		<!-- Vignette -->
-		<div class="absolute inset-0" style="background: radial-gradient(ellipse at center, transparent 50%, var(--color-bg-primary) 100%);">
-		</div>
+		<div
+			class="absolute inset-0"
+			style="background: radial-gradient(ellipse at center, transparent 50%, var(--color-bg-primary) 100%)"
+		></div>
 	</div>
 
 	<div class="relative mx-auto max-w-5xl px-6">
 		<!-- Badge -->
 		<div class="mb-10 flex justify-center animate-reveal-1">
-			<span
-				class="inline-flex items-center gap-2.5 rounded-full border border-border bg-bg-secondary/40 px-4 py-1.5 text-xs font-medium tracking-wide text-text-secondary backdrop-blur-sm"
-			>
+			<span class="inline-flex items-center gap-2.5 rounded-full border border-border bg-bg-secondary/40 px-4 py-1.5 text-xs font-medium tracking-wide text-text-secondary backdrop-blur-sm">
 				<span class="relative flex h-2 w-2">
 					<span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-success opacity-60"></span>
 					<span class="relative inline-flex h-2 w-2 rounded-full bg-success"></span>
 				</span>
-				<span
-					>Powered by <a
-						href="https://workers.cloudflare.com"
-						target="_blank"
-						rel="noopener noreferrer"
-						class="transition-colors hover:text-accent">Cloudflare Workers</a
-					></span
-				>
+				<span>
+					Powered by{' '}
+					<a href="https://workers.cloudflare.com" target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-accent">
+						Cloudflare Workers
+					</a>
+				</span>
 			</span>
 		</div>
 
@@ -69,7 +71,7 @@ const highlightedCode = highlight(code);
 				<span class="block animate-reveal-2">Code, build, and deploy</span>
 				<span
 					class="mt-2 block animate-reveal-3 text-accent sm:mt-3"
-					style="text-shadow: 0 0 60px color-mix(in srgb, var(--color-accent) 25%, transparent);"
+					style="text-shadow: 0 0 60px color-mix(in srgb, var(--color-accent) 25%, transparent)"
 				>
 					from anywhere
 				</span>
@@ -116,8 +118,7 @@ const highlightedCode = highlight(code);
 					</div>
 
 					<!-- Code area (sugar-high, rendered at build time) -->
-					<pre
-						class="overflow-x-auto whitespace-pre p-6 text-left font-mono text-sm leading-relaxed"><code set:html={highlightedCode} /></pre>
+					<pre class="overflow-x-auto whitespace-pre p-6 text-left font-mono text-sm leading-relaxed"><code set:html={highlightedCode} /></pre>
 				</div>
 			</div>
 		</div>

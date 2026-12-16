@@ -1,4 +1,4 @@
-import { afterAll, beforeAll, beforeEach, describe, expect, test, vi } from 'vitest';
+import { afterAll, beforeAll, beforeEach, describe, expect, test, vi } from 'vite-plus/test';
 import createFetchMock from 'vitest-fetch-mock';
 
 import { WebPushResult } from './result';

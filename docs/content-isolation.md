@@ -52,7 +52,7 @@ Chromium and Firefox exercise private iframe redemption and automatic renewal. T
 
 ## Hosting configuration and rollback
 
-[wrangler.jsonc](../wrangler.jsonc) owns the editor and Git custom domains and the `*.codemaxxing.net/*` and `codemaxxing.net/*` content routes. [The deployment script](../scripts/deploy.ts) is the shared local/CI entrypoint; successful push CI on `main` automatically deploys through [deploy.yml](../.github/workflows/deploy.yml).
+[cloudflare.config.ts](../cloudflare.config.ts) owns the editor and Git custom domains and the `*.codemaxxing.net/*` and `codemaxxing.net/*` content routes. [The deployment script](../scripts/deploy.ts) is the shared local/CI entrypoint; successful push CI on `main` automatically deploys through [deploy.yml](../.github/workflows/deploy.yml).
 
 Maintain these hosting invariants when configuring a zone or changing domains:
 

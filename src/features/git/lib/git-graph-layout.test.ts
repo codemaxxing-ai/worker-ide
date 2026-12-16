@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vite-plus/test';
 
 import { COLUMN_WIDTH, COMMIT_RADIUS, ROW_HEIGHT, computeGraphLayout, getMaxColumns } from './git-graph-layout';
 

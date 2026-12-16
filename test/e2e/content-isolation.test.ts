@@ -52,7 +52,7 @@ test('isolates two hostile projects from each other and from the editor', async 
 			} catch {
 				relaxationBlocked = true;
 			}
-			// eslint-disable-next-line unicorn/consistent-function-scoping -- evaluated in the preview browser, not the test process
+			// oxlint-disable-next-line unicorn/consistent-function-scoping -- evaluated in the preview browser, not the test process
 			const blocked = async (url: string) => {
 				try {
 					const options = { method: 'GET', credentials: 'include' };
