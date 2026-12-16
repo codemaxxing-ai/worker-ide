@@ -41,7 +41,7 @@ describe('Cloudflare configuration', () => {
 		);
 		expect(configuration.containers).toEqual([
 			expect.objectContaining({
-				name: 'worker-ide-DurableObjectFilesystem',
+				name: 'worker-ide-durableobjectfilesystem',
 				schedulingPolicy: 'durable-object',
 				images: { computer: { dockerfile: './Dockerfile.computer' } },
 			}),

@@ -15,7 +15,8 @@ const filesystemWorker = defineWorker({
 });
 
 const computer = defineContainer({
-	name: 'worker-ide-DurableObjectFilesystem',
+	// Preserve the existing application's case-sensitive name.
+	name: 'worker-ide-durableobjectfilesystem',
 	schedulingPolicy: 'durable-object',
 	images: { computer: { dockerfile: './Dockerfile.computer' } },
 });
