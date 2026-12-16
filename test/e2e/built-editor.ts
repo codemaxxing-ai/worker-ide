@@ -5,7 +5,7 @@ import { isValidProjectId } from '../../shared/project-id';
 
 import type { BrowserContext } from 'playwright/test';
 
-const frontendDirectory = new URL('../../dist/client/', import.meta.url);
+const frontendDirectory = new URL('../../.cloudflare/output/v1/workers/default/assets/', import.meta.url);
 
 /** Test the shipped editor against the live Worker, including its response policy. */
 export async function serveBuiltEditor(context: BrowserContext, browserName: string): Promise<void> {
