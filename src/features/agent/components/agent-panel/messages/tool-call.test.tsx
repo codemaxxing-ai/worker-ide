@@ -9,7 +9,7 @@ describe('Computer tool cards', () => {
 	it('renders backend, exit status and bounded command output', () => {
 		render(
 			<InlineToolCall
-				toolCall={{ type: 'tool-call', toolCallId: 'exec-1', toolName: 'exec', arguments: { command: 'bun test', backend: 'container' } }}
+				toolCall={{ type: 'tool-call', toolCallId: 'exec-1', toolName: 'exec', arguments: { command: 'pnpm test', backend: 'container' } }}
 				toolResult={{
 					type: 'tool-result',
 					toolCallId: 'exec-1',
@@ -41,7 +41,7 @@ describe('Computer tool cards', () => {
 		expect(screen.getByText('shell · Cancelled')).toBeInTheDocument();
 		rerender(
 			<InlineToolCall
-				toolCall={{ type: 'tool-call', toolCallId: 'exec-2', toolName: 'exec', arguments: { command: 'bun test' } }}
+				toolCall={{ type: 'tool-call', toolCallId: 'exec-2', toolName: 'exec', arguments: { command: 'pnpm test' } }}
 				toolResult={{
 					type: 'tool-result',
 					toolCallId: 'exec-2',
@@ -158,7 +158,7 @@ describe('live command output', () => {
 			type: 'tool-call',
 			toolCallId: 'live',
 			toolName: 'exec',
-			arguments: { command: 'bun test' },
+			arguments: { command: 'pnpm test' },
 		} satisfies import('@shared/types').ToolCallPart;
 		const metadata = new Map([
 			[

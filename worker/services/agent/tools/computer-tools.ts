@@ -76,7 +76,7 @@ export function createComputerTools(context: ToolExecutorContext, mode: 'code' |
 			},
 			container: {
 				description:
-					'Linux with Node 24, Bun, Git, Python and native build tools. Use only for a concrete native requirement, such as full TypeScript checking, DOM/Vitest tests or native binaries. Worker lint, lightweight tests and Worker previews/builds need no container installation. Check existing package availability; install only dependencies missing from the required native runtime. Source/type errors do not justify installing. Public HTTP(S) through the controlled gateway. Foreground commands only; deadline five minutes.',
+					'Linux with Node 24, pnpm, Git, Python and native build tools. Use only for a concrete native requirement, such as full TypeScript checking, DOM/Vitest tests or native binaries. Worker lint, lightweight tests and Worker previews/builds need no container installation. Check existing package availability; install only dependencies missing from the required native runtime. Source/type errors do not justify installing. Public HTTP(S) through the controlled gateway. Foreground commands only; deadline five minutes.',
 			},
 		},
 	});

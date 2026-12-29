@@ -15,7 +15,7 @@ type Story = StoryObj<typeof meta>;
 
 export const ContainerCommand: Story = {
 	args: {
-		toolCall: { type: 'tool-call', toolCallId: 'native', toolName: 'exec', arguments: { command: 'bun test', backend: 'container' } },
+		toolCall: { type: 'tool-call', toolCallId: 'native', toolName: 'exec', arguments: { command: 'pnpm test', backend: 'container' } },
 		toolResult: {
 			type: 'tool-result',
 			toolCallId: 'native',
@@ -31,7 +31,7 @@ export const ContainerCommand: Story = {
 };
 export const CancelledCommand: Story = {
 	args: {
-		toolCall: { type: 'tool-call', toolCallId: 'cancelled', toolName: 'exec', arguments: { command: 'bun test', backend: 'container' } },
+		toolCall: { type: 'tool-call', toolCallId: 'cancelled', toolName: 'exec', arguments: { command: 'pnpm test', backend: 'container' } },
 		toolResult: {
 			type: 'tool-result',
 			toolCallId: 'cancelled',
@@ -48,7 +48,7 @@ export const CancelledCommand: Story = {
 
 export const LiveCommandOutput: Story = {
 	args: {
-		toolCall: { type: 'tool-call', toolCallId: 'live', toolName: 'exec', arguments: { command: 'bun test' } },
+		toolCall: { type: 'tool-call', toolCallId: 'live', toolName: 'exec', arguments: { command: 'pnpm test' } },
 		isStreaming: true,
 		toolMetadata: new Map([
 			[

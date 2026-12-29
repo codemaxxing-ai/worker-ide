@@ -8,7 +8,7 @@ on:
       - 'cloudflare.config.ts'
       - 'Dockerfile.computer'
       - '.dockerignore'
-      - '.nvmrc'
+      - '.node-version'
       - 'index.html'
       - 'vite.config.ts'
       - 'src/**'
@@ -21,8 +21,8 @@ on:
       - '*.ts'
       - '*.json'
       - '*.js'
-      - 'bun.lock'
-      - 'mise.toml'
+      - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
       - '.github/workflows/ci.yml'
       - '.github/workflows/deploy.yml'
   pull_request:
@@ -32,7 +32,7 @@ on:
       - 'cloudflare.config.ts'
       - 'Dockerfile.computer'
       - '.dockerignore'
-      - '.nvmrc'
+      - '.node-version'
       - 'index.html'
       - 'vite.config.ts'
       - 'src/**'
@@ -45,8 +45,8 @@ on:
       - '*.ts'
       - '*.json'
       - '*.js'
-      - 'bun.lock'
-      - 'mise.toml'
+      - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
       - '.github/workflows/ci.yml'
       - '.github/workflows/deploy.yml'
 
@@ -77,21 +77,13 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Setup runtimes
-        uses: jdx/mise-action@v4
-
-      - name: Cache bun downloads
-        uses: actions/cache@v4
+      - name: Setup Vite+
+        uses: voidzero-dev/setup-vp@v1.23.3
         with:
-          path: ~/.bun/install/cache
-          key: ${{ runner.os }}-bun-${{ hashFiles('bun.lock') }}
-          restore-keys: ${{ runner.os }}-bun-
-
-      - name: Install dependencies
-        run: bun install --frozen-lockfile
+          cache: true
 
       - name: Run lint
-        run: bun run lint
+        run: vp run lint
 
   typecheck:
     name: Typecheck
@@ -102,16 +94,6 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Setup runtimes
-        uses: jdx/mise-action@v4
-
-      - name: Cache bun downloads
-        uses: actions/cache@v4
-        with:
-          path: ~/.bun/install/cache
-          key: ${{ runner.os }}-bun-${{ hashFiles('bun.lock') }}
-          restore-keys: ${{ runner.os }}-bun-
-
       - name: Cache Vite Plus tasks
         uses: actions/cache@v4
         with:
@@ -119,11 +101,13 @@ jobs:
           key: ${{ runner.os }}-vite-plus-${{ github.sha }}
           restore-keys: ${{ runner.os }}-vite-plus-
 
-      - name: Install dependencies
-        run: bun install --frozen-lockfile
+      - name: Setup Vite+
+        uses: voidzero-dev/setup-vp@v1.23.3
+        with:
+          cache: true
 
       - name: Run Typecheck
-        run: bun run typecheck
+        run: vp run typecheck
 
   knip:
     name: Knip
@@ -134,21 +118,13 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Setup runtimes
-        uses: jdx/mise-action@v4
-
-      - name: Cache bun downloads
-        uses: actions/cache@v4
+      - name: Setup Vite+
+        uses: voidzero-dev/setup-vp@v1.23.3
         with:
-          path: ~/.bun/install/cache
-          key: ${{ runner.os }}-bun-${{ hashFiles('bun.lock') }}
-          restore-keys: ${{ runner.os }}-bun-
-
-      - name: Install dependencies
-        run: bun install --frozen-lockfile
+          cache: true
 
       - name: Run Knip
-        run: bun run knip
+        run: vp run knip
 
   test:
     name: Unit Tests
@@ -159,24 +135,16 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Setup runtimes
-        uses: jdx/mise-action@v4
-
-      - name: Cache bun downloads
-        uses: actions/cache@v4
+      - name: Setup Vite+
+        uses: voidzero-dev/setup-vp@v1.23.3
         with:
-          path: ~/.bun/install/cache
-          key: ${{ runner.os }}-bun-${{ hashFiles('bun.lock') }}
-          restore-keys: ${{ runner.os }}-bun-
-
-      - name: Install dependencies
-        run: bun install --frozen-lockfile
+          cache: true
 
       - name: Create dist directory
         run: mkdir -p dist
 
       - name: Run unit tests
-        run: bun run test:unit --run
+        run: vp run test:unit --run
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -190,24 +158,16 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Setup runtimes
-        uses: jdx/mise-action@v4
-
-      - name: Cache bun downloads
-        uses: actions/cache@v4
+      - name: Setup Vite+
+        uses: voidzero-dev/setup-vp@v1.23.3
         with:
-          path: ~/.bun/install/cache
-          key: ${{ runner.os }}-bun-${{ hashFiles('bun.lock') }}
-          restore-keys: ${{ runner.os }}-bun-
-
-      - name: Install dependencies
-        run: bun install --frozen-lockfile
+          cache: true
 
       - name: Create dist directory
         run: mkdir -p dist
 
       - name: Run Worker tests
-        run: bun run test:worker --run
+        run: vp run test:worker --run
 
   test-agent:
     name: Agent Lifecycle Tests
@@ -218,14 +178,13 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Setup runtimes
-        uses: jdx/mise-action@v4
-
-      - name: Install dependencies
-        run: bun install --frozen-lockfile
+      - name: Setup Vite+
+        uses: voidzero-dev/setup-vp@v1.23.3
+        with:
+          cache: true
 
       - name: Run production agent lifecycle tests
-        run: bun run test:agent
+        run: vp run test:agent
 
   test-react:
     name: React Tests
@@ -236,21 +195,13 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Setup runtimes
-        uses: jdx/mise-action@v4
-
-      - name: Cache bun downloads
-        uses: actions/cache@v4
+      - name: Setup Vite+
+        uses: voidzero-dev/setup-vp@v1.23.3
         with:
-          path: ~/.bun/install/cache
-          key: ${{ runner.os }}-bun-${{ hashFiles('bun.lock') }}
-          restore-keys: ${{ runner.os }}-bun-
-
-      - name: Install dependencies
-        run: bun install --frozen-lockfile
+          cache: true
 
       - name: Run React tests
-        run: bun run test:react --run
+        run: vp run test:react --run
 
   test-storybook:
     name: Storybook Tests
@@ -261,23 +212,15 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Setup runtimes
-        uses: jdx/mise-action@v4
-
-      - name: Cache bun downloads
-        uses: actions/cache@v4
+      - name: Setup Vite+
+        uses: voidzero-dev/setup-vp@v1.23.3
         with:
-          path: ~/.bun/install/cache
-          key: ${{ runner.os }}-bun-${{ hashFiles('bun.lock') }}
-          restore-keys: ${{ runner.os }}-bun-
-
-      - name: Install dependencies
-        run: bun install --frozen-lockfile
+          cache: true
 
       - name: Get Playwright version
         id: playwright-version
         run: |
-          PLAYWRIGHT_VERSION=$(bun -p 'require("playwright/package.json").version')
+          PLAYWRIGHT_VERSION=$(node -p 'require("playwright/package.json").version')
           PLAYWRIGHT_PLATFORM=$(. /etc/os-release; printf '%s-%s-%s' "$ID" "$VERSION_ID" "$(uname -m)")
           echo "PLAYWRIGHT_PLATFORM=$PLAYWRIGHT_PLATFORM" >> "$GITHUB_OUTPUT"
           echo "PLAYWRIGHT_VERSION=$PLAYWRIGHT_VERSION" >> "$GITHUB_OUTPUT"
@@ -299,14 +242,14 @@ jobs:
 
       - name: Install Playwright browsers
         if: steps.playwright-cache.outputs.cache-hit != 'true'
-        run: bunx playwright install --with-deps chromium
+        run: vp exec playwright install --with-deps chromium
 
       - name: Install Playwright system dependencies
         if: steps.playwright-cache.outputs.cache-hit == 'true'
-        run: bunx playwright install-deps chromium
+        run: vp exec playwright install-deps chromium
 
       - name: Run Storybook tests
-        run: bun run test:storybook
+        run: vp run test:storybook
 
   integration-tests:
     name: Integration Tests
@@ -317,18 +260,10 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Setup runtimes
-        uses: jdx/mise-action@v4
-
-      - name: Cache bun downloads
-        uses: actions/cache@v4
+      - name: Setup Vite+
+        uses: voidzero-dev/setup-vp@v1.23.3
         with:
-          path: ~/.bun/install/cache
-          key: ${{ runner.os }}-bun-${{ hashFiles('bun.lock') }}
-          restore-keys: ${{ runner.os }}-bun-
-
-      - name: Install dependencies
-        run: bun install --frozen-lockfile
+          cache: true
 
       - name: Enable FUSE
         run: |
@@ -362,19 +297,19 @@ jobs:
           docker_daemon_pid=$(pgrep -u "$(id -u)" -x dockerd)
           [[ "$docker_daemon_pid" =~ ^[0-9]+$ ]]
           # RootlessKit's DNS resolver lives in its copied /etc mount.
-          sudo --preserve-env="$COMPUTER_PRESERVED_ENVIRONMENT" nsenter --target "$docker_daemon_pid" --net --mount --wd="$GITHUB_WORKSPACE" --setuid "$(id -u)" --setgid "$(id -g)" "$(command -v bun)" --version
+          sudo --preserve-env="$COMPUTER_PRESERVED_ENVIRONMENT" nsenter --target "$docker_daemon_pid" --net --mount --wd="$GITHUB_WORKSPACE" --setuid "$(id -u)" --setgid "$(id -g)" "$(command -v vp)" --version
           sudo --preserve-env="$COMPUTER_PRESERVED_ENVIRONMENT" nsenter --target "$docker_daemon_pid" --net --mount --wd="$GITHUB_WORKSPACE" --setuid "$(id -u)" --setgid "$(id -g)" sh -c 'test "$HOME" = "$1" && test -w "$HOME" && test "$CI" = true && docker info > /dev/null' sh "$HOME"
           sudo --preserve-env="$COMPUTER_PRESERVED_ENVIRONMENT" nsenter --target "$docker_daemon_pid" --net --mount --wd="$GITHUB_WORKSPACE" --setuid "$(id -u)" --setgid "$(id -g)" timeout 15 getent ahostsv4 api.cloudflare.com
           echo "COMPUTER_DOCKER_PID=$docker_daemon_pid" >> "$GITHUB_ENV"
 
       - name: Apply D1 migrations
-        run: bun run db:migrate:local
+        run: vp run db:migrate:local
 
       - name: Start dev server
         run: |
           for attempt in 1 2 3; do
             echo "Starting dev server (attempt $attempt/3)..."
-            sudo --preserve-env="$COMPUTER_PRESERVED_ENVIRONMENT" nsenter --target "$COMPUTER_DOCKER_PID" --net --mount --wd="$GITHUB_WORKSPACE" --setuid "$(id -u)" --setgid "$(id -g)" env "PATH=$PATH" bun run dev > "$RUNNER_TEMP/worker-ide-dev.log" 2>&1 &
+            sudo --preserve-env="$COMPUTER_PRESERVED_ENVIRONMENT" nsenter --target "$COMPUTER_DOCKER_PID" --net --mount --wd="$GITHUB_WORKSPACE" --setuid "$(id -u)" --setgid "$(id -g)" env "PATH=$PATH" vp run dev > "$RUNNER_TEMP/worker-ide-dev.log" 2>&1 &
             DEV_SERVER_PID=$!
             echo "DEV_SERVER_PID=$DEV_SERVER_PID" >> "$GITHUB_ENV"
 
@@ -412,7 +347,7 @@ jobs:
 
       - name: Run integration tests
         timeout-minutes: 8
-        run: sudo --preserve-env="$COMPUTER_PRESERVED_ENVIRONMENT" nsenter --target "$COMPUTER_DOCKER_PID" --net --mount --wd="$GITHUB_WORKSPACE" --setuid "$(id -u)" --setgid "$(id -g)" env "PATH=$PATH" bun run test:integration
+        run: sudo --preserve-env="$COMPUTER_PRESERVED_ENVIRONMENT" nsenter --target "$COMPUTER_DOCKER_PID" --net --mount --wd="$GITHUB_WORKSPACE" --setuid "$(id -u)" --setgid "$(id -g)" env "PATH=$PATH" vp run test:integration
         env:
           TEST_BASE_URL: 'https://localhost:3000'
 
@@ -461,23 +396,15 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Setup runtimes
-        uses: jdx/mise-action@v4
-
-      - name: Cache bun downloads
-        uses: actions/cache@v4
+      - name: Setup Vite+
+        uses: voidzero-dev/setup-vp@v1.23.3
         with:
-          path: ~/.bun/install/cache
-          key: ${{ runner.os }}-bun-${{ hashFiles('bun.lock') }}
-          restore-keys: ${{ runner.os }}-bun-
-
-      - name: Install dependencies
-        run: bun install --frozen-lockfile
+          cache: true
 
       - name: Get Playwright version
         id: playwright-version
         run: |
-          PLAYWRIGHT_VERSION=$(bun -p 'require("playwright/package.json").version')
+          PLAYWRIGHT_VERSION=$(node -p 'require("playwright/package.json").version')
           PLAYWRIGHT_PLATFORM=$(. /etc/os-release; printf '%s-%s-%s' "$ID" "$VERSION_ID" "$(uname -m)")
           echo "PLAYWRIGHT_PLATFORM=$PLAYWRIGHT_PLATFORM" >> "$GITHUB_OUTPUT"
           echo "PLAYWRIGHT_VERSION=$PLAYWRIGHT_VERSION" >> "$GITHUB_OUTPUT"
@@ -499,11 +426,11 @@ jobs:
 
       - name: Install Playwright browsers
         if: steps.playwright-cache.outputs.cache-hit != 'true'
-        run: bunx playwright install --with-deps "${{ matrix.browser }}"
+        run: vp exec playwright install --with-deps "${{ matrix.browser }}"
 
       - name: Install Playwright system dependencies
         if: steps.playwright-cache.outputs.cache-hit == 'true'
-        run: bunx playwright install-deps "${{ matrix.browser }}"
+        run: vp exec playwright install-deps "${{ matrix.browser }}"
 
       - name: Enable FUSE
         run: |
@@ -537,22 +464,22 @@ jobs:
           docker_daemon_pid=$(pgrep -u "$(id -u)" -x dockerd)
           [[ "$docker_daemon_pid" =~ ^[0-9]+$ ]]
           # RootlessKit's DNS resolver lives in its copied /etc mount.
-          sudo --preserve-env="$COMPUTER_PRESERVED_ENVIRONMENT" nsenter --target "$docker_daemon_pid" --net --mount --wd="$GITHUB_WORKSPACE" --setuid "$(id -u)" --setgid "$(id -g)" "$(command -v bun)" --version
+          sudo --preserve-env="$COMPUTER_PRESERVED_ENVIRONMENT" nsenter --target "$docker_daemon_pid" --net --mount --wd="$GITHUB_WORKSPACE" --setuid "$(id -u)" --setgid "$(id -g)" "$(command -v vp)" --version
           sudo --preserve-env="$COMPUTER_PRESERVED_ENVIRONMENT" nsenter --target "$docker_daemon_pid" --net --mount --wd="$GITHUB_WORKSPACE" --setuid "$(id -u)" --setgid "$(id -g)" sh -c 'test "$HOME" = "$1" && test -w "$HOME" && test "$CI" = true && docker info > /dev/null' sh "$HOME"
           sudo --preserve-env="$COMPUTER_PRESERVED_ENVIRONMENT" nsenter --target "$docker_daemon_pid" --net --mount --wd="$GITHUB_WORKSPACE" --setuid "$(id -u)" --setgid "$(id -g)" timeout 15 getent ahostsv4 api.cloudflare.com
           echo "COMPUTER_DOCKER_PID=$docker_daemon_pid" >> "$GITHUB_ENV"
 
       - name: Apply D1 migrations
-        run: bun run db:migrate:local
+        run: vp run db:migrate:local
 
       - name: Build editor for browser tests
-        run: bun run build
+        run: vp run build
 
       - name: Start dev server
         run: |
           for attempt in 1 2 3; do
             echo "Starting dev server (attempt $attempt/3)..."
-            sudo --preserve-env="$COMPUTER_PRESERVED_ENVIRONMENT" nsenter --target "$COMPUTER_DOCKER_PID" --net --mount --wd="$GITHUB_WORKSPACE" --setuid "$(id -u)" --setgid "$(id -g)" env "PATH=$PATH" bun run dev > "$RUNNER_TEMP/worker-ide-dev.log" 2>&1 &
+            sudo --preserve-env="$COMPUTER_PRESERVED_ENVIRONMENT" nsenter --target "$COMPUTER_DOCKER_PID" --net --mount --wd="$GITHUB_WORKSPACE" --setuid "$(id -u)" --setgid "$(id -g)" env "PATH=$PATH" vp run dev > "$RUNNER_TEMP/worker-ide-dev.log" 2>&1 &
             DEV_SERVER_PID=$!
             echo "DEV_SERVER_PID=$DEV_SERVER_PID" >> "$GITHUB_ENV"
 
@@ -592,7 +519,7 @@ jobs:
         id: e2e
         timeout-minutes: 12
         run: |
-          sudo --preserve-env="$COMPUTER_PRESERVED_ENVIRONMENT" nsenter --target "$COMPUTER_DOCKER_PID" --net --mount --wd="$GITHUB_WORKSPACE" --setuid "$(id -u)" --setgid "$(id -g)" env "PATH=$PATH" xvfb-run --auto-servernum -- bunx playwright test --project "${{ matrix.browser }}" --reporter=line,html --max-failures=1
+          sudo --preserve-env="$COMPUTER_PRESERVED_ENVIRONMENT" nsenter --target "$COMPUTER_DOCKER_PID" --net --mount --wd="$GITHUB_WORKSPACE" --setuid "$(id -u)" --setgid "$(id -g)" env "PATH=$PATH" xvfb-run --auto-servernum -- vp exec playwright test --project "${{ matrix.browser }}" --reporter=line,html --max-failures=1
 
       - name: Upload Playwright Test Report
         uses: actions/upload-artifact@v4

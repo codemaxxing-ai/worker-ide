@@ -15,7 +15,7 @@ const ARTIFACTS = '/tmp/worker-ide-builds';
 const MANAGER_PORT = 8788;
 const PREVIEW_PORT = 5173;
 const MAX_ARTIFACT_BYTES = 8 * 1024 * 1024;
-const EXCLUDED = new Set(['.git', '.agent', 'node_modules', '.cache', '.bun', '.next', 'dist', 'coverage', 'tmp']);
+const EXCLUDED = new Set(['.git', '.agent', 'node_modules', '.cache', '.next', 'dist', 'coverage', 'tmp']);
 let server: ViteDevServer | undefined;
 let serverConfiguration: string | undefined;
 let starting: Promise<void> | undefined;
@@ -81,7 +81,7 @@ async function syncSource(entries: NativePreviewSourceEntry[]): Promise<void> {
 
 async function prepare(): Promise<void> {
 	const hash = createHash('sha256');
-	for (const filename of ['package.json', 'bun.lock', 'bun.lockb', 'package-lock.json', 'yarn.lock', 'pnpm-lock.yaml']) {
+	for (const filename of ['package.json', 'pnpm-lock.yaml', 'package-lock.json', 'yarn.lock']) {
 		hash.update(filename);
 		hash.update((await readOptional(path.join(ROOT, filename))) ?? '');
 	}
@@ -92,7 +92,7 @@ async function prepare(): Promise<void> {
 	if (metadata?.isSymbolicLink()) await rm(dependencies, { force: true });
 	const previousMarker = await readOptional(marker);
 	if (previousMarker?.toString() !== dependenciesHash) {
-		execFileSync('bun', ['install', '--no-save'], { cwd: ROOT, stdio: 'inherit' });
+		execFileSync('pnpm', ['install', '--no-lockfile'], { cwd: ROOT, stdio: 'inherit' });
 		await writeFile(marker, dependenciesHash);
 	}
 }
@@ -148,11 +148,9 @@ async function startPreview(origin: string, ideOrigin: string): Promise<void> {
 		.update(JSON.stringify({ origin, ideOrigin }))
 		.update(await readFile(path.join(ROOT, 'package.json')));
 	for (const file of [
-		'bun.lock',
-		'bun.lockb',
+		'pnpm-lock.yaml',
 		'package-lock.json',
 		'yarn.lock',
-		'pnpm-lock.yaml',
 		'vite.config.ts',
 		'vite.config.js',
 		'vite.config.mts',

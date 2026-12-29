@@ -29,7 +29,6 @@
 		"drizzle-do-agent.config.ts",
 		"drizzle-d1.config.ts",
 		"playwright.config.ts",
-		"lint-staged.config.js",
 		".storybook/**/*.ts",
 		"test/**/*.ts",
 		"cloudflare.config.ts",

@@ -34,7 +34,7 @@ CLOUDFLARE_OAUTH_CLIENT_SECRET=
 
 # Push Worker secrets (auxiliary/push/cloudflare.config.ts)
 # VAPID key pair for Web Push notifications.
-# Generate with: bunx web-push generate-vapid-keys
+# Generate with: vp dlx web-push generate-vapid-keys
 #
 # The public key is a URL-safe base64-encoded 65-byte uncompressed P-256 point.
 # The private key is a URL-safe base64-encoded 32-byte scalar.

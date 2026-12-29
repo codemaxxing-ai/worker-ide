@@ -1,0 +1,9 @@
+runtimeOnFail: ignore
+pmOnFail: ignore
+
+allowBuilds:
+  workerd: true
+
+overrides:
+  '@cloudflare/vite-plugin': 2.1.0
+  vite: npm:@voidzero-dev/vite-plus-core@8.4.4000

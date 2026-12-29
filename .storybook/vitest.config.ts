@@ -16,7 +16,7 @@ export default defineConfig({
 		react(),
 		storybookTest({
 			configDir: path.join(projectRoot, '.storybook'),
-			storybookScript: 'bun run storybook --ci',
+			storybookScript: 'vp run storybook --ci',
 		}),
 	],
 	resolve: {

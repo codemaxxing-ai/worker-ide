@@ -16,6 +16,7 @@
  * with the IDE so project builds use one pinned, audited plugin version.
  */
 import { mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import path from 'node:path';
 import { gzipSync } from 'node:zlib';
 
@@ -268,8 +269,18 @@ const VENDOR_FILE_EXTENSIONS = new Set(['.js', '.cjs', '.mjs', '.json']);
 // `NODE_ENV=production` and esbuild dead-code-eliminates the dev branches.
 const EXCLUDED_VENDOR_FILE = /\.profiling\./;
 
+function resolvePackageRoot(packageName: string): string {
+	const rootRequire = createRequire(path.join(ROOT, 'package.json'));
+	try {
+		return path.dirname(rootRequire.resolve(`${packageName}/package.json`));
+	} catch {
+		const reactDomRequire = createRequire(rootRequire.resolve('react-dom/package.json'));
+		return path.dirname(reactDomRequire.resolve(`${packageName}/package.json`));
+	}
+}
+
 function collectPackageFiles(packageName: string, accumulator: Record<string, string>): void {
-	const packageRoot = path.join(ROOT, 'node_modules', packageName);
+	const packageRoot = resolvePackageRoot(packageName);
 	const walk = (directory: string): void => {
 		for (const entry of readdirSync(directory)) {
 			const absolute = path.join(directory, entry);

@@ -140,7 +140,11 @@ export async function gotoIDE(page: Page, options: IDEOptions = {}): Promise<str
 		// still starts during promotion, after the preview has loaded on Worker.
 		const api = hc<DevelopmentTestRoutes>(`${BASE_URL}/p/${projectId}/api`, { fetch, headers: { Cookie: cookie } });
 		const response = await api.__test['computer-exec'].$post({
-			json: { command: options.warmDependencies ? 'bun install --no-save' : 'true', backend: 'container', sessionId: 'native-preview' },
+			json: {
+				command: options.warmDependencies ? 'pnpm install --no-lockfile' : 'true',
+				backend: 'container',
+				sessionId: 'native-preview',
+			},
 		});
 		if (!response.ok) throw new Error(`Failed to prepare container networking: ${response.status}`);
 		const { result } = await response.json();

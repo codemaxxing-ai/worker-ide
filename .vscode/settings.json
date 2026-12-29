@@ -36,7 +36,6 @@
 	"editor.codeActionsOnSave": {
 		"source.fixAll": "explicit"
 	},
-	"eslint.runtime": "bun",
 	"eslint.validate": ["javascript", "javascriptreact", "typescript", "typescriptreact", "astro"],
 	"eslint.workingDirectories": [
 		{

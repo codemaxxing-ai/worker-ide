@@ -1,0 +1,22 @@
+runtimeOnFail: ignore
+pmOnFail: ignore
+
+allowBuilds:
+  '@mongodb-js/zstd': false
+  core-js: false
+  core-js-pure: false
+  esbuild: true
+  node-liblzma: false
+  workerd: true
+
+overrides:
+  zod-validation-error: ^5.0.0
+  '@codemirror/view': 6.44.2
+  '@codemirror/language': 6.13.1
+  '@codemirror/state': 6.7.6
+  '@codemirror/autocomplete': 6.20.4
+  '@codemirror/lint': 6.9.8
+  '@codemirror/lang-javascript': 6.2.5
+  '@lezer/highlight': 1.2.5
+  vite: npm:@voidzero-dev/vite-plus-core@8.4.4000
+  vitest: 5.1.2

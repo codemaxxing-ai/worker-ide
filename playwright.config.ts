@@ -31,7 +31,7 @@ export default defineConfig({
 		process.env.CI || process.env.TEST_BASE_URL
 			? undefined
 			: {
-					command: `bun run db:migrate:local && bun run build:worker-types && bunx vp dev --port ${testPort} --strictPort`,
+					command: `vp run db:migrate:local && vp run build:worker-types && vp dev --port ${testPort} --strictPort`,
 					url: `${testBaseUrl}/api/templates`,
 					reuseExistingServer: false,
 					env: { WORKER_IDE_E2E: '1' },

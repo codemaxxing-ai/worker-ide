@@ -143,7 +143,7 @@ const CONFIG_FILES = new Set([
 	'vitest.config.ts',
 	'worker-env.d.ts',
 	'package-lock.json',
-	'bun.lockb',
+	'pnpm-lock.yaml',
 	'.gitignore',
 	'.eslintrc.json',
 	'.prettierrc',

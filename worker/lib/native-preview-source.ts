@@ -10,7 +10,7 @@ export async function collectNativePreviewSource(
 	workspace: Pick<ComputerWorkspace, 'readDir' | 'readFileBytes' | 'readlink'>,
 ): Promise<NativePreviewSourceEntry[]> {
 	const entries: NativePreviewSourceEntry[] = [];
-	const excluded = new Set([...SNAPSHOT_EXCLUDED_DIRECTORIES, '.cache', '.bun', '.next', 'coverage', 'tmp']);
+	const excluded = new Set([...SNAPSHOT_EXCLUDED_DIRECTORIES, '.cache', '.next', 'coverage', 'tmp']);
 	let totalBytes = 0;
 	const visit = async (directory: string): Promise<void> => {
 		for (const entry of await workspace.readDir(directory)) {

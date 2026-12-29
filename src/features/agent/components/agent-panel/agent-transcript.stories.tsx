@@ -30,7 +30,7 @@ const meta = {
 						type: 'tool-exec',
 						toolCallId: 'command',
 						state: 'output-available',
-						input: { command: 'bun run typecheck', backend: 'container' },
+						input: { command: 'pnpm run typecheck', backend: 'container' },
 						output: { exitCode: 0, stdout: 'Typecheck passed', stderr: '' },
 					},
 					{ type: 'text', text: 'Added the navigation bar and checked its types.' },
@@ -60,7 +60,7 @@ export const StreamingCommand: Story = {
 				role: 'assistant',
 				metadata: { submissionId: 'turn' },
 				parts: [
-					{ type: 'tool-exec', toolCallId: 'command', state: 'input-available', input: { command: 'bun run test', backend: 'container' } },
+					{ type: 'tool-exec', toolCallId: 'command', state: 'input-available', input: { command: 'pnpm run test', backend: 'container' } },
 				],
 			},
 		],
@@ -72,7 +72,7 @@ export const StreamingCommand: Story = {
 				command: {
 					toolCallId: 'command',
 					toolName: 'exec',
-					title: 'bun run test',
+					title: 'pnpm run test',
 					metadata: {},
 					commandOutput: {
 						truncated: false,

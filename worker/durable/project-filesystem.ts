@@ -195,7 +195,7 @@ export class ProjectFilesystem extends DurableObject<Env> implements ProjectFile
 			() => this.ctx.container,
 			async () => {
 				const inputs: Record<string, string> = {};
-				for (const filename of ['package.json', 'bun.lock', 'bun.lockb', 'package-lock.json', 'yarn.lock', 'pnpm-lock.yaml']) {
+				for (const filename of ['package.json', 'pnpm-lock.yaml', 'package-lock.json', 'yarn.lock']) {
 					const content = await this.workspace.readFile(`/${filename}`);
 					if (typeof content === 'string') inputs[filename] = content;
 				}
@@ -345,7 +345,7 @@ export class ProjectFilesystem extends DurableObject<Env> implements ProjectFile
 			container: () => this,
 			workspace: reference,
 			egress: { mode: 'http-gateway', gateway: exports.ComputerEgress({ props: { projectObjectId: this.ctx.id.toString() } }) },
-			ignore: ['**/node_modules', '**/.cache', '**/.bun', '**/.next', '**/dist', '**/coverage', '**/tmp'],
+			ignore: ['**/node_modules', '**/.cache', '**/.next', '**/dist', '**/coverage', '**/tmp'],
 		});
 		this.computerInstance = new Computer({
 			storage: this.ctx.storage,
@@ -471,11 +471,9 @@ export class ProjectFilesystem extends DurableObject<Env> implements ProjectFile
 		const inputs: Record<string, string> = { origin, ideOrigin };
 		for (const filename of [
 			'package.json',
-			'bun.lock',
-			'bun.lockb',
+			'pnpm-lock.yaml',
 			'package-lock.json',
 			'yarn.lock',
-			'pnpm-lock.yaml',
 			'vite.config.ts',
 			'vite.config.js',
 			'vite.config.mts',

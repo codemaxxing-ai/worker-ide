@@ -3,8 +3,8 @@
 ## Gate and strict audit
 
 ```bash
-mise exec -- bun run knip
-mise exec -- bun run knip:audit
+vp run knip
+vp run knip:audit
 ```
 
 The regular gate uses [knip.json](../knip.json) to check unused files and dependencies. Export, type, namespace, enum-member, and duplicate-export rules are disabled there.

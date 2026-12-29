@@ -375,15 +375,15 @@ This document intentionally excludes first-load/app-shell work and animation pol
 
 ## 5. Verification checklist
 
-- **Formatting:** run `bun run format`.
-- **Types:** run `bun run typecheck`.
-- **Lint/unused checks:** run `bun run lint` and `bun run knip`.
-- **Unit tests:** run `bun run test:unit --run`.
-- **React tests:** run `bun run test:react --run`.
-- **Worker tests:** run `bun run test:worker --run`.
-- **Integration tests:** run `bun run test:integration --run`.
-- **Storybook tests:** run `bun run test:storybook` if UI state/OfflineBanner behavior changes.
-- **E2E tests:** run `bun run test:e2e` for open-file, edit, save, reconnect, and offline/retry flows.
+- **Formatting:** run `vp run format`.
+- **Types:** run `vp run typecheck`.
+- **Lint/unused checks:** run `vp run lint` and `vp run knip`.
+- **Unit tests:** run `vp run test:unit --run`.
+- **React tests:** run `vp run test:react --run`.
+- **Worker tests:** run `vp run test:worker --run`.
+- **Integration tests:** run `vp run test:integration --run`.
+- **Storybook tests:** run `vp run test:storybook` if UI state/OfflineBanner behavior changes.
+- **E2E tests:** run `vp run test:e2e` for open-file, edit, save, reconnect, and offline/retry flows.
 - **Manual measurement:** compare before/after for file open latency, tab-switch latency, save perceived latency, reconnect recovery, and large socket-update scenarios.
 - **README:** update `README.md` only if behavior/setup changes or offline guarantees need user-facing documentation.
 

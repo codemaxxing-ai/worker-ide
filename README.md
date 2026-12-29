@@ -35,7 +35,7 @@ Types, constants, validation, and WebSocket message definitions shared between f
 
 ## Prerequisites
 
-- [mise](https://mise.jdx.dev/) for the Node 24 and Bun 1.3.14 versions in `mise.toml`
+- [Vite+ (`vp`)](https://viteplus.dev/guide/) to manage the pinned Node.js 24 and pnpm 12 versions declared in `.node-version` and `package.json`
 - [Docker](https://docs.docker.com/get-docker/) running locally for Computer container commands and live integration/E2E suites. Ordinary Worker tests use controlled runtime doubles and do not need Docker.
 - Computer 0.8.0's container cache exclusions require FUSE. Docker Desktop on macOS/WSL provides it; Linux development and CI require rootless Docker with `/dev/fuse` available. Rootful Linux Docker falls back to an unsupported userspace mode for this configuration.
 - The container image pins Node 24 on Debian Trixie. Gateway certificate settings use `COMPUTER_VAR_` forwarding so native commands can verify intercepted HTTPS connections.
@@ -44,8 +44,7 @@ Types, constants, validation, and WebSocket message definitions shared between f
 ## Getting Started
 
 ```bash
-mise install
-mise exec -- bun install --frozen-lockfile
+vp install --frozen-lockfile
 ```
 
 Cloudflare stores local development state in `.cloudflare/state`. When upgrading an existing checkout, stop the dev server and copy `.wrangler/state` to `.cloudflare/state` before the first Vite+ run. Keep the original directory as a backup.
@@ -53,10 +52,10 @@ Cloudflare stores local development state in `.cloudflare/state`. When upgrading
 Before starting the dev server, configure the required secrets (see below), then:
 
 ```bash
-mise exec -- bun run dev        # HTTPS editor at https://localhost:3000
+vp run dev        # HTTPS editor at https://localhost:3000
 ```
 
-For another local test port, set `TEST_BASE_URL` for both the server and tests, and start the server with `bunx vp dev --port <port>`.
+For another local test port, set `TEST_BASE_URL` for both the server and tests, and start the server with `vp dev --port <port>`.
 
 ## Secrets & Environment Variables
 
@@ -66,7 +65,7 @@ Local Workers read secrets from the root `.dev.vars` file. Copy `.dev.vars.examp
 
 Session verification keeps the existing session and device identity; it refreshes only the 24-hour eligibility window for sensitive account actions. Only configured providers linked to the account are offered. Cancellation leaves the session signed in, and successful verification requires retrying the action.
 
-The auth schema includes `worker/migrations/d1-auth/0024_session-authentication.sql`; apply D1 migrations with `mise exec -- bun run db:migrate:local` locally or `mise exec -- bun run db:migrate:remote` for deployment. Existing sessions fall back to their original creation timestamp. Routine session renewal does not refresh verification freshness.
+The auth schema includes `worker/migrations/d1-auth/0024_session-authentication.sql`; apply D1 migrations with `vp run db:migrate:local` locally or `vp run db:migrate:remote` for deployment. Existing sessions fall back to their original creation timestamp. Routine session renewal does not refresh verification freshness.
 
 ## Push notifications
 
@@ -98,7 +97,7 @@ The bell also synchronizes after permission or service worker changes and prefer
 
 ### Local browser tests
 
-Run `mise exec -- bunx playwright install` after changing Playwright versions, then `mise exec -- bun run test:e2e`. The default run uses one worker locally and in CI to avoid competing native Docker setup. It owns a fresh server on port 3000 and checks `/api/templates` before starting. Stop a conflicting server or explicitly select an existing one with `TEST_BASE_URL=https://localhost:3000`; E2E no longer silently reuses a server from another checkout. Servers started by Playwright disable host-source watching so concurrent edits cannot reset Worker state during a test. Preview HMR remains enabled.
+Run `vp exec playwright install` after changing Playwright versions, then `vp run test:e2e`. The default run uses one worker locally and in CI to avoid competing native Docker setup. It owns a fresh server on port 3000 and checks `/api/templates` before starting. Stop a conflicting server or explicitly select an existing one with `TEST_BASE_URL=https://localhost:3000`; E2E no longer silently reuses a server from another checkout. Servers started by Playwright disable host-source watching so concurrent edits cannot reset Worker state during a test. Preview HMR remains enabled.
 
 Playwright is pinned to the 1.65 beta because earlier Firefox builds can lose their execution context after iframe navigation ([upstream fix](https://github.com/microsoft/playwright/issues/43124)). Runtime handover and restart tests exercise this navigation.
 
@@ -127,11 +126,11 @@ Exec defaults to `auto`: supported text, file, and local Git commands use the ne
 
 The agent manages project dependencies through `dependencies_list` and `dependencies_update`, available directly and through Code Mode. These tools update the IDE-managed manifest without shell execution. Full Worker projects resolve registered packages for both frontend and backend imports without a container. Projects using container previews and builds install registered packages automatically in that runtime.
 
-List existing dependencies before adding packages. Dependency registration completes setup for Worker previews and builds without `bun install` or a container. Agent guidance prefers Worker tools for linting, lightweight tests, and preview/browser checks, with `exec` on `auto` unless a specific runtime is required. Full TypeScript checks, DOM/Vitest tests, and native binaries are valid container uses. Reuse installed dependencies and install only when a required native command needs packages missing from that runtime; source/type/configuration errors do not justify installing. Managed TypeScript projects with a root `tsconfig.json` provide `bun run typecheck` (`tsc -b`), which checks referenced projects; a Vite build alone does not check types.
+List existing dependencies before adding packages. Dependency registration completes setup for Worker previews and builds without `pnpm install` or a container. Agent guidance prefers Worker tools for linting, lightweight tests, and preview/browser checks, with `exec` on `auto` unless a specific runtime is required. Full TypeScript checks, DOM/Vitest tests, and native binaries are valid container uses. Reuse installed dependencies and install only when a required native command needs packages missing from that runtime; source/type/configuration errors do not justify installing. Managed TypeScript projects with a root `tsconfig.json` provide `pnpm run typecheck` (`tsc -b`), which checks referenced projects; a Vite build alone does not check types.
 
 Dependency and configuration updates hold one durable queue position through their read, update, and regeneration steps. Agent file tools and Code Mode tools reject writes to managed configuration, including symlink targets. Shell and container commands preserve managed files through durable baselines; attempted changes are restored before the queue advances and reported as command failures. Ordinary source edits remain available for review.
 
-Project DOM tests run with Vitest in the container. Register `jsdom` or `happy-dom` through `dependencies_update`, select it with a `// @vitest-environment jsdom` (or `happy-dom`) directive in each DOM test file, and run `bun run test -- <test-file>` through `exec`. Prefer an already registered DOM environment, investigate missing `window`/`document` errors, and rerun affected tests after correcting their per-file directives. Run `bun install` only if the required native test command needs missing registered packages. The protected `vitest.config.ts` stays unchanged. The lightweight `test_run` tool provides a separate Worker harness with no DOM or Vitest configuration support.
+Project DOM tests run with Vitest in the container. Register `jsdom` or `happy-dom` through `dependencies_update`, select it with a `// @vitest-environment jsdom` (or `happy-dom`) directive in each DOM test file, and run `pnpm run test -- <test-file>` through `exec`. Prefer an already registered DOM environment, investigate missing `window`/`document` errors, and rerun affected tests after correcting their per-file directives. Run `pnpm install` only if the required native test command needs missing registered packages. The protected `vitest.config.ts` stays unchanged. The lightweight `test_run` tool provides a separate Worker harness with no DOM or Vitest configuration support.
 
 The primary coding agent is instructed to call `completion_review({ draft_summary })` before its final implementation summary. This advisory tool compares the draft with observed tool results (including Code Mode calls), task context, changed paths, and TODOs. It uses internal Workers AI Clef-flash decisions with a two-second deadline and no retries, separately from the selectable coding models. Unknown, incomplete, or unavailable review evidence never counts as successful verification. Review does not block questions, alter completion semantics, or trigger automatic continuations; agent compliance remains model-dependent. Clairic extraction is not needed for the existing structured results.
 
@@ -163,4 +162,4 @@ See [Computer workspace](docs/computer-workspace.md) for access patterns, execut
 
 The beta cutover intentionally resets old agent conversations, shared memory and review state. Project files, Git history, configuration and Computer recovery records are preserved. See [Think upgrade checklist](docs/think-upgrade.md) for the API audit and release procedure.
 
-The IDE and landing site use Vite+ for linting and formatting; the IDE also uses its build, test, and task runners. Keep Bun as the package manager (`mise exec -- bun install`). Cloudflare configuration lives in `cloudflare.config.ts` and `auxiliary/*/cloudflare.config.ts`. Vite plugin v2 writes deployment bundles to `.cloudflare/output` and generates binding types in `.cloudflare/types/index.d.ts`. `bun run deploy` builds once, deploys the auxiliary Workers, applies D1 migrations, then deploys the entry Worker with `cf deploy --prebuilt`.
+The IDE and landing site use Vite+ (`vp`) for linting, formatting, runtime/package-manager management (Node.js 24 and pnpm 12), and commit hooks; the IDE also uses Vite+ for its build, test, and task runners. Cloudflare configuration lives in `cloudflare.config.ts` and `auxiliary/*/cloudflare.config.ts`. Vite plugin v2 writes deployment bundles to `.cloudflare/output` and generates binding types in `.cloudflare/types/index.d.ts`. `vp run deploy` builds once, deploys the auxiliary Workers, applies D1 migrations, then deploys the entry Worker with `cf deploy --prebuilt`.

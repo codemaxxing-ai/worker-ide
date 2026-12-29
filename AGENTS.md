@@ -5,15 +5,15 @@ This document is a collection of guidelines for agents working on the project.
 ## Definition of Done
 
 - [ ] If you made significant changes, add appropriate tests (unit, integration, e2e, storybook) to cover them.
-- [ ] You ran `bun run format` to format the code and it passes with no errors.
-- [ ] You ran `bun run typecheck` to check for type errors and it passes with no errors.
-- [ ] You ran `bun run knip` to check for unused dependencies, exports and files and it passes with no errors.
-- [ ] You ran `bun run test:unit --run` to run unit tests and it passes with no errors.
-- [ ] You ran `bun run test:worker --run` to run worker tests and it passes with no errors.
-- [ ] You ran `bun run test:react --run` to run react tests and it passes with no errors.
-- [ ] You ran `bun run test:integration --run` to run integration tests and it passes with no errors.
-- [ ] You ran `bun run test:e2e` to run end-to-end tests and it passes with no errors.
-- [ ] You ran `bun run test:storybook` to run storybook tests and it passes with no errors.
+- [ ] You ran `vp run format` to format the code and it passes with no errors.
+- [ ] You ran `vp run typecheck` to check for type errors and it passes with no errors.
+- [ ] You ran `vp run knip` to check for unused dependencies, exports and files and it passes with no errors.
+- [ ] You ran `vp run test:unit --run` to run unit tests and it passes with no errors.
+- [ ] You ran `vp run test:worker --run` to run worker tests and it passes with no errors.
+- [ ] You ran `vp run test:react --run` to run react tests and it passes with no errors.
+- [ ] You ran `vp run test:integration --run` to run integration tests and it passes with no errors.
+- [ ] You ran `vp run test:e2e` to run end-to-end tests and it passes with no errors.
+- [ ] You ran `vp run test:storybook` to run storybook tests and it passes with no errors.
 - [ ] You checked the `README.md` to make sure it is up to date.
 
 ## Coding Conventions
@@ -27,8 +27,8 @@ This document is a collection of guidelines for agents working on the project.
 - No `as` type assertions (`typescript/consistent-type-assertions` enforced).
 - No `forwardRef` — use React 19 ref-as-prop pattern.
 - No abbreviated variable names. Use `AppEnvironment` not `AppEnv`, `properties` not `props` (in non-React contexts), etc.
-- Install all dependencies as devDependencies (`bun add -d`) since everything is bundled with Vite.
-- Use `bun` as the package manager (not npm/yarn/pnpm).
+- Install all dependencies as devDependencies (`vp add -D`) since everything is bundled with Vite.
+- Use `pnpm` managed through Vite+ (`vp`) as the package manager (not npm/yarn).
 
 ## Product Copy
 
@@ -144,25 +144,25 @@ Prefer regular Workers or Durable Objects for fast request/response operations, 
 
 ### Build and Tooling
 
-- Runtime versions: use `mise install` and `mise exec -- bun ...`; `mise.toml` selects Node and Bun for local development and CI.
-- Package manager: bun (use bun commands, not npm/yarn/pnpm).
+- Runtime versions: Node.js 24 and pnpm 12 managed by Vite+ (`vp env`), pinned in `.node-version`, `package.json` (`devEngines.runtime` and `packageManager`), and `pnpm-workspace.yaml` (`runtimeOnFail: ignore`, `pmOnFail: ignore`).
+- Package manager: pnpm via Vite+ (`vp install`, `vp add -D`, `vp run ...`).
 - Build tool: Vite+ with @cloudflare/vite-plugin v2.
-- Dev server: `bun run dev`.
+- Dev server: `vp run dev`.
 - Vite+ task runner for task dependencies and caching.
-- Install all dependencies as dev dependencies (`bun add -d`) since they are bundled with Vite.
+- Install all dependencies as dev dependencies (`vp add -D`) since they are bundled with Vite.
 
 ## Testing & Quality
 
-- Unit tests: Vitest (`bun run test:unit --run`).
-- Worker tests: Vitest (`bun run test:worker --run`)
-- Integration tests: Vitest (`bun run test:integration --run`).
-- React component tests: Vitest + jsdom (`bun run test:react --run`).
-- Component visual tests: Vitest + Storybook (`bun run test:storybook`).
-- E2E tests: Playwright (`bun run test:e2e`).
-- Linting: Vite+ / Oxlint (`bun run lint`).
-- Formatting: Vite+ / Oxfmt (`bun run format`).
-- Report unused dependencies: Knip (`bun run knip`).
-- Type checking: TypeScript (`bun run typecheck`).
+- Unit tests: Vitest (`vp run test:unit --run`).
+- Worker tests: Vitest (`vp run test:worker --run`)
+- Integration tests: Vitest (`vp run test:integration --run`).
+- React component tests: Vitest + jsdom (`vp run test:react --run`).
+- Component visual tests: Vitest + Storybook (`vp run test:storybook`).
+- E2E tests: Playwright (`vp run test:e2e`).
+- Linting: Vite+ / Oxlint (`vp run lint`).
+- Formatting: Vite+ / Oxfmt (`vp run format`).
+- Report unused dependencies: Knip (`vp run knip`).
+- Type checking: TypeScript (`vp run typecheck`).
 
 ## Worker Testing
 
@@ -191,5 +191,5 @@ Accessibility is built into the development workflow.
 - Computer commands default to the network-disabled isolate shell (30 seconds). Use the lazy per-project Linux container for native binaries, installs and full tests (five minutes, two-minute idle timeout). Docker is required for live development/integration; Worker unit tests use runtime doubles. Mutations must use the durable FIFO queue and retain ownership through synchronization. Do not replay uncertain executions or delete legacy recovery data.
 - Worker code must not import `node:fs/promises`. Use the `fs` proxy from `@worker/lib/project-fs` (a `node:fs/promises`-compatible view over the project Workspace via cross-DO RPC), bound per request with `runWithProjectStub(fsStub, fn)`.
 - Git runs inside the DO via isomorphic-git against the local Workspace (`worker/durable/git-service.ts`); Cloudflare Artifacts remains the git remote. Git routes are thin pass-throughs to the DO's `git*` RPC methods.
-- The global `Env` interface from `.cloudflare/types/index.d.ts` (generated by `bun run cf-typegen`) is used for worker bindings.
+- The global `Env` interface from `.cloudflare/types/index.d.ts` (generated by `vp run cf-typegen`) is used for worker bindings.
 - `AppEnvironment` in `worker/types.ts` references `Env` for its `Bindings`.

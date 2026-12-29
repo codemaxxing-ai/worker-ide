@@ -97,7 +97,7 @@ describe('Computer live runtime', () => {
 		const response = await runtime.__test['computer-exec'].$post({
 			json: {
 				command:
-					'set -e; node --version; bun --version; git --version; python3 --version; mkdir -p native/install; cd native/install; printf \'{"name":"computer-check","private":true,"dependencies":{"is-number":"7.0.0"}}\' > package.json; bun install; node -e "if (!require(\'is-number\')(42)) process.exit(1)"; cd /workspace; python3 -c "from pathlib import Path; assert Path(\'native/input.txt\').read_text() == \'from editor\'; Path(\'native/output.txt\').write_text(\'from container\'); Path(\'native/output.bin\').write_bytes(bytes([0,255,128,42]))"; ln -s input.txt native/link',
+					'set -e; node --version; pnpm --version; git --version; python3 --version; mkdir -p native/install; cd native/install; printf \'{"name":"computer-check","private":true,"dependencies":{"is-number":"7.0.0"}}\' > package.json; pnpm install; node -e "if (!require(\'is-number\')(42)) process.exit(1)"; cd /workspace; python3 -c "from pathlib import Path; assert Path(\'native/input.txt\').read_text() == \'from editor\'; Path(\'native/output.txt\').write_text(\'from container\'); Path(\'native/output.bin\').write_bytes(bytes([0,255,128,42]))"; ln -s input.txt native/link',
 				snapshot: true,
 			},
 		});
@@ -106,7 +106,7 @@ describe('Computer live runtime', () => {
 		expect(data.result.exitCode, `${data.result.stdout}\n${data.result.stderr}`).toBe(0);
 		expect(data.result).toMatchObject({ syncStatus: 'complete', backend: 'container' });
 		expect(data.result.stdout).toContain('v24.');
-		expect(data.result.stdout).toContain('1.3.14');
+		expect(data.result.stdout).toContain('12.31.0');
 		expect(data.changes.some((change) => change.path.includes('node_modules'))).toBe(false);
 		expect(data.changes).toContainEqual(expect.objectContaining({ path: '/native/output.bin', isBinary: true, afterBytes: 'AP+AKg==' }));
 		expect(data.changes).toContainEqual(expect.objectContaining({ path: '/native/link', entryType: 'symlink', afterContent: 'input.txt' }));
@@ -167,7 +167,7 @@ it('switches the theme after a click', async () => {
 			if (!response.ok) await throwApiError(response, `Cannot write ${file.path}`);
 		}
 		const response = await runtime.__test['computer-exec'].$post({
-			json: { backend: 'container', command: 'bun install --ignore-scripts && bun run test -- test/theme-toggle.test.tsx' },
+			json: { backend: 'container', command: 'pnpm install --ignore-scripts && pnpm run test -- test/theme-toggle.test.tsx' },
 		});
 		if (!response.ok) await throwApiError(response, 'Cannot run the DOM test');
 		const data = await response.json();

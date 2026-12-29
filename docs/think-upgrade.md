@@ -2,7 +2,7 @@
 
 The beta release makes a clean cutover to Think 0.23.0, Agents 0.33.0,
 Computer/computerd 0.8.0, Code Mode 0.5.6, AI SDK 7 and exactly pinned
-`@ai-sdk/react` 4.0.191. Install with `mise exec -- bun install --frozen-lockfile`.
+`@ai-sdk/react` 4.0.191. Install with `vp install --frozen-lockfile`.
 The published Think package requires Computer `^0.8.0`; Computer 0.10 is outside
 that peer range. See the [published manifest](https://registry.npmjs.org/@cloudflare%2fthink/0.23.0)
 and [Think changelog](https://github.com/cloudflare/agents/blob/agents%400.33.0/packages/think/CHANGELOG.md).
@@ -70,7 +70,7 @@ their filesystem recovery records.
 
 ## Verification
 
-Run every command through `mise exec -- bun`: `format`, `typecheck`, `knip`,
+Run every command through `vp run`: `format`, `typecheck`, `knip`,
 `test:unit --run`, `test:worker --run`, `test:react --run`,
 `test:integration --run`, `test:e2e`, `test:storybook`, `build` and `test:agent`.
 Live integration/E2E tests require a migrated development database, a running

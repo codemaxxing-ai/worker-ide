@@ -223,6 +223,12 @@ export default defineConfig(async ({ mode, isPreview }): Promise<UserConfig> => 
 				},
 			},
 		},
+		staged: {
+			'*.{ts,tsx}': () => ['vp run typecheck'],
+			'*.{js,mjs,cjs,jsx,ts,tsx}': ['vp fmt --check', 'vp run lint:staged'],
+			'*.{json,jsonc,css,html,md}': 'vp fmt --check',
+			'landing/**/*.{astro,ts,tsx,js,json,css}': () => ['pnpm --dir landing run format', 'pnpm --dir landing run lint'],
+		},
 		lint: {
 			plugins: ['oxc', 'typescript', 'unicorn', 'react', 'import'],
 			jsPlugins: [

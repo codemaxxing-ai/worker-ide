@@ -4,8 +4,8 @@
 		{
 			"label": "storybook",
 			"type": "shell",
-			"command": "bunx",
-			"args": ["storybook", "dev", "--port=6006", "--ci"],
+			"command": "vp",
+			"args": ["exec", "storybook", "dev", "--port=6006", "--ci"],
 			"group": {
 				"kind": "build"
 			},
@@ -31,7 +31,7 @@
 		{
 			"label": "landing-dev",
 			"type": "shell",
-			"command": "bun",
+			"command": "vp",
 			"args": ["run", "dev"],
 			"options": {
 				"cwd": "${workspaceFolder}/landing"

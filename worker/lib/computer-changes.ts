@@ -42,9 +42,7 @@ export class ComputerChanges {
 	private excluded(path: string) {
 		return (
 			path === '/' ||
-			path
-				.split('/')
-				.some((part) => ['.git', '.agent', 'node_modules', '.cache', '.bun', '.next', 'dist', 'coverage', 'tmp'].includes(part))
+			path.split('/').some((part) => ['.git', '.agent', 'node_modules', '.cache', '.next', 'dist', 'coverage', 'tmp'].includes(part))
 		);
 	}
 
