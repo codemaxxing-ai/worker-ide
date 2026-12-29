@@ -167,7 +167,7 @@ it('switches the theme after a click', async () => {
 			if (!response.ok) await throwApiError(response, `Cannot write ${file.path}`);
 		}
 		const response = await runtime.__test['computer-exec'].$post({
-			json: { backend: 'container', command: 'pnpm install --ignore-scripts && pnpm run test -- test/theme-toggle.test.tsx' },
+			json: { backend: 'container', command: 'pnpm install --ignore-scripts && pnpm run test test/theme-toggle.test.tsx' },
 		});
 		if (!response.ok) await throwApiError(response, 'Cannot run the DOM test');
 		const data = await response.json();

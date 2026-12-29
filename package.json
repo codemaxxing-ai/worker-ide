@@ -34,7 +34,7 @@
 		"@modelcontextprotocol/client": "2.4.0",
 		"@modelcontextprotocol/sdk": "1.32.2",
 		"@modelcontextprotocol/server": "2.4.0",
-		"@pierre/trees": "^1.0.0",
+		"@pierre/trees": "1.0.0",
 		"@playwright/test": "1.65.0-beta-1793744581000",
 		"@react-email/components": "^1.0.12",
 		"@stablelib/base64": "2.0.2",

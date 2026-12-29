@@ -27,6 +27,8 @@ Keep `@vitejs/plugin-rsc` pinned to 0.5.40 until `worker/services/vite-host/vite
 
 Keep `@stablelib/base64` pinned to 2.0.2; 2.0.3 rejects unpadded base64url JWK coordinates used by the Web Push VAPID helpers.
 
+Keep `@pierre/trees` pinned to 1.0.0; 1.5.0 changes treeitem rendering and breaks file-tree E2E selectors.
+
 Keep the `@lezer/highlight` override aligned with the direct dependency. CodeMirror languages and editor themes must share one copy; mixed versions can silently remove syntax highlighting. The editor tests cover token colors in the bundled application.
 
 ## Choosing a test environment

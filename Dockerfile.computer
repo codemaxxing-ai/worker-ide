@@ -5,11 +5,11 @@ COPY --from=ghcr.io/cloudflare/computer-computerd-linux-x64:0.8.0 /usr/local/bin
 ENV PORT=8080 MOUNT_POINT=/workspace FUSE_MOUNT=auto
 ENV NODE_EXTRA_CA_CERTS=/etc/cloudflare/certs/cloudflare-containers-ca.crt
 ENV SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt REQUESTS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt
-ENV PNPM_CONFIG_STRICT_DEP_BUILDS=false
+ENV PNPM_CONFIG_STRICT_DEP_BUILDS=false PNPM_CONFIG_STORE_DIR=/tmp/pnpm-store PNPM_CONFIG_PACKAGE_IMPORT_METHOD=copy
 # computerd only forwards explicitly prefixed variables to executed commands.
 ENV COMPUTER_VAR_NODE_EXTRA_CA_CERTS=/etc/cloudflare/certs/cloudflare-containers-ca.crt
 ENV COMPUTER_VAR_SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt COMPUTER_VAR_REQUESTS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt
-ENV COMPUTER_VAR_PNPM_CONFIG_STRICT_DEP_BUILDS=false
+ENV COMPUTER_VAR_PNPM_CONFIG_STRICT_DEP_BUILDS=false COMPUTER_VAR_PNPM_CONFIG_STORE_DIR=/tmp/pnpm-store COMPUTER_VAR_PNPM_CONFIG_PACKAGE_IMPORT_METHOD=copy
 WORKDIR /workspace
 COPY container/native-runtime.ts /opt/worker-ide/native-runtime.ts
 RUN cd /opt/worker-ide && printf 'allowBuilds:\n  esbuild: true\n' > pnpm-workspace.yaml && pnpm init && pnpm add -D esbuild@0.27.3 vite@6.4.3

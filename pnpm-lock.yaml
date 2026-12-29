@@ -114,8 +114,8 @@ importers:
         specifier: 2.4.0
         version: 2.4.0
       '@pierre/trees':
-        specifier: ^1.0.0
-        version: 1.5.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: 1.0.0
+        version: 1.0.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@playwright/test':
         specifier: 1.65.0-beta-1793744581000
         version: 1.65.0-beta-1793744581000
@@ -2883,8 +2883,8 @@ packages:
       shiki:
         optional: true
 
-  '@pierre/trees@1.5.0':
-    resolution: {integrity: sha512-nc7AJUb0i3nBSkI/N4XSEF3vxEXab4b4r4Wkl71nSkLt9dDIv7vnsWV8Ip87OJJ3Q1imPn2zgjJVy481iW874w==}
+  '@pierre/trees@1.0.0':
+    resolution: {integrity: sha512-skHNPs4LK1nScFrSvMwN4LnZyHfFf1M7I9ivWePecFqWSYYJYdgKUFCaxPBL0MPY/Z8c3q0yhl8bkkzdDfotug==}
     peerDependencies:
       react: ^18.3.1 || ^19.0.0
       react-dom: ^18.3.1 || ^19.0.0
@@ -10140,7 +10140,7 @@ snapshots:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  '@pierre/trees@1.5.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@pierre/trees@1.0.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@pierre/theming': 1.0.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       preact: 11.0.0-beta.0
