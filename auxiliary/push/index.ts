@@ -3,12 +3,12 @@ import type configuration from './cloudflare.config';
 
 type PushWorkerEnvironment = InferEnv<typeof configuration.worker>;
 
+import { WebPushResult, createWebPushClient } from '@joyful.tools/web-push';
 import { WorkerEntrypoint } from 'cloudflare:workers';
 
-import { importVapidKeyPair, sendNotification } from './push-core';
-import { WebPushResult } from './web-push';
+import { sendNotification } from './push-core';
 
-import type { ApplicationServerKeys } from './web-push';
+import type { WebPushClient } from '@joyful.tools/web-push';
 import type { PushNotification, PushQueueMessage, PushSubscriptionInfo } from '@shared/notification-types';
 
 const MAX_QUEUE_BATCH_MESSAGES = 100;
@@ -66,14 +66,17 @@ async function listAllKeys(kv: KVNamespace, prefix: string): Promise<string[]> {
 }
 
 export default class PushWorker extends WorkerEntrypoint<PushWorkerEnvironment> {
-	// ---- Cached VAPID keys (initialized on first use) ----
-	private applicationServerKeys: ApplicationServerKeys | undefined;
+	// ---- Cached Web Push client (initialized on first use) ----
+	private webPushClient: WebPushClient | undefined;
 
-	private getApplicationServerKeys(): ApplicationServerKeys {
-		if (!this.applicationServerKeys) {
-			this.applicationServerKeys = importVapidKeyPair(this.env.VAPID_PUBLIC_KEY, this.env.VAPID_PRIVATE_KEY);
+	private getWebPushClient(): WebPushClient {
+		if (!this.webPushClient) {
+			this.webPushClient = createWebPushClient({
+				publicKey: this.env.VAPID_PUBLIC_KEY,
+				privateKey: this.env.VAPID_PRIVATE_KEY,
+			});
 		}
-		return this.applicationServerKeys;
+		return this.webPushClient;
 	}
 
 	// =========================================================================
@@ -163,7 +166,7 @@ export default class PushWorker extends WorkerEntrypoint<PushWorkerEnvironment> 
 	// =========================================================================
 
 	async queue(batch: MessageBatch<PushQueueMessage>): Promise<void> {
-		const applicationServerKeys = this.getApplicationServerKeys();
+		const webPushClient = this.getWebPushClient();
 
 		// Collect unique user IDs
 		const uniqueUserIds = new Set<string>();
@@ -224,9 +227,9 @@ export default class PushWorker extends WorkerEntrypoint<PushWorkerEnvironment> 
 						.map(async ({ key, subscription }) => {
 							try {
 								const { result, response } = await sendNotification(
+									webPushClient,
 									subscription,
 									this.env.VAPID_SUBJECT,
-									applicationServerKeys,
 									payload,
 									notification,
 								);
